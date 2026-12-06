@@ -1,0 +1,25 @@
+preflight NATIVE    rawEvents         rejects all malformed-unread cases
+preflight NATIVE    structureOnly     rejects all malformed-unread cases
+preflight NATIVE    rawEventsStrings  rejects all malformed-unread cases
+[Fatal Error] :-1:-1: Invalid byte 2 of 2-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 3 of 3-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 1 of 1-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 2 of 3-byte UTF-8 sequence.
+preflight JDK       rawEvents         rejects all malformed-unread cases
+[Fatal Error] :-1:-1: Invalid byte 2 of 2-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 3 of 3-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 1 of 1-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 2 of 3-byte UTF-8 sequence.
+preflight JDK       structureOnly     rejects all malformed-unread cases
+[Fatal Error] :-1:-1: Invalid byte 2 of 2-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 3 of 3-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 1 of 1-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 2 of 3-byte UTF-8 sequence.
+preflight JDK       rawEventsStrings  rejects all malformed-unread cases
+preflight WOODSTOX  rawEvents         rejects all malformed-unread cases
+preflight WOODSTOX  structureOnly     rejects all malformed-unread cases
+preflight WOODSTOX  rawEventsStrings  rejects all malformed-unread cases
+preflight AALTO     rawEvents         ACCEPTS [text-overlong-utf8]
+preflight AALTO     structureOnly     ACCEPTS [text-overlong-utf8]
+preflight AALTO     rawEventsStrings  ACCEPTS [text-overlong-utf8]
+preflight PASSED: bench-results/m9-final-p2-r1/preflight.json

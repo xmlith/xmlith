@@ -1,0 +1,67 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * See the NOTICE file distributed with this work for copyright ownership.
+ */
+package io.github.xmlith.bench;
+
+import java.util.concurrent.TimeUnit;
+import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.BenchmarkMode;
+import org.openjdk.jmh.annotations.Fork;
+import org.openjdk.jmh.annotations.Level;
+import org.openjdk.jmh.annotations.Measurement;
+import org.openjdk.jmh.annotations.Mode;
+import org.openjdk.jmh.annotations.OutputTimeUnit;
+import org.openjdk.jmh.annotations.Param;
+import org.openjdk.jmh.annotations.Scope;
+import org.openjdk.jmh.annotations.Setup;
+import org.openjdk.jmh.annotations.State;
+import org.openjdk.jmh.annotations.Warmup;
+import io.github.xmlith.bench.bind.P2Binders;
+import io.github.xmlith.bench.bind.P4Binders;
+
+/** P4-v1 validation + binding (docs/performance/methodology.md); result digest checked against BIND_ONLY before timing. */
+@BenchmarkMode(Mode.AverageTime)
+@OutputTimeUnit(TimeUnit.MICROSECONDS)
+@Fork(value = 3, jvmArgsAppend = {"-Xms2g", "-Xmx2g", "-XX:+UseParallelGC"})
+@Warmup(iterations = 5, time = 2)
+@Measurement(iterations = 8, time = 2)
+@State(Scope.Benchmark)
+public class B04ValidateBind {
+    @Param({"C03-1M", "C03-10M", "ORD-1M", "ORD-10M"})
+    public String fixture;
+
+    @Param({"BIND_ONLY", "VALIDATE_THEN_BIND", "FUSED", "JAXB_VALIDATING"})
+    public String binder;
+
+    private byte[] xml;
+    private P2Binders.Reader impl;
+
+    @Setup(Level.Trial)
+    public void setup() throws Exception {
+        xml = P4Fixtures.load(fixture);
+        impl = P4Binders.reader(binder, fixture);
+        String ref = P2Binders.digest(P4Binders.reader("BIND_ONLY", fixture).read(xml));
+        if (!ref.equals(P2Binders.digest(impl.read(xml)))) {
+            throw new IllegalStateException(binder + " digest differs from BIND_ONLY on " + fixture);
+        }
+    }
+
+    @Benchmark
+    public Object read() throws Exception {
+        return impl.read(xml);
+    }
+}

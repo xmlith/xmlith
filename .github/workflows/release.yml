@@ -1,0 +1,116 @@
+# Manually initiated release. Never runs on pushes or pull requests and never publishes automatically:
+# - the maintainer dispatches it from main with the exact candidate commit, the version, the qualification evidence (or
+#   the documented owner-approved waiver) and the authorization phrase;
+# - the job runs in the protected "release" environment (required reviewer: the maintainer), which alone holds the
+#   signing key and the Central Portal token;
+# - Central receives a signed bundle with autoPublish=false (the maintainer presses "Publish" in the Central Portal after
+#   reviewing the validated deployment); with upload_to_central=false only the local bundle is built;
+# - the release files (CLI archives, SBOM, Maven bundle, SHA256SUMS, release notes) are uploaded as a workflow artifact;
+#   the maintainer creates the GitHub Release in the browser and attaches them (no GitHub CLI, read-only token).
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version, e.g. 0.9.0 (must equal the POM version at the candidate commit)'
+        required: true
+      candidate_sha:
+        description: 'Full 40-character SHA of the authorized release candidate commit (on main)'
+        required: true
+      qualification:
+        description: 'Formal qualification evidence reference, or the maintainer-approved release waiver reference'
+        required: true
+      upload_to_central:
+        description: 'Upload the signed bundle to the Central Portal (validated, never auto-published)'
+        type: boolean
+        default: false
+      authorization:
+        description: 'Type exactly: I AUTHORIZE RELEASE <version>'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+      CANDIDATE: ${{ inputs.candidate_sha }}
+    steps:
+      - name: Check authorization and inputs
+        env:
+          AUTH: ${{ inputs.authorization }}
+          QUAL: ${{ inputs.qualification }}
+        run: |
+          [ "$GITHUB_REF" = refs/heads/main ] || { echo "dispatch the release workflow from main"; exit 1; }
+          [ "$AUTH" = "I AUTHORIZE RELEASE $VERSION" ] || { echo "authorization phrase does not match"; exit 1; }
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]] || { echo "candidate_sha must be a full commit SHA"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must be MAJOR.MINOR.PATCH"; exit 1; }
+          [ -n "$QUAL" ] || { echo "qualification evidence or waiver reference required"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Candidate is the checked-out commit and is on main
+        run: |
+          [ "$(git rev-parse HEAD)" = "$CANDIDATE" ]
+          git merge-base --is-ancestor "$CANDIDATE" origin/main
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          server-id: central
+          server-username: CENTRAL_TOKEN_USERNAME
+          server-password: CENTRAL_TOKEN_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: Release gates (version, no snapshots, license, notices, headers, changelog)
+        run: tools/release/release-gates.sh "$VERSION"
+      - name: Functional verification and repository gates
+        run: |
+          tools/fetch-w3c-suite.sh
+          tools/fetch-xsd-suite.sh
+          ./mvnw -B -ntp install
+          ./mvnw -B -ntp -q dependency:list -DincludeScope=test -DoutputFile=target/prefetch.txt
+          ./mvnw -B -ntp -q dependency:build-classpath -pl xmlith-saxon -Dmdep.outputFile=target/prefetch-cp.txt
+          tools/test-no-hadoop-gate.sh
+          tools/check-no-hadoop.sh
+          tools/dependency-isolation.sh
+          tools/jpms-check.sh target/jpms-check
+      - name: Reproducible library packaging
+        run: tools/reproducible-jars.sh target/reproducible-jars.txt
+      - name: Signed Central bundle (sources, javadoc, SBOM, signatures, checksums)
+        env:
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          UPLOAD: ${{ inputs.upload_to_central }}
+        run: |
+          if [ "$UPLOAD" = true ]; then skip=false; else skip=true; fi
+          ./mvnw -B -ntp -Prelease deploy -Dmaven.test.skip=true -DskipUpload=$skip
+          bundle=$(find . -path '*/target/central-publishing/central-bundle.zip' | head -1)
+          tools/release/verify-bundle.sh "$bundle" "$VERSION"
+          cp "$bundle" target/central-bundle.zip
+      - name: CLI distribution, aggregate SBOM, checksums and release notes
+        env:
+          QUAL: ${{ inputs.qualification }}
+        run: |
+          ./mvnw -B -ntp -pl xmlith-cli -am package -DskipTests -Pcli-dist
+          mkdir -p target/release
+          (cd xmlith-cli/target && zip -qr "../../target/release/xmlith-cli-$VERSION.zip" xmlith && tar -czf "../../target/release/xmlith-cli-$VERSION.tar.gz" xmlith)
+          tools/sbom.sh && cp target/sbom/sbom.json "target/release/xmlith-$VERSION-sbom.cdx.json"
+          cp target/central-bundle.zip "target/release/xmlith-$VERSION-maven-bundle.zip"
+          (cd target/release && sha256sum * > SHA256SUMS)
+          tools/release/release-notes.sh "$VERSION" "$QUAL" > target/release/RELEASE-NOTES.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ inputs.version }}
+          path: target/release/
+          retention-days: 90

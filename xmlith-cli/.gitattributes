@@ -1,0 +1,3 @@
+# The Windows launcher keeps CRLF line endings in the working tree; the POSIX launcher LF.
+src/main/dist/bin/xmlith.cmd text eol=crlf
+src/main/dist/bin/xmlith text eol=lf

@@ -1,0 +1,58 @@
+# Documentation: verifies documentation examples and links, builds the static site (Jekyll, just-the-docs) and the
+# Javadoc, and deploys to GitHub Pages from main. Deployment runs only after the maintainer has enabled Pages
+# (Settings > Pages > Source: GitHub Actions) and set the repository variable PAGES_ENABLED=true.
+name: docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ['docs/**', 'README.md', '.github/workflows/docs.yml', 'tools/docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Documentation examples and links
+        run: |
+          python3 tools/docs/check-snippets.py
+          python3 tools/docs/check-links.py
+      - name: Javadoc of the published modules
+        run: |
+          ./mvnw -B -ntp install -DskipTests
+          tools/docs/javadoc.sh target/site-api
+      - name: Build the site
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./docs
+          destination: ./_site
+      - name: Add the API documentation under /api/
+        run: sudo cp -R target/site-api ./_site/api
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./_site
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,5 @@
+testdata/generated/c08/C08-100G.xml bytes=107374182995 records=159909195
+-rw-r--r--@ 1 <user>  staff  107374182995  6 Dec 00:45 testdata/generated/c08/C08-100G.xml
+-rw-r--r--@ 1 <user>  staff          3414  6 Dec 00:45 testdata/generated/c08/C08-100G.xml.offsets
+-rw-r--r--@ 1 <user>  staff            10  6 Dec 00:45 testdata/generated/c08/C08-100G.xml.records
+-rw-r--r--@ 1 <user>  staff            79  6 Dec 00:45 testdata/generated/c08/C08-100G.xml.sha256

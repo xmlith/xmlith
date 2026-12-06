@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>xmlith-parquet</artifactId>
+  <name>Xmlith :: Parquet typed-batch adapter (experimental)</name>
+  <description>EXPERIMENTAL optional adapter: typed batches to Apache Parquet files through the
+    Hadoop-free Hardwood writer (dev.hardwood:hardwood-core, a CR release). Hadoop is permanently prohibited.
+    Staged single file and durable idempotent parts with content reconciliation.</description>
+
+  <properties>
+    <!-- Pinned exactly. Apache-2.0; no required runtime dependencies (codec libraries are optional and not used). -->
+    <hardwood.version>1.1.0.CR1</hardwood.version>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-pipeline</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>dev.hardwood</groupId>
+      <artifactId>hardwood-core</artifactId>
+      <version>${hardwood.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>io.github.xmlith.parquet</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>xmlith-parquet-runtime-graph</id>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <excludes>
+                    <exclude>*:*:*:*:compile</exclude>
+                    <exclude>*:*:*:*:runtime</exclude>
+                    <exclude>*:*:*:*:provided</exclude>
+                    <exclude>*:*:*:*:system</exclude>
+                  </excludes>
+                  <includes>
+                    <include>io.github.xmlith:*:*:*:compile</include>
+                    <include>dev.hardwood:hardwood-core:1.1.0.CR1:*:compile</include>
+                  </includes>
+                  <message>xmlith-parquet runtime graph must be Xmlith modules + the pinned Hardwood writer only.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <!-- Shared pipeline test support (xmlith-pipeline test-jar). The profile is inactive when tests are skipped
+         (-Dmaven.test.skip=true, used for the release bundle), so the test-jar is neither built nor published. -->
+    <profile>
+      <id>pipeline-test-support</id>
+      <activation><property><name>!maven.test.skip</name></property></activation>
+      <dependencies>
+        <dependency>
+          <groupId>io.github.xmlith</groupId>
+          <artifactId>xmlith-pipeline</artifactId>
+          <version>${project.version}</version>
+          <type>test-jar</type>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

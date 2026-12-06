@@ -1,0 +1,38 @@
+{
+  "preflightVersion": "P3-v1",
+  "equivalence": [
+    {"fixture": "C03-10M", "workload": "3of20", "row": "JDK", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-1349454767637516513}"},
+    {"fixture": "C03-10M", "workload": "3of20", "row": "WOODSTOX", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-1349454767637516513}"},
+    {"fixture": "C03-10M", "workload": "3of20", "row": "AALTO", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-1349454767637516513}"},
+    {"fixture": "C03-10M", "workload": "3of20", "row": "NATIVE", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-1349454767637516513}"},
+    {"fixture": "C03-10M", "workload": "3of20", "row": "NATIVE-NO-PUSHDOWN", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-1349454767637516513}"},
+    {"fixture": "C03-10M", "workload": "3of20", "row": "NATIVE-STAX-ADAPTER", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-1349454767637516513}"},
+    {"fixture": "C03-10M", "workload": "20of20", "row": "JDK", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-7213462802238146838}"},
+    {"fixture": "C03-10M", "workload": "20of20", "row": "WOODSTOX", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-7213462802238146838}"},
+    {"fixture": "C03-10M", "workload": "20of20", "row": "AALTO", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-7213462802238146838}"},
+    {"fixture": "C03-10M", "workload": "20of20", "row": "NATIVE", "status": "EQUAL", "reference": "Result{records=11273, accepted=3499, idHash=5578977214747606461, amountSum=1021176175.41, textHash=-7213462802238146838}"},
+    {"fixture": "C03-100M", "workload": "3of20", "row": "JDK", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=-8118983507782872164}"},
+    {"fixture": "C03-100M", "workload": "3of20", "row": "WOODSTOX", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=-8118983507782872164}"},
+    {"fixture": "C03-100M", "workload": "3of20", "row": "AALTO", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=-8118983507782872164}"},
+    {"fixture": "C03-100M", "workload": "3of20", "row": "NATIVE", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=-8118983507782872164}"},
+    {"fixture": "C03-100M", "workload": "3of20", "row": "NATIVE-NO-PUSHDOWN", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=-8118983507782872164}"},
+    {"fixture": "C03-100M", "workload": "3of20", "row": "NATIVE-STAX-ADAPTER", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=-8118983507782872164}"},
+    {"fixture": "C03-100M", "workload": "20of20", "row": "JDK", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=7722737447888000758}"},
+    {"fixture": "C03-100M", "workload": "20of20", "row": "WOODSTOX", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=7722737447888000758}"},
+    {"fixture": "C03-100M", "workload": "20of20", "row": "AALTO", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=7722737447888000758}"},
+    {"fixture": "C03-100M", "workload": "20of20", "row": "NATIVE", "status": "EQUAL", "reference": "Result{records=112516, accepted=35391, idHash=6893971526526251774, amountSum=10224701777.99, textHash=7722737447888000758}"}
+  ],
+  "malformed": [
+    {"workload": "3of20", "row": "JDK", "cases": 10, "validates": true, "acceptedMalformed": []},
+    {"workload": "3of20", "row": "WOODSTOX", "cases": 10, "validates": true, "acceptedMalformed": []},
+    {"workload": "3of20", "row": "AALTO", "cases": 10, "validates": false, "acceptedMalformed": ["memo-overlong-utf8"]},
+    {"workload": "3of20", "row": "NATIVE", "cases": 10, "validates": true, "acceptedMalformed": []},
+    {"workload": "3of20", "row": "NATIVE-NO-PUSHDOWN", "cases": 10, "validates": true, "acceptedMalformed": []},
+    {"workload": "3of20", "row": "NATIVE-STAX-ADAPTER", "cases": 10, "validates": true, "acceptedMalformed": []},
+    {"workload": "20of20", "row": "JDK", "cases": 10, "validates": true, "acceptedMalformed": []},
+    {"workload": "20of20", "row": "WOODSTOX", "cases": 10, "validates": true, "acceptedMalformed": []},
+    {"workload": "20of20", "row": "AALTO", "cases": 10, "validates": false, "acceptedMalformed": ["memo-overlong-utf8"]},
+    {"workload": "20of20", "row": "NATIVE", "cases": 10, "validates": true, "acceptedMalformed": []}
+  ],
+  "passed": true
+}

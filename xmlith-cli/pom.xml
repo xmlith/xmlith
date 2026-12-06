@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>xmlith-cli</artifactId>
+  <name>Xmlith :: command-line tool (xmlith)</name>
+  <description>Command-line tool over the existing library APIs: validate, select, transform, convert, inspect, explain.
+    Plain Java jar (Main-Class) plus POSIX and Windows launchers that build the classpath from a lib directory. Runtime:
+    JDK + engine modules only. Optional typed adapters (xmlith-arrow, xmlith-parquet) are discovered on the classpath at run
+    time and are never dependencies of this module (enforced below).</description>
+
+  <properties>
+    <xmlith.dist.dir>${project.build.directory}/xmlith</xmlith.dist.dir>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <!-- test only: in-process runs of the saxon provider (the CLI never depends on it; the real-jar tests run without it) -->
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-saxon</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-jaxp</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-query</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-transform</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-validate</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-pipeline</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- The real jar is built before the test phase so that child-JVM tests run it (not target/classes). -->
+            <id>default-jar</id>
+            <phase>process-classes</phase>
+          </execution>
+        </executions>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>io.github.xmlith.cli.Main</mainClass>
+            </manifest>
+            <manifestEntries>
+              <!-- Explicit (not addClasspath): in a reactor build before `package` the dependencies are class
+                   directories and the generated Class-Path would be empty, so the jar would differ by build mode.
+                   Keep in sync with the runtime dependencies (ProcessTest runs `java -jar` against a lib directory). -->
+              <Class-Path>xmlith-core-${project.version}.jar xmlith-api-${project.version}.jar xmlith-query-${project.version}.jar xmlith-transform-${project.version}.jar xmlith-validate-${project.version}.jar xmlith-pipeline-${project.version}.jar xmlith-binding-${project.version}.jar xmlith-jaxp-${project.version}.jar</Class-Path>
+              <Automatic-Module-Name>io.github.xmlith.cli</Automatic-Module-Name>
+              <Implementation-Title>xmlith</Implementation-Title>
+              <Implementation-Version>${project.version}</Implementation-Version>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <xmlith.cli.jar>${project.build.directory}/${project.build.finalName}.jar</xmlith.cli.jar>
+            <xmlith.cli.dist.src>${project.basedir}/src/main/dist</xmlith.cli.dist.src>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>xmlith-cli-is-jdk-plus-engine-only</id>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <excludes>
+                    <exclude>*:*:*:*:compile</exclude>
+                    <exclude>*:*:*:*:runtime</exclude>
+                    <exclude>*:*:*:*:provided</exclude>
+                    <exclude>*:*:*:*:system</exclude>
+                  </excludes>
+                  <includes>
+                    <include>io.github.xmlith:xmlith-api:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-core:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-query:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-transform:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-validate:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-binding:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-pipeline:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-jaxp:*:*:compile</include>
+                  </includes>
+                  <message>xmlith-cli runtime graph must be JDK + engine modules only; optional adapters are discovered at run time.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+          <execution>
+            <id>xmlith-cli-never-depends-on-optional-adapters</id>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <searchTransitive>true</searchTransitive>
+                  <excludes>
+                    <exclude>io.github.xmlith:xmlith-arrow</exclude>
+                    <exclude>io.github.xmlith:xmlith-parquet</exclude>
+                    <exclude>io.github.xmlith:xmlith-jdbc</exclude>
+                  </excludes>
+                  <message>xmlith-cli must not depend on optional adapters (any scope): they stay optional for CLI consumers.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <!-- Distribution layout target/xmlith/{bin,lib}: ./mvnw -B -o -pl xmlith-cli -am package -Pcli-dist -->
+      <id>cli-dist</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <version>3.7.0</version>
+            <executions>
+              <execution>
+                <id>xmlith-lib</id>
+                <phase>package</phase>
+                <goals><goal>copy-dependencies</goal></goals>
+                <configuration>
+                  <includeScope>runtime</includeScope>
+                  <outputDirectory>${xmlith.dist.dir}/lib</outputDirectory>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-resources-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>xmlith-bin</id>
+                <phase>package</phase>
+                <goals><goal>copy-resources</goal></goals>
+                <configuration>
+                  <outputDirectory>${xmlith.dist.dir}</outputDirectory>
+                  <resources>
+                    <resource>
+                      <directory>src/main/dist</directory>
+                      <filtering>false</filtering>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+              <execution>
+                <id>xmlith-jar</id>
+                <phase>package</phase>
+                <goals><goal>copy-resources</goal></goals>
+                <configuration>
+                  <outputDirectory>${xmlith.dist.dir}/lib</outputDirectory>
+                  <resources>
+                    <resource>
+                      <directory>${project.build.directory}</directory>
+                      <includes><include>${project.build.finalName}.jar</include></includes>
+                      <filtering>false</filtering>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

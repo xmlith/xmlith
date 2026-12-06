@@ -1,0 +1,5 @@
+input C08-100G.xml bytes=107374182995 records=159909195 jvm-max-heap=477626368 cpus=15
+A sequential (P7 contract): 484.3 s, 211.4 MiB/s, seen=159909195 emitted=111937343 out=55291842072 B sha256=e9ff1aa899f969e8ce363794c099ce2ce62118089b126075ce4c05c9be52cd34 managedHighWater=92590 B gc=4753 heapPeak=107741048 B
+B parallel(8): 181.4 s, 564.4 MiB/s, sha256=e9ff1aa899f969e8ce363794c099ce2ce62118089b126075ce4c05c9be52cd34 (= A) [parallel(8, ordered): 624646 batches, credit high-water 8070603 B, reorder high-water 448518 B, coordinator backpressure wait 1098 ms]
+C blocking offsets: 178.8 s, 161 sampled records, max offset 107374182316 (> 4 GiB: true), equal to generator: true
+D feeder offsets (64 KiB chunks): 187.5 s, records=159909195, equal to generator: true

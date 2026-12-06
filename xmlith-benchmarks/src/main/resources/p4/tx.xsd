@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P4-v1 frozen schema for C03 transactions (docs/performance/p4-protocol.md). Local constraints only. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:t="urn:example:tx"
+           targetNamespace="urn:example:tx" elementFormDefault="qualified">
+  <xs:element name="Transactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="t:Transaction" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="batch" type="t:Code" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Transaction" type="t:TransactionType"/>
+  <xs:complexType name="TransactionType">
+    <xs:sequence>
+      <xs:element name="Id" type="t:Id"/>
+      <xs:element name="Account">
+        <xs:simpleType><xs:restriction base="xs:token"><xs:length value="11"/></xs:restriction></xs:simpleType>
+      </xs:element>
+      <xs:element name="Timestamp" type="xs:dateTime"/>
+      <xs:element name="Amount" type="t:Money"/>
+      <xs:element name="Fee" type="t:Money"/>
+      <xs:element name="Rate">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal">
+            <xs:totalDigits value="5"/><xs:fractionDigits value="4"/>
+            <xs:minInclusive value="0"/><xs:maxExclusive value="10"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Description">
+        <xs:simpleType><xs:restriction base="xs:string"><xs:maxLength value="200"/></xs:restriction></xs:simpleType>
+      </xs:element>
+      <xs:element name="Merchant" type="t:MerchantType"/>
+      <xs:element name="Channel">
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="ONLINE"/><xs:enumeration value="POS"/><xs:enumeration value="ATM"/>
+            <xs:enumeration value="MOBILE"/><xs:enumeration value="BRANCH"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="CardType">
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="VISA"/><xs:enumeration value="MASTERCARD"/><xs:enumeration value="AMEX"/>
+            <xs:enumeration value="RUPAY"/><xs:enumeration value="DISCOVER"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="AuthCode" type="t:Code"/>
+      <xs:element name="Reference" type="t:Code"/>
+      <xs:element name="BatchId">
+        <xs:simpleType><xs:restriction base="xs:int"><xs:minInclusive value="0"/><xs:maxInclusive value="99999"/></xs:restriction></xs:simpleType>
+      </xs:element>
+      <xs:element name="Installments">
+        <xs:simpleType><xs:restriction base="xs:unsignedByte"><xs:minInclusive value="1"/><xs:maxInclusive value="12"/></xs:restriction></xs:simpleType>
+      </xs:element>
+      <xs:element name="Recurring" type="xs:boolean"/>
+      <xs:element name="Score">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="3"/><xs:minInclusive value="0"/><xs:maxInclusive value="1"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Memo" type="xs:string" minOccurs="0"/>
+      <xs:element name="Tags">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Tag" type="t:Word" minOccurs="0" maxOccurs="16"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PostalCode">
+        <xs:simpleType><xs:restriction base="xs:int"><xs:minInclusive value="10000"/><xs:maxInclusive value="99999"/></xs:restriction></xs:simpleType>
+      </xs:element>
+      <xs:element name="Region" type="t:Word"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="t:Id" use="required"/>
+    <xs:attribute name="currency" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="USD"/><xs:enumeration value="EUR"/><xs:enumeration value="GBP"/><xs:enumeration value="JPY"/>
+          <xs:enumeration value="INR"/><xs:enumeration value="CHF"/><xs:enumeration value="AUD"/><xs:enumeration value="CAD"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="status" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="SETTLED"/><xs:enumeration value="PENDING"/>
+          <xs:enumeration value="REVERSED"/><xs:enumeration value="AUTHORIZED"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="MerchantType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Category">
+        <xs:simpleType><xs:restriction base="xs:short"><xs:minInclusive value="1000"/><xs:maxInclusive value="9999"/></xs:restriction></xs:simpleType>
+      </xs:element>
+      <xs:element name="City" type="t:Word"/>
+      <xs:element name="Country">
+        <xs:simpleType><xs:restriction base="xs:token"><xs:length value="2"/></xs:restriction></xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="Id">
+    <xs:restriction base="xs:long"><xs:minInclusive value="1"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Money">
+    <xs:restriction base="xs:decimal">
+      <xs:totalDigits value="10"/><xs:fractionDigits value="2"/><xs:minInclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Code">
+    <xs:restriction base="xs:token"><xs:minLength value="1"/><xs:maxLength value="16"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Word">
+    <xs:restriction base="xs:token"><xs:minLength value="1"/><xs:maxLength value="32"/></xs:restriction>
+  </xs:simpleType>
+</xs:schema>

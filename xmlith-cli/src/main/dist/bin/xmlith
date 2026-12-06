@@ -1,0 +1,49 @@
+#!/bin/sh
+# xmlith launcher (POSIX sh). Runs io.github.xmlith.cli.Main with every jar of the lib directory on the classpath.
+#
+# Environment:
+#   XMLITH_HOME  installation directory containing lib/ (default: the parent of this script's directory)
+#   JAVA_HOME    JDK/JRE to use (default: java on PATH); Java 21 or later
+#   JAVA_OPTS    extra JVM options, e.g. -Xmx2g
+#
+# Optional typed adapters: copy the xmlith-arrow or xmlith-parquet jar and its dependency jars into lib/. Only when Apache
+# Arrow's memory module (arrow-memory-core-*.jar) is present does the launcher add the JVM flag Arrow needs
+# (--add-opens=java.base/java.nio=ALL-UNNAMED); it is never applied otherwise.
+#
+# Exit status: the status of xmlith (see `xmlith --help` and docs/cli.md); 5 if the installation is incomplete.
+
+if [ -z "$XMLITH_HOME" ]; then
+  prg=$0
+  while [ -h "$prg" ]; do
+    link=$(ls -ld "$prg" | sed 's/.* -> //')
+    case $link in
+      /*) prg=$link ;;
+      *) prg=$(dirname "$prg")/$link ;;
+    esac
+  done
+  XMLITH_HOME=$(cd "$(dirname "$prg")/.." && pwd -P) || exit 5
+fi
+
+lib=$XMLITH_HOME/lib
+if [ ! -d "$lib" ]; then
+  echo "xmlith: lib directory not found: $lib (set XMLITH_HOME)" >&2
+  exit 5
+fi
+
+if [ -n "$JAVA_HOME" ]; then
+  javacmd=$JAVA_HOME/bin/java
+else
+  javacmd=java
+fi
+
+add_opens=
+for f in "$lib"/arrow-memory-core-*.jar; do
+  if [ -e "$f" ]; then
+    add_opens=--add-opens=java.base/java.nio=ALL-UNNAMED
+  fi
+  break
+done
+
+# JAVA_OPTS is split on whitespace on purpose (several options); the classpath and arguments are quoted.
+# shellcheck disable=SC2086
+exec "$javacmd" $JAVA_OPTS $add_opens -cp "$lib/*" io.github.xmlith.cli.Main "$@"

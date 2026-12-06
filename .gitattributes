@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.xml -text
+testdata/** -text
+*.jar binary

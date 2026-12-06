@@ -1,0 +1,364 @@
+phase: during
+date: 2026-12-05T16:50:31Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  1.94 2.33 2.57 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 100.5%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 23.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 12.8%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 12.5%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 12.1%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 3.6%:/Applications/Google; 
+other_cpu_pct: 89.2
+excluded_cpu_pct: 103.5
+top_other_processes: 23.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 12.8%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 12.5%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 12.1%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 3.6%:/Applications/Google; 
+screening_suitability: SUITABLE
+interference: NONE
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:50:46Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  2.24 2.38 2.59 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 110.4%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 22.8%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 9.5%:<dev-tool>; 6.3%:/Applications/Google; 4.9%:/Applications/Google; 4.7%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+other_cpu_pct: 57.9
+excluded_cpu_pct: 110.6
+top_other_processes: 22.8%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 9.5%:<dev-tool>; 6.3%:/Applications/Google; 4.9%:/Applications/Google; 4.7%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+screening_suitability: SUITABLE
+interference: NONE
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:51:01Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  2.25 2.38 2.58 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 213.0%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 22.4%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 12.5%:/Applications/Google; 7.3%:/Applications/Google; 6.7%:/Applications/Google; 4.0%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 
+other_cpu_pct: 62.4
+excluded_cpu_pct: 214.4
+top_other_processes: 22.4%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 12.5%:/Applications/Google; 7.3%:/Applications/Google; 6.7%:/Applications/Google; 4.0%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 
+screening_suitability: UNSUITABLE (virtual machine running; )
+interference: virtual machine running; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:51:16Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3442.75M  free = 1677.25M  (encrypted)
+load_avg:  2.53 2.44 2.60 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 99.8%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 24.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 18.1%:/Applications/Google; 9.5%:/Applications/Google; 5.2%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 4.0%:/Applications/Google; 
+other_cpu_pct: 81.7
+excluded_cpu_pct: 101.8
+top_other_processes: 24.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 18.1%:/Applications/Google; 9.5%:/Applications/Google; 5.2%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 4.0%:/Applications/Google; 
+screening_suitability: UNSUITABLE (virtual machine running; )
+interference: virtual machine running; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:51:32Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3426.75M  free = 1693.25M  (encrypted)
+load_avg:  2.56 2.45 2.60 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 97.8%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 88.9%:/Applications/Google; 57.1%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds; 24.3%:/Applications/Google; 23.7%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.1%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 
+other_cpu_pct: 344.3
+excluded_cpu_pct: 100.0
+top_other_processes: 88.9%:/Applications/Google; 57.1%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds; 24.3%:/Applications/Google; 23.7%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.1%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 
+screening_suitability: UNSUITABLE (virtual machine running; busy: /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds(57.1%) /Applications/Google(88.9%) ; other processes 344.3% CPU; )
+interference: virtual machine running; busy: /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds(57.1%) /Applications/Google(88.9%) ; other processes 344.3% CPU; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:51:47Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  3.33 2.64 2.66 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:11 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 101.2%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 32.2%:/Applications/Google; 22.0%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.6%:/Applications/Google; 10.3%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 6.6%:/usr/libexec/runningboardd; 
+other_cpu_pct: 106.0
+excluded_cpu_pct: 104.6
+top_other_processes: 32.2%:/Applications/Google; 22.0%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.6%:/Applications/Google; 10.3%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 6.6%:/usr/libexec/runningboardd; 
+screening_suitability: UNSUITABLE (virtual machine running; other processes 106.0% CPU; )
+interference: virtual machine running; other processes 106.0% CPU; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:52:02Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  3.19 2.64 2.66 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:11 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 107.8%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 33.9%:/Applications/Google; 24.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.4%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 7.3%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 7.1%:/usr/libexec/runningboardd; 
+other_cpu_pct: 106.9
+excluded_cpu_pct: 107.8
+top_other_processes: 33.9%:/Applications/Google; 24.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.4%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 7.3%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 7.1%:/usr/libexec/runningboardd; 
+screening_suitability: UNSUITABLE (virtual machine running; other processes 106.9% CPU; )
+interference: virtual machine running; other processes 106.9% CPU; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:52:17Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  2.85 2.59 2.64 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:11 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 103.4%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 20.2%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 18.1%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 15.2%:/Applications/Google; 9.9%:/Applications/Google; 6.7%:/usr/libexec/runningboardd; 
+other_cpu_pct: 91.5
+excluded_cpu_pct: 103.8
+top_other_processes: 20.2%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 18.1%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 15.2%:/Applications/Google; 9.9%:/Applications/Google; 6.7%:/usr/libexec/runningboardd; 
+screening_suitability: UNSUITABLE (virtual machine running; )
+interference: virtual machine running; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:52:33Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  2.59 2.54 2.63 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:11 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 260.2%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 48.7%:/Applications/Google; 30.3%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 11.7%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 10.2%:/Applications/Google; 7.4%:/usr/libexec/runningboardd; 
+other_cpu_pct: 137.9
+excluded_cpu_pct: 263.8
+top_other_processes: 48.7%:/Applications/Google; 30.3%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 11.7%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 10.2%:/Applications/Google; 7.4%:/usr/libexec/runningboardd; 
+screening_suitability: UNSUITABLE (virtual machine running; other processes 137.9% CPU; )
+interference: virtual machine running; other processes 137.9% CPU; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:52:48Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  2.53 2.53 2.62 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 97.3%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 61.1%:/Applications/Google; 19.6%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.5%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 9.9%:/System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine; 7.5%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+other_cpu_pct: 139.5
+excluded_cpu_pct: 100.9
+top_other_processes: 61.1%:/Applications/Google; 19.6%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 14.5%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 9.9%:/System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine; 7.5%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+screening_suitability: UNSUITABLE (virtual machine running; busy: /Applications/Google(61.1%) ; other processes 139.5% CPU; )
+interference: virtual machine running; busy: /Applications/Google(61.1%) ; other processes 139.5% CPU; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:53:03Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  2.34 2.49 2.60 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 99.5%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 44.1%:/Applications/Google; 19.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 16.9%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 8.1%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 6.8%:/usr/libexec/runningboardd; 
+other_cpu_pct: 116.6
+excluded_cpu_pct: 99.5
+top_other_processes: 44.1%:/Applications/Google; 19.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 16.9%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 8.1%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 6.8%:/usr/libexec/runningboardd; 
+screening_suitability: UNSUITABLE (virtual machine running; other processes 116.6% CPU; )
+interference: virtual machine running; other processes 116.6% CPU; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:53:18Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  2.26 2.46 2.59 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 102.7%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 31.3%:/Applications/Google; 17.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 13.8%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 6.5%:/usr/libexec/runningboardd; 5.0%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+other_cpu_pct: 87.2
+excluded_cpu_pct: 102.7
+top_other_processes: 31.3%:/Applications/Google; 17.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 13.8%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 6.5%:/usr/libexec/runningboardd; 5.0%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+screening_suitability: UNSUITABLE (virtual machine running; )
+interference: virtual machine running; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:53:34Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3418.75M  free = 1701.25M  (encrypted)
+load_avg:  2.36 2.47 2.59 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 192.3%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 29.6%:/Applications/Google; 14.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 11.6%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 7.0%:/usr/libexec/runningboardd; 5.7%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+other_cpu_pct: 79.8
+excluded_cpu_pct: 194.1
+top_other_processes: 29.6%:/Applications/Google; 14.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 11.6%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 7.0%:/usr/libexec/runningboardd; 5.7%:/System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha; 
+screening_suitability: UNSUITABLE (virtual machine running; )
+interference: virtual machine running; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---

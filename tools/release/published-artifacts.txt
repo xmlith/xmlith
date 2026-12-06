@@ -1,0 +1,24 @@
+# Artifacts intended for Maven Central (groupId io.github.xmlith). One artifactId per line; "pom" = POM-only artifact.
+# Internal modules never published: xmlith-testkit, xmlith-binding-tests, xmlith-conformance, xmlith-benchmarks,
+# xmlith-examples, xmlith-simd (experimental).
+xmlith-parent pom
+xmlith-bom pom
+xmlith-api jar
+xmlith-core jar
+xmlith-stax jar
+xmlith-sax jar
+xmlith-binding jar
+xmlith-binding-processor jar
+xmlith-jaxb-jakarta jar
+xmlith-schema-codegen jar
+xmlith-validate jar
+xmlith-validate-binding jar
+xmlith-query jar
+xmlith-jaxp jar
+xmlith-saxon jar
+xmlith-transform jar
+xmlith-pipeline jar
+xmlith-arrow jar
+xmlith-parquet jar
+xmlith-jdbc jar
+xmlith-cli jar

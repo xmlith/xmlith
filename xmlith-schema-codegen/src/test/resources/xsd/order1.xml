@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<purchaseOrder xmlns="urn:example:orders" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" orderDate="2026-11-28" status="in-progress">
+  <shipTo><name>Alice Smith</name><street>123 Maple Street</street><city>Mill Valley</city><zip>90952</zip><default>d</default>
+    <first-line>A</first-line><firstLine>B</firstLine></shipTo>
+  <comment>Hurry, my lawn is going wild!</comment>
+  <items>
+    <item partNum="872-AA" class="x"><productName>Lawnmower</productName><quantity>1</quantity><USPrice>148.95</USPrice>
+      <discount xsi:nil="true"/></item>
+    <item partNum="926-AA"><productName>Baby Monitor</productName><quantity>2</quantity><USPrice>39.98</USPrice>
+      <shipDate>2026-12-21</shipDate></item>
+  </items>
+  <tag>a</tag><tag>b</tag>
+  <price currency="EUR">188.93</price>
+  <flags><gift>true</gift><rush>false</rush></flags>
+</purchaseOrder>

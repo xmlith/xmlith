@@ -1,0 +1,89 @@
+# Continuous integration: functional build and tests on Linux, macOS and Windows with Java 21 and 25, plus repository
+# gates. Shared hosted runners are never used for performance qualification (no benchmark numbers are produced here).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  build:
+    name: build (${{ matrix.os }}, Java ${{ matrix.java }})
+    runs-on: ${{ matrix.os }}
+    # Windows verification has not yet been completed for this project: Windows results are reported but do not block.
+    continue-on-error: ${{ startsWith(matrix.os, 'windows') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        java: ['21', '25']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Cache the W3C conformance suites (pinned by SHA-256 in testdata/manifests)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            testdata/external/xmlts20130923.tar.gz
+            testdata/external/xsts/xsts-2007-06-20.tar.gz
+          key: w3c-suites-${{ hashFiles('testdata/manifests/w3c-*.sha256') }}
+      - name: Fetch the W3C conformance suites (checksum verified)
+        shell: bash
+        run: |
+          tools/fetch-w3c-suite.sh
+          tools/fetch-xsd-suite.sh
+      - name: Build and test
+        shell: bash
+        run: ./mvnw -B -ntp verify
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: surefire-${{ matrix.os }}-java${{ matrix.java }}
+          path: '**/target/surefire-reports/'
+          retention-days: 7
+
+  gates:
+    name: repository gates (Java 21)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Install artifacts (no tests) and resolve the plugins the offline gate tools use
+        run: |
+          ./mvnw -B -ntp install -DskipTests
+          ./mvnw -B -ntp -q dependency:list -DincludeScope=test -DoutputFile=target/prefetch.txt
+          ./mvnw -B -ntp -q dependency:build-classpath -pl xmlith-saxon -Dmdep.outputFile=target/prefetch-cp.txt
+      - name: License headers and legacy names
+        run: |
+          tools/license-headers.sh check
+          tools/release/check-legacy-names.sh
+      - name: No-Hadoop gate (enforcer, resolved classpaths, packaged archives) and its self-test
+        run: |
+          tools/check-no-hadoop.sh
+          tools/test-no-hadoop-gate.sh
+      - name: Dependency isolation (core is JDK-only; optional adapters stay optional)
+        run: tools/dependency-isolation.sh
+      - name: JPMS and class-path compatibility
+        run: tools/jpms-check.sh target/jpms-check
+      - name: Documentation examples are identical to compiled, executed sources
+        run: python3 tools/docs/check-snippets.py
+      - name: Documentation links
+        run: python3 tools/docs/check-links.py

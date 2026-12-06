@@ -1,0 +1,6 @@
+coordinator-only median 1405.3 ms 728.7 MiB/s n/a
+1 median 7524.0 ms 136.1 MiB/s = 1-worker
+2 median 4206.0 ms 243.5 MiB/s = 1-worker
+4 median 2301.8 ms 444.9 MiB/s = 1-worker
+8 median 1708.3 ms 599.4 MiB/s = 1-worker
+8-unordered median 1824.3 ms 561.3 MiB/s order-free

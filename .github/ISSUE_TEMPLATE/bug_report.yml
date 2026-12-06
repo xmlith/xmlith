@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Security vulnerabilities must be reported privately (see SECURITY.md), not here.
+  - type: input
+    id: version
+    attributes:
+      label: Xmlith version or commit
+    validations:
+      required: true
+  - type: input
+    id: java
+    attributes:
+      label: Java version and operating system
+      placeholder: e.g. Temurin 21.0.6 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options: [xmlith-core / parser, writer, binding / codegen, validation, query, transform, pipeline / parallel / batches, arrow, parquet, jdbc, stax / sax, jaxp / saxon, jaxb bridge, cli, build / documentation, other]
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Smallest input XML and code (or CLI command) that shows the problem.
+      render: java
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+      description: Include the exact error code and message if any.
+    validations:
+      required: true

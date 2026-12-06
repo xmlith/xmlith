@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P4-v1 frozen schema for ORD orders (docs/performance/p4-protocol.md). Local constraints only. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:o="urn:example:orders"
+           targetNamespace="urn:example:orders" elementFormDefault="qualified">
+  <xs:element name="Orders">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Order" type="o:OrderType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="batch" type="o:Text16" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="OrderType">
+    <xs:sequence>
+      <xs:element name="Placed" type="xs:date" minOccurs="0"/>
+      <xs:element name="Customer" type="o:CustomerType"/>
+      <xs:element name="Lines">
+        <xs:complexType>
+          <xs:sequence><xs:element name="Line" type="o:LineType" maxOccurs="unbounded"/></xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Channel" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="WEB"/><xs:enumeration value="STORE"/><xs:enumeration value="PHONE"/><xs:enumeration value="PARTNER"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="Notes" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Note" maxOccurs="10">
+              <xs:simpleType><xs:restriction base="xs:string"><xs:maxLength value="200"/></xs:restriction></xs:simpleType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Total" type="o:Money"/>
+      <xs:element name="Gift" type="xs:boolean"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="o:Text16" use="required"/>
+    <xs:attribute name="status" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="open"/><xs:enumeration value="shipped"/>
+          <xs:enumeration value="cancelled"/><xs:enumeration value="returned"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="priority" use="required">
+      <xs:simpleType><xs:restriction base="xs:byte"><xs:minInclusive value="1"/><xs:maxInclusive value="5"/></xs:restriction></xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="CustomerType">
+    <xs:sequence>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:element name="Email" minOccurs="0">
+        <xs:simpleType><xs:restriction base="xs:token"><xs:maxLength value="64"/></xs:restriction></xs:simpleType>
+      </xs:element>
+      <xs:element name="Address" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Street" type="xs:string"/>
+            <xs:element name="City" type="xs:token"/>
+            <xs:element name="Postcode">
+              <xs:simpleType><xs:restriction base="xs:int"><xs:minInclusive value="10000"/><xs:maxInclusive value="99999"/></xs:restriction></xs:simpleType>
+            </xs:element>
+            <xs:element name="Country">
+              <xs:simpleType><xs:restriction base="xs:token"><xs:length value="2"/></xs:restriction></xs:simpleType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="tier" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="gold"/><xs:enumeration value="silver"/><xs:enumeration value="bronze"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:complexType name="LineType">
+    <xs:sequence>
+      <xs:element name="Description" type="xs:string"/>
+      <xs:element name="UnitPrice" type="o:Money"/>
+      <xs:element name="Discount" type="o:Money" minOccurs="0" nillable="true"/>
+      <xs:element name="TaxRate">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal"><xs:fractionDigits value="2"/><xs:minInclusive value="0"/><xs:maxExclusive value="1"/></xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="sku" type="o:Text16" use="required"/>
+    <xs:attribute name="qty" use="required">
+      <xs:simpleType><xs:restriction base="xs:int"><xs:minInclusive value="1"/><xs:maxInclusive value="20"/></xs:restriction></xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+  <xs:simpleType name="Money">
+    <xs:restriction base="xs:decimal"><xs:totalDigits value="9"/><xs:fractionDigits value="2"/><xs:minInclusive value="0"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Text16">
+    <xs:restriction base="xs:token"><xs:minLength value="1"/><xs:maxLength value="16"/></xs:restriction>
+  </xs:simpleType>
+</xs:schema>

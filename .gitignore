@@ -1,0 +1,15 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# generated fixtures and downloaded suites (regenerate via tools/)
+testdata/generated/
+testdata/external/
+# large raw benchmark outputs kept outside git (hashes recorded in docs/performance)
+bench-results/raw-large/
+*.jfr
+*.hprof
+# isolated GPL-2.0 benchmark harness: local only, never committed or distributed (third-party-benchmark-deps.md)
+xmlith-benchmarks-vtd/

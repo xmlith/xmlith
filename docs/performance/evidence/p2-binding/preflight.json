@@ -1,0 +1,24 @@
+{
+  "preflightVersion": 1,
+  "digests": [
+    {"fixture": "C01-1K", "engine": "NATIVE", "status": "EQUAL"},
+    {"fixture": "C01-1K", "engine": "JDK", "status": "EQUAL"},
+    {"fixture": "C01-1K", "engine": "WOODSTOX", "status": "EQUAL"},
+    {"fixture": "C01-1K", "engine": "AALTO", "status": "EQUAL"}
+  ],
+  "unreadValueValidation": [
+    {"engine": "NATIVE", "mode": "rawEvents", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "NATIVE", "mode": "structureOnly", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "NATIVE", "mode": "rawEventsStrings", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "JDK", "mode": "rawEvents", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "JDK", "mode": "structureOnly", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "JDK", "mode": "rawEventsStrings", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "WOODSTOX", "mode": "rawEvents", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "WOODSTOX", "mode": "structureOnly", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "WOODSTOX", "mode": "rawEventsStrings", "cases": 17, "validatesUnread": true, "acceptedMalformed": []},
+    {"engine": "AALTO", "mode": "rawEvents", "cases": 17, "validatesUnread": false, "acceptedMalformed": ["text-overlong-utf8"]},
+    {"engine": "AALTO", "mode": "structureOnly", "cases": 17, "validatesUnread": false, "acceptedMalformed": ["text-overlong-utf8"]},
+    {"engine": "AALTO", "mode": "rawEventsStrings", "cases": 17, "validatesUnread": false, "acceptedMalformed": ["text-overlong-utf8"]}
+  ],
+  "passed": true
+}

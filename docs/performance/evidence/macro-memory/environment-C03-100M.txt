@@ -1,0 +1,33 @@
+date: 2026-12-05T17:18:42Z
+git_commit: 5efd9a60bbb16a41c576630c037c5910b9090a55
+git_dirty_files: 29
+jar_sha256: 84b5ba5bfb6603cb213d1c29a1906bf3dcc6f1145fe7a88973bf156fe592e610
+jvm: -Xms512m -Xmx512m -XX:+UseParallelGC
+time_command: /usr/bin/time -l (rss normalized to bytes)
+phase: snapshot
+date: 2026-12-05T17:18:42Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3410.75M  free = 1709.25M  (encrypted)
+load_avg:  2.89 2.57 2.52 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; charged; 0:00 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 96.9%:/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd; 60.8%:/Applications/Docker.app/Contents/MacOS/com.docker.backend; 40.9%:/System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine; 9.1%:/sbin/launchd; 2.0%:/Applications/Docker.app/Contents/MacOS/com.docker.build; 1.4%:bash; 
+other_cpu_pct: 213.5
+excluded_cpu_pct: 0.0
+top_other_processes: 96.9%:/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd; 60.8%:/Applications/Docker.app/Contents/MacOS/com.docker.backend; 40.9%:/System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine; 9.1%:/sbin/launchd; 2.0%:/Applications/Docker.app/Contents/MacOS/com.docker.build; 
+screening_suitability: UNSUITABLE (load1=2.89; virtual machine running; busy: /Applications/Docker.app/Contents/MacOS/com.docker.backend(60.8%) /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd(96.9%) ; other processes 213.5% CPU; )
+interference: load1=2.89; virtual machine running; busy: /Applications/Docker.app/Contents/MacOS/com.docker.backend(60.8%) /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd(96.9%) ; other processes 213.5% CPU; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)

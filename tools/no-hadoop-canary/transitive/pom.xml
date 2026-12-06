@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+    <relativePath>../../../pom.xml</relativePath>
+  </parent>
+  <groupId>io.github.xmlith.canary</groupId>
+  <artifactId>canary-transitive</artifactId>
+  <packaging>pom</packaging>
+  <dependencies>
+    <dependency>
+      <groupId>org.example.canary</groupId>
+      <artifactId>innocent-wrapper</artifactId>
+      <version>1.0.0</version>
+      <type>pom</type>
+    </dependency>
+  </dependencies>
+</project>

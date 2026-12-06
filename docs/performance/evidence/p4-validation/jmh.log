@@ -1,0 +1,3023 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-1M, validator = NATIVE)
+
+# Run progress: 0.00% complete, ETA 00:03:00
+# Fork: 1 of 1
+# Warmup Iteration   1: 2059.334 us/op
+# Warmup Iteration   2: 2035.655 us/op
+Iteration   1: 2029.539 us/op
+                 cpu.process.ns/op:       2036099.190 ns/op
+                 cpu.process.utilization: 1.003 cores
+                 gc.alloc.rate:           9.618 MB/sec
+                 gc.alloc.rate.norm:      20472.032 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 2030.091 us/op
+                 cpu.process.ns/op:       2032560.484 ns/op
+                 cpu.process.utilization: 1.001 cores
+                 gc.alloc.rate:           9.615 MB/sec
+                 gc.alloc.rate.norm:      20471.968 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 2024.777 us/op
+                 cpu.process.ns/op:       2026523.139 ns/op
+                 cpu.process.utilization: 1.001 cores
+                 gc.alloc.rate:           9.640 MB/sec
+                 gc.alloc.rate.norm:      20471.936 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  2028.135 ±(99.9%) 53.306 us/op [Average]
+  (min, avg, max) = (2024.777, 2028.135, 2030.091), stdev = 2.922
+  CI (99.9%): [1974.829, 2081.441] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  2031727.604 ±(99.9%) 88337.033 ns/op [Average]
+  (min, avg, max) = (2026523.139, 2031727.604, 2036099.190), stdev = 4842.051
+  CI (99.9%): [1943390.571, 2120064.637] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.002 ±(99.9%) 0.024 cores [Average]
+  (min, avg, max) = (1.001, 1.002, 1.003), stdev = 0.001
+  CI (99.9%): [0.978, 1.025] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  9.625 ±(99.9%) 0.252 MB/sec [Average]
+  (min, avg, max) = (9.615, 9.625, 9.640), stdev = 0.014
+  CI (99.9%): [9.372, 9.877] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  20471.979 ±(99.9%) 0.899 B/op [Average]
+  (min, avg, max) = (20471.936, 20471.979, 20472.032), stdev = 0.049
+  CI (99.9%): [20471.079, 20472.878] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-1M, validator = BRIDGE)
+
+# Run progress: 2.78% complete, ETA 00:03:02
+# Fork: 1 of 1
+# Warmup Iteration   1: 7102.853 us/op
+# Warmup Iteration   2: 6786.644 us/op
+Iteration   1: 6798.209 us/op
+                 cpu.process.ns/op:       7216709.459 ns/op
+                 cpu.process.utilization: 1.061 cores
+                 gc.alloc.rate:           1438.853 MB/sec
+                 gc.alloc.rate.norm:      10258633.189 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 6733.215 us/op
+                 cpu.process.ns/op:       6933893.333 ns/op
+                 cpu.process.utilization: 1.030 cores
+                 gc.alloc.rate:           1452.714 MB/sec
+                 gc.alloc.rate.norm:      10258436.373 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 6683.200 us/op
+                 cpu.process.ns/op:       7106192.053 ns/op
+                 cpu.process.utilization: 1.063 cores
+                 gc.alloc.rate:           1463.433 MB/sec
+                 gc.alloc.rate.norm:      10258166.464 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  6738.208 ±(99.9%) 1052.059 us/op [Average]
+  (min, avg, max) = (6683.200, 6738.208, 6798.209), stdev = 57.667
+  CI (99.9%): [5686.149, 7790.266] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  7085598.282 ±(99.9%) 2600246.877 ns/op [Average]
+  (min, avg, max) = (6933893.333, 7085598.282, 7216709.459), stdev = 142528.305
+  CI (99.9%): [4485351.405, 9685845.159] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.051 ±(99.9%) 0.343 cores [Average]
+  (min, avg, max) = (1.030, 1.051, 1.063), stdev = 0.019
+  CI (99.9%): [0.708, 1.395] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1451.667 ±(99.9%) 224.819 MB/sec [Average]
+  (min, avg, max) = (1438.853, 1451.667, 1463.433), stdev = 12.323
+  CI (99.9%): [1226.848, 1676.485] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  10258412.009 ±(99.9%) 4274.774 B/op [Average]
+  (min, avg, max) = (10258166.464, 10258412.009, 10258633.189), stdev = 234.315
+  CI (99.9%): [10254137.234, 10262686.783] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  7.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.333, 3.000), stdev = 0.577
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-1M, validator = PROVIDER_DIRECT)
+
+# Run progress: 5.56% complete, ETA 00:02:58
+# Fork: 1 of 1
+# Warmup Iteration   1: 6921.319 us/op
+# Warmup Iteration   2: 6144.613 us/op
+Iteration   1: 6095.071 us/op
+                 cpu.process.ns/op:       6492721.212 ns/op
+                 cpu.process.utilization: 1.065 cores
+                 gc.alloc.rate:           1115.366 MB/sec
+                 gc.alloc.rate.norm:      7129851.588 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 6121.331 us/op
+                 cpu.process.ns/op:       6521853.659 ns/op
+                 cpu.process.utilization: 1.065 cores
+                 gc.alloc.rate:           1110.539 MB/sec
+                 gc.alloc.rate.norm:      7129487.463 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 6079.007 us/op
+                 cpu.process.ns/op:       8499156.627 ns/op
+                 cpu.process.utilization: 1.398 cores
+                 gc.alloc.rate:           1118.152 MB/sec
+                 gc.alloc.rate.norm:      7129204.193 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  6098.470 ±(99.9%) 389.787 us/op [Average]
+  (min, avg, max) = (6079.007, 6098.470, 6121.331), stdev = 21.366
+  CI (99.9%): [5708.682, 6488.257] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  7171243.832 ±(99.9%) 20982077.333 ns/op [Average]
+  (min, avg, max) = (6492721.212, 7171243.832, 8499156.627), stdev = 1150098.459
+  CI (99.9%): [≈ 0, 28153321.165] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.176 ±(99.9%) 3.504 cores [Average]
+  (min, avg, max) = (1.065, 1.176, 1.398), stdev = 0.192
+  CI (99.9%): [≈ 0, 4.680] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1114.686 ±(99.9%) 70.274 MB/sec [Average]
+  (min, avg, max) = (1110.539, 1114.686, 1118.152), stdev = 3.852
+  CI (99.9%): [1044.412, 1184.960] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  7129514.415 ±(99.9%) 5920.780 B/op [Average]
+  (min, avg, max) = (7129204.193, 7129514.415, 7129851.588), stdev = 324.538
+  CI (99.9%): [7123593.634, 7135435.195] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-1M, validator = JDK_STREAM)
+
+# Run progress: 8.33% complete, ETA 00:02:53
+# Fork: 1 of 1
+# Warmup Iteration   1: 5608.801 us/op
+# Warmup Iteration   2: 5044.875 us/op
+Iteration   1: 5083.989 us/op
+                 cpu.process.ns/op:       5496898.477 ns/op
+                 cpu.process.utilization: 1.081 cores
+                 gc.alloc.rate:           788.801 MB/sec
+                 gc.alloc.rate.norm:      4205881.421 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 5353.795 us/op
+                 cpu.process.ns/op:       5775668.449 ns/op
+                 cpu.process.utilization: 1.078 cores
+                 gc.alloc.rate:           748.819 MB/sec
+                 gc.alloc.rate.norm:      4205276.278 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   3: 5346.281 us/op
+                 cpu.process.ns/op:       5854781.915 ns/op
+                 cpu.process.utilization: 1.095 cores
+                 gc.alloc.rate:           749.892 MB/sec
+                 gc.alloc.rate.norm:      4205014.085 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  5261.355 ±(99.9%) 2803.136 us/op [Average]
+  (min, avg, max) = (5083.989, 5261.355, 5353.795), stdev = 153.649
+  CI (99.9%): [2458.219, 8064.491] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  5709116.280 ±(99.9%) 3429724.378 ns/op [Average]
+  (min, avg, max) = (5496898.477, 5709116.280, 5854781.915), stdev = 187994.766
+  CI (99.9%): [2279391.903, 9138840.658] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.085 ±(99.9%) 0.161 cores [Average]
+  (min, avg, max) = (1.078, 1.085, 1.095), stdev = 0.009
+  CI (99.9%): [0.924, 1.246] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  762.504 ±(99.9%) 415.590 MB/sec [Average]
+  (min, avg, max) = (748.819, 762.504, 788.801), stdev = 22.780
+  CI (99.9%): [346.914, 1178.094] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  4205390.595 ±(99.9%) 8115.264 B/op [Average]
+  (min, avg, max) = (4205014.085, 4205390.595, 4205881.421), stdev = 444.825
+  CI (99.9%): [4197275.331, 4213505.859] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M, validator = NATIVE)
+
+# Run progress: 11.11% complete, ETA 00:02:47
+# Fork: 1 of 1
+# Warmup Iteration   1: 20144.087 us/op
+# Warmup Iteration   2: 20894.452 us/op
+Iteration   1: 21152.213 us/op
+                 cpu.process.ns/op:       21003625.000 ns/op
+                 cpu.process.utilization: 0.993 cores
+                 gc.alloc.rate:           0.932 MB/sec
+                 gc.alloc.rate.norm:      20684.333 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 20475.884 us/op
+                 cpu.process.ns/op:       20443285.714 ns/op
+                 cpu.process.utilization: 0.998 cores
+                 gc.alloc.rate:           0.963 MB/sec
+                 gc.alloc.rate.norm:      20681.633 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 20088.125 us/op
+                 cpu.process.ns/op:       20141117.647 ns/op
+                 cpu.process.utilization: 1.002 cores
+                 gc.alloc.rate:           0.981 MB/sec
+                 gc.alloc.rate.norm:      20675.294 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  20572.074 ±(99.9%) 9824.716 us/op [Average]
+  (min, avg, max) = (20088.125, 20572.074, 21152.213), stdev = 538.526
+  CI (99.9%): [10747.358, 30396.789] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  20529342.787 ±(99.9%) 7984293.855 ns/op [Average]
+  (min, avg, max) = (20141117.647, 20529342.787, 21003625.000), stdev = 437646.088
+  CI (99.9%): [12545048.933, 28513636.642] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  0.998 ±(99.9%) 0.088 cores [Average]
+  (min, avg, max) = (0.993, 0.998, 1.002), stdev = 0.005
+  CI (99.9%): [0.910, 1.086] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  0.959 ±(99.9%) 0.451 MB/sec [Average]
+  (min, avg, max) = (0.932, 0.959, 0.981), stdev = 0.025
+  CI (99.9%): [0.508, 1.410] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  20680.420 ±(99.9%) 84.651 B/op [Average]
+  (min, avg, max) = (20675.294, 20680.420, 20684.333), stdev = 4.640
+  CI (99.9%): [20595.769, 20765.071] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M, validator = BRIDGE)
+
+# Run progress: 13.89% complete, ETA 00:02:43
+# Fork: 1 of 1
+# Warmup Iteration   1: 73305.592 us/op
+# Warmup Iteration   2: 67194.908 us/op
+Iteration   1: 68039.222 us/op
+                 cpu.process.ns/op:       71625933.333 ns/op
+                 cpu.process.utilization: 1.053 cores
+                 gc.alloc.rate:           1425.402 MB/sec
+                 gc.alloc.rate.norm:      101712560.533 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 6.000 ms
+
+Iteration   2: 66988.303 us/op
+                 cpu.process.ns/op:       67423000.000 ns/op
+                 cpu.process.utilization: 1.006 cores
+                 gc.alloc.rate:           1447.770 MB/sec
+                 gc.alloc.rate.norm:      101712539.733 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 66250.440 us/op
+                 cpu.process.ns/op:       66681687.500 ns/op
+                 cpu.process.utilization: 1.006 cores
+                 gc.alloc.rate:           1463.813 MB/sec
+                 gc.alloc.rate.norm:      101712506.500 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 ≈ 0 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  67092.655 ±(99.9%) 16400.106 us/op [Average]
+  (min, avg, max) = (66250.440, 67092.655, 68039.222), stdev = 898.945
+  CI (99.9%): [50692.549, 83492.761] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  68576873.611 ±(99.9%) 48645989.168 ns/op [Average]
+  (min, avg, max) = (66681687.500, 68576873.611, 71625933.333), stdev = 2666450.815
+  CI (99.9%): [19930884.443, 117222862.779] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.022 ±(99.9%) 0.487 cores [Average]
+  (min, avg, max) = (1.006, 1.022, 1.053), stdev = 0.027
+  CI (99.9%): [0.535, 1.509] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1445.662 ±(99.9%) 351.961 MB/sec [Average]
+  (min, avg, max) = (1425.402, 1445.662, 1463.813), stdev = 19.292
+  CI (99.9%): [1093.700, 1797.623] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  101712535.589 ±(99.9%) 497.215 B/op [Average]
+  (min, avg, max) = (101712506.500, 101712535.589, 101712560.533), stdev = 27.254
+  CI (99.9%): [101712038.374, 101713032.804] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  8.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.667, 3.000), stdev = 0.577
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  7.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 2.333, 6.000), stdev = 3.215
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M, validator = PROVIDER_DIRECT)
+
+# Run progress: 16.67% complete, ETA 00:02:38
+# Fork: 1 of 1
+# Warmup Iteration   1: 65506.023 us/op
+# Warmup Iteration   2: 62406.564 us/op
+Iteration   1: 59513.596 us/op
+                 cpu.process.ns/op:       62981117.647 ns/op
+                 cpu.process.utilization: 1.058 cores
+                 gc.alloc.rate:           1116.292 MB/sec
+                 gc.alloc.rate.norm:      69675436.235 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   2: 60365.284 us/op
+                 cpu.process.ns/op:       62936176.471 ns/op
+                 cpu.process.utilization: 1.042 cores
+                 gc.alloc.rate:           1100.466 MB/sec
+                 gc.alloc.rate.norm:      69670200.941 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   3: 59664.699 us/op
+                 cpu.process.ns/op:       61312117.647 ns/op
+                 cpu.process.utilization: 1.027 cores
+                 gc.alloc.rate:           1113.323 MB/sec
+                 gc.alloc.rate.norm:      69669733.176 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  59847.859 ±(99.9%) 8290.450 us/op [Average]
+  (min, avg, max) = (59513.596, 59847.859, 60365.284), stdev = 454.428
+  CI (99.9%): [51557.409, 68138.310] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  62409803.922 ±(99.9%) 17347768.680 ns/op [Average]
+  (min, avg, max) = (61312117.647, 62409803.922, 62981117.647), stdev = 950889.739
+  CI (99.9%): [45062035.242, 79757572.601] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.043 ±(99.9%) 0.280 cores [Average]
+  (min, avg, max) = (1.027, 1.043, 1.058), stdev = 0.015
+  CI (99.9%): [0.763, 1.323] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1110.027 ±(99.9%) 153.476 MB/sec [Average]
+  (min, avg, max) = (1100.466, 1110.027, 1116.292), stdev = 8.413
+  CI (99.9%): [956.551, 1263.503] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  69671790.118 ±(99.9%) 57764.741 B/op [Average]
+  (min, avg, max) = (69669733.176, 69671790.118, 69675436.235), stdev = 3166.280
+  CI (99.9%): [69614025.377, 69729554.859] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  6.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.000, 2.000), stdev = 0.001
+  CI (99.9%): [6.000, 6.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  7.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.333, 3.000), stdev = 1.155
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M, validator = JDK_STREAM)
+
+# Run progress: 19.44% complete, ETA 00:02:34
+# Fork: 1 of 1
+# Warmup Iteration   1: 52094.652 us/op
+# Warmup Iteration   2: 49803.560 us/op
+Iteration   1: 51860.494 us/op
+                 cpu.process.ns/op:       52002450.000 ns/op
+                 cpu.process.utilization: 1.002 cores
+                 gc.alloc.rate:           757.722 MB/sec
+                 gc.alloc.rate.norm:      41217262.800 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 52392.554 us/op
+                 cpu.process.ns/op:       53439700.000 ns/op
+                 cpu.process.utilization: 1.019 cores
+                 gc.alloc.rate:           749.223 MB/sec
+                 gc.alloc.rate.norm:      41217382.000 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   3: 52396.542 us/op
+                 cpu.process.ns/op:       52832950.000 ns/op
+                 cpu.process.utilization: 1.008 cores
+                 gc.alloc.rate:           749.970 MB/sec
+                 gc.alloc.rate.norm:      41217380.400 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 3.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  52216.530 ±(99.9%) 5625.320 us/op [Average]
+  (min, avg, max) = (51860.494, 52216.530, 52396.542), stdev = 308.343
+  CI (99.9%): [46591.210, 57841.850] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  52758366.667 ±(99.9%) 13163245.993 ns/op [Average]
+  (min, avg, max) = (52002450.000, 52758366.667, 53439700.000), stdev = 721521.930
+  CI (99.9%): [39595120.674, 65921612.659] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.010 ±(99.9%) 0.150 cores [Average]
+  (min, avg, max) = (1.002, 1.010, 1.019), stdev = 0.008
+  CI (99.9%): [0.860, 1.160] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  752.305 ±(99.9%) 85.853 MB/sec [Average]
+  (min, avg, max) = (749.223, 752.305, 757.722), stdev = 4.706
+  CI (99.9%): [666.452, 838.158] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  41217341.733 ±(99.9%) 1247.195 B/op [Average]
+  (min, avg, max) = (41217262.800, 41217341.733, 41217382.000), stdev = 68.363
+  CI (99.9%): [41216094.539, 41218588.928] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  8.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 2.667, 3.000), stdev = 0.577
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-1M, validator = NATIVE)
+
+# Run progress: 22.22% complete, ETA 00:02:30
+# Fork: 1 of 1
+# Warmup Iteration   1: 2325.537 us/op
+# Warmup Iteration   2: 2272.909 us/op
+Iteration   1: 2325.202 us/op
+                 cpu.process.ns/op:       2361424.942 ns/op
+                 cpu.process.utilization: 1.015 cores
+                 gc.alloc.rate:           7.836 MB/sec
+                 gc.alloc.rate.norm:      19109.764 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 2368.510 us/op
+                 cpu.process.ns/op:       2337098.824 ns/op
+                 cpu.process.utilization: 0.987 cores
+                 gc.alloc.rate:           7.692 MB/sec
+                 gc.alloc.rate.norm:      19106.635 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 2272.373 us/op
+                 cpu.process.ns/op:       2271939.052 ns/op
+                 cpu.process.utilization: 1.000 cores
+                 gc.alloc.rate:           8.017 MB/sec
+                 gc.alloc.rate.norm:      19105.878 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  2322.028 ±(99.9%) 878.379 us/op [Average]
+  (min, avg, max) = (2272.373, 2322.028, 2368.510), stdev = 48.147
+  CI (99.9%): [1443.650, 3200.407] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  2323487.606 ±(99.9%) 844130.577 ns/op [Average]
+  (min, avg, max) = (2271939.052, 2323487.606, 2361424.942), stdev = 46269.645
+  CI (99.9%): [1479357.029, 3167618.183] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.001 ±(99.9%) 0.264 cores [Average]
+  (min, avg, max) = (0.987, 1.001, 1.015), stdev = 0.014
+  CI (99.9%): [0.737, 1.264] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  7.848 ±(99.9%) 2.971 MB/sec [Average]
+  (min, avg, max) = (7.692, 7.848, 8.017), stdev = 0.163
+  CI (99.9%): [4.877, 10.819] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  19107.426 ±(99.9%) 37.587 B/op [Average]
+  (min, avg, max) = (19105.878, 19107.426, 19109.764), stdev = 2.060
+  CI (99.9%): [19069.839, 19145.013] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-1M, validator = BRIDGE)
+
+# Run progress: 25.00% complete, ETA 00:02:24
+# Fork: 1 of 1
+# Warmup Iteration   1: 6103.143 us/op
+# Warmup Iteration   2: 5124.956 us/op
+Iteration   1: 5089.744 us/op
+                 cpu.process.ns/op:       5435308.081 ns/op
+                 cpu.process.utilization: 1.068 cores
+                 gc.alloc.rate:           1101.540 MB/sec
+                 gc.alloc.rate.norm:      5879975.636 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 5171.912 us/op
+                 cpu.process.ns/op:       5541825.641 ns/op
+                 cpu.process.utilization: 1.071 cores
+                 gc.alloc.rate:           1083.933 MB/sec
+                 gc.alloc.rate.norm:      5879697.067 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 5069.595 us/op
+                 cpu.process.ns/op:       5569829.146 ns/op
+                 cpu.process.utilization: 1.098 cores
+                 gc.alloc.rate:           1105.780 MB/sec
+                 gc.alloc.rate.norm:      5879583.035 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  5110.417 ±(99.9%) 988.825 us/op [Average]
+  (min, avg, max) = (5069.595, 5110.417, 5171.912), stdev = 54.201
+  CI (99.9%): [4121.592, 6099.241] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  5515654.289 ±(99.9%) 1294878.206 ns/op [Average]
+  (min, avg, max) = (5435308.081, 5515654.289, 5569829.146), stdev = 70976.644
+  CI (99.9%): [4220776.083, 6810532.495] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.079 ±(99.9%) 0.306 cores [Average]
+  (min, avg, max) = (1.068, 1.079, 1.098), stdev = 0.017
+  CI (99.9%): [0.773, 1.386] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1097.084 ±(99.9%) 211.352 MB/sec [Average]
+  (min, avg, max) = (1083.933, 1097.084, 1105.780), stdev = 11.585
+  CI (99.9%): [885.732, 1308.436] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  5879751.913 ±(99.9%) 3684.599 B/op [Average]
+  (min, avg, max) = (5879583.035, 5879751.913, 5879975.636), stdev = 201.965
+  CI (99.9%): [5876067.313, 5883436.512] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-1M, validator = PROVIDER_DIRECT)
+
+# Run progress: 27.78% complete, ETA 00:02:19
+# Fork: 1 of 1
+# Warmup Iteration   1: 7089.894 us/op
+# Warmup Iteration   2: 6171.498 us/op
+Iteration   1: 6025.386 us/op
+                 cpu.process.ns/op:       6407724.551 ns/op
+                 cpu.process.utilization: 1.063 cores
+                 gc.alloc.rate:           935.613 MB/sec
+                 gc.alloc.rate.norm:      5912289.437 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 6086.530 us/op
+                 cpu.process.ns/op:       6471174.699 ns/op
+                 cpu.process.utilization: 1.063 cores
+                 gc.alloc.rate:           926.122 MB/sec
+                 gc.alloc.rate.norm:      5911922.169 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 6411.279 us/op
+                 cpu.process.ns/op:       9060318.471 ns/op
+                 cpu.process.utilization: 1.413 cores
+                 gc.alloc.rate:           879.129 MB/sec
+                 gc.alloc.rate.norm:      5911579.618 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  6174.399 ±(99.9%) 3783.937 us/op [Average]
+  (min, avg, max) = (6025.386, 6174.399, 6411.279), stdev = 207.410
+  CI (99.9%): [2390.462, 9958.335] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  7313072.574 ±(99.9%) 27611725.993 ns/op [Average]
+  (min, avg, max) = (6407724.551, 7313072.574, 9060318.471), stdev = 1513491.873
+  CI (99.9%): [≈ 0, 34924798.567] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.180 ±(99.9%) 3.684 cores [Average]
+  (min, avg, max) = (1.063, 1.180, 1.413), stdev = 0.202
+  CI (99.9%): [≈ 0, 4.863] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  913.621 ±(99.9%) 551.796 MB/sec [Average]
+  (min, avg, max) = (879.129, 913.621, 935.613), stdev = 30.246
+  CI (99.9%): [361.826, 1465.417] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  5911930.408 ±(99.9%) 6476.182 B/op [Average]
+  (min, avg, max) = (5911579.618, 5911930.408, 5912289.437), stdev = 354.981
+  CI (99.9%): [5905454.226, 5918406.589] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  5.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-1M, validator = JDK_STREAM)
+
+# Run progress: 30.56% complete, ETA 00:02:13
+# Fork: 1 of 1
+# Warmup Iteration   1: 6613.450 us/op
+# Warmup Iteration   2: 7092.491 us/op
+Iteration   1: 5795.193 us/op
+                 cpu.process.ns/op:       6309229.885 ns/op
+                 cpu.process.utilization: 1.089 cores
+                 gc.alloc.rate:           949.206 MB/sec
+                 gc.alloc.rate.norm:      5769152.184 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 6254.164 us/op
+                 cpu.process.ns/op:       6490869.565 ns/op
+                 cpu.process.utilization: 1.038 cores
+                 gc.alloc.rate:           879.432 MB/sec
+                 gc.alloc.rate.norm:      5768493.019 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 5832.740 us/op
+                 cpu.process.ns/op:       6272601.156 ns/op
+                 cpu.process.utilization: 1.075 cores
+                 gc.alloc.rate:           942.913 MB/sec
+                 gc.alloc.rate.norm:      5768244.301 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  5960.699 ±(99.9%) 4649.232 us/op [Average]
+  (min, avg, max) = (5795.193, 5960.699, 6254.164), stdev = 254.840
+  CI (99.9%): [1311.467, 10609.931] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  6357566.869 ±(99.9%) 2132458.056 ns/op [Average]
+  (min, avg, max) = (6272601.156, 6357566.869, 6490869.565), stdev = 116887.222
+  CI (99.9%): [4225108.812, 8490024.925] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.067 ±(99.9%) 0.481 cores [Average]
+  (min, avg, max) = (1.038, 1.067, 1.089), stdev = 0.026
+  CI (99.9%): [0.586, 1.548] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  923.850 ±(99.9%) 704.131 MB/sec [Average]
+  (min, avg, max) = (879.432, 923.850, 949.206), stdev = 38.596
+  CI (99.9%): [219.719, 1627.982] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  5768629.834 ±(99.9%) 8559.047 B/op [Average]
+  (min, avg, max) = (5768244.301, 5768629.834, 5769152.184), stdev = 469.150
+  CI (99.9%): [5760070.788, 5777188.881] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M, validator = NATIVE)
+
+# Run progress: 33.33% complete, ETA 00:02:08
+# Fork: 1 of 1
+# Warmup Iteration   1: 31437.889 us/op
+# Warmup Iteration   2: 22609.033 us/op
+Iteration   1: 22560.588 us/op
+                 cpu.process.ns/op:       22955155.556 ns/op
+                 cpu.process.utilization: 1.017 cores
+                 gc.alloc.rate:           0.817 MB/sec
+                 gc.alloc.rate.norm:      19328.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 23342.673 us/op
+                 cpu.process.ns/op:       23259795.455 ns/op
+                 cpu.process.utilization: 0.996 cores
+                 gc.alloc.rate:           0.790 MB/sec
+                 gc.alloc.rate.norm:      19332.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 24080.038 us/op
+                 cpu.process.ns/op:       23597428.571 ns/op
+                 cpu.process.utilization: 0.980 cores
+                 gc.alloc.rate:           0.766 MB/sec
+                 gc.alloc.rate.norm:      19340.571 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  23327.766 ±(99.9%) 13862.211 us/op [Average]
+  (min, avg, max) = (22560.588, 23327.766, 24080.038), stdev = 759.835
+  CI (99.9%): [9465.556, 37189.977] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  23270793.194 ±(99.9%) 5861301.511 ns/op [Average]
+  (min, avg, max) = (22955155.556, 23270793.194, 23597428.571), stdev = 321277.714
+  CI (99.9%): [17409491.683, 29132094.704] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  0.998 ±(99.9%) 0.345 cores [Average]
+  (min, avg, max) = (0.980, 0.998, 1.017), stdev = 0.019
+  CI (99.9%): [0.653, 1.343] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  0.791 ±(99.9%) 0.467 MB/sec [Average]
+  (min, avg, max) = (0.766, 0.791, 0.817), stdev = 0.026
+  CI (99.9%): [0.323, 1.258] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  19333.524 ±(99.9%) 117.175 B/op [Average]
+  (min, avg, max) = (19328.000, 19333.524, 19340.571), stdev = 6.423
+  CI (99.9%): [19216.349, 19450.699] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M, validator = BRIDGE)
+
+# Run progress: 36.11% complete, ETA 00:02:03
+# Fork: 1 of 1
+# Warmup Iteration   1: 56061.685 us/op
+# Warmup Iteration   2: 53189.921 us/op
+Iteration   1: 53166.581 us/op
+                 cpu.process.ns/op:       54079736.842 ns/op
+                 cpu.process.utilization: 1.017 cores
+                 gc.alloc.rate:           1041.045 MB/sec
+                 gc.alloc.rate.norm:      58047587.789 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   2: 53246.116 us/op
+                 cpu.process.ns/op:       54515473.684 ns/op
+                 cpu.process.utilization: 1.024 cores
+                 gc.alloc.rate:           1039.464 MB/sec
+                 gc.alloc.rate.norm:      58047587.789 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 5.000 ms
+
+Iteration   3: 52704.225 us/op
+                 cpu.process.ns/op:       53927850.000 ns/op
+                 cpu.process.utilization: 1.023 cores
+                 gc.alloc.rate:           1050.130 MB/sec
+                 gc.alloc.rate.norm:      58047566.800 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  53038.974 ±(99.9%) 5338.407 us/op [Average]
+  (min, avg, max) = (52704.225, 53038.974, 53246.116), stdev = 292.616
+  CI (99.9%): [47700.567, 58377.381] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  54174353.509 ±(99.9%) 5564773.059 ns/op [Average]
+  (min, avg, max) = (53927850.000, 54174353.509, 54515473.684), stdev = 305023.989
+  CI (99.9%): [48609580.450, 59739126.568] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.021 ±(99.9%) 0.067 cores [Average]
+  (min, avg, max) = (1.017, 1.021, 1.024), stdev = 0.004
+  CI (99.9%): [0.954, 1.088] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1043.546 ±(99.9%) 105.015 MB/sec [Average]
+  (min, avg, max) = (1039.464, 1043.546, 1050.130), stdev = 5.756
+  CI (99.9%): [938.531, 1148.561] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  58047580.793 ±(99.9%) 221.083 B/op [Average]
+  (min, avg, max) = (58047566.800, 58047580.793, 58047587.789), stdev = 12.118
+  CI (99.9%): [58047359.710, 58047801.875] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  6.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.000, 2.000), stdev = 0.001
+  CI (99.9%): [6.000, 6.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  9.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 3.000, 5.000), stdev = 2.000
+  CI (99.9%): [9.000, 9.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M, validator = PROVIDER_DIRECT)
+
+# Run progress: 38.89% complete, ETA 00:01:58
+# Fork: 1 of 1
+# Warmup Iteration   1: 66506.550 us/op
+# Warmup Iteration   2: 60771.890 us/op
+Iteration   1: 60217.711 us/op
+                 cpu.process.ns/op:       63445117.647 ns/op
+                 cpu.process.utilization: 1.053 cores
+                 gc.alloc.rate:           911.581 MB/sec
+                 gc.alloc.rate.norm:      57570063.059 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 60476.711 us/op
+                 cpu.process.ns/op:       63743705.882 ns/op
+                 cpu.process.utilization: 1.054 cores
+                 gc.alloc.rate:           907.554 MB/sec
+                 gc.alloc.rate.norm:      57564738.353 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 7.000 ms
+
+Iteration   3: 59930.770 us/op
+                 cpu.process.ns/op:       61340529.412 ns/op
+                 cpu.process.utilization: 1.023 cores
+                 gc.alloc.rate:           915.800 MB/sec
+                 gc.alloc.rate.norm:      57564357.176 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 ≈ 0 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  60208.397 ±(99.9%) 4982.173 us/op [Average]
+  (min, avg, max) = (59930.770, 60208.397, 60476.711), stdev = 273.090
+  CI (99.9%): [55226.224, 65190.570] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  62843117.647 ±(99.9%) 23895915.205 ns/op [Average]
+  (min, avg, max) = (61340529.412, 62843117.647, 63743705.882), stdev = 1309815.746
+  CI (99.9%): [38947202.443, 86739032.852] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.044 ±(99.9%) 0.319 cores [Average]
+  (min, avg, max) = (1.023, 1.044, 1.054), stdev = 0.018
+  CI (99.9%): [0.724, 1.363] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  911.645 ±(99.9%) 75.225 MB/sec [Average]
+  (min, avg, max) = (907.554, 911.645, 915.800), stdev = 4.123
+  CI (99.9%): [836.420, 986.870] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  57566386.196 ±(99.9%) 58196.656 B/op [Average]
+  (min, avg, max) = (57564357.176, 57566386.196, 57570063.059), stdev = 3189.955
+  CI (99.9%): [57508189.540, 57624582.852] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  6.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.000, 2.000), stdev = 0.001
+  CI (99.9%): [6.000, 6.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  9.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 3.000, 7.000), stdev = 3.606
+  CI (99.9%): [9.000, 9.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M, validator = JDK_STREAM)
+
+# Run progress: 41.67% complete, ETA 00:01:53
+# Fork: 1 of 1
+# Warmup Iteration   1: 62746.951 us/op
+# Warmup Iteration   2: 57755.465 us/op
+Iteration   1: 57431.215 us/op
+                 cpu.process.ns/op:       57825611.111 ns/op
+                 cpu.process.utilization: 1.007 cores
+                 gc.alloc.rate:           944.215 MB/sec
+                 gc.alloc.rate.norm:      56871563.111 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 60187.524 us/op
+                 cpu.process.ns/op:       62146588.235 ns/op
+                 cpu.process.utilization: 1.032 cores
+                 gc.alloc.rate:           900.951 MB/sec
+                 gc.alloc.rate.norm:      56871589.176 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 7.000 ms
+
+Iteration   3: 58421.060 us/op
+                 cpu.process.ns/op:       58722555.556 ns/op
+                 cpu.process.utilization: 1.005 cores
+                 gc.alloc.rate:           928.170 MB/sec
+                 gc.alloc.rate.norm:      56871695.556 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 ≈ 0 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  58679.933 ±(99.9%) 25473.173 us/op [Average]
+  (min, avg, max) = (57431.215, 58679.933, 60187.524), stdev = 1396.271
+  CI (99.9%): [33206.760, 84153.107] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  59564918.301 ±(99.9%) 41601656.759 ns/op [Average]
+  (min, avg, max) = (57825611.111, 59564918.301, 62146588.235), stdev = 2280327.185
+  CI (99.9%): [17963261.542, 101166575.059] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.015 ±(99.9%) 0.280 cores [Average]
+  (min, avg, max) = (1.005, 1.015, 1.032), stdev = 0.015
+  CI (99.9%): [0.735, 1.295] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  924.446 ±(99.9%) 399.012 MB/sec [Average]
+  (min, avg, max) = (900.951, 924.446, 944.215), stdev = 21.871
+  CI (99.9%): [525.434, 1323.458] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  56871615.948 ±(99.9%) 1280.042 B/op [Average]
+  (min, avg, max) = (56871563.111, 56871615.948, 56871695.556), stdev = 70.163
+  CI (99.9%): [56870335.906, 56872895.990] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  8.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 2.667, 7.000), stdev = 3.786
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ATTR-1M, validator = NATIVE)
+
+# Run progress: 44.44% complete, ETA 00:01:48
+# Fork: 1 of 1
+# Warmup Iteration   1: 3394.843 us/op
+# Warmup Iteration   2: 3331.740 us/op
+Iteration   1: 3240.352 us/op
+                 cpu.process.ns/op:       3312176.849 ns/op
+                 cpu.process.utilization: 1.022 cores
+                 gc.alloc.rate:           166.880 MB/sec
+                 gc.alloc.rate.norm:      567126.508 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 3217.147 us/op
+                 cpu.process.ns/op:       3236613.419 ns/op
+                 cpu.process.utilization: 1.006 cores
+                 gc.alloc.rate:           168.067 MB/sec
+                 gc.alloc.rate.norm:      567066.633 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 3221.515 us/op
+                 cpu.process.ns/op:       3218310.897 ns/op
+                 cpu.process.utilization: 0.999 cores
+                 gc.alloc.rate:           167.831 MB/sec
+                 gc.alloc.rate.norm:      567065.385 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  3226.338 ±(99.9%) 224.968 us/op [Average]
+  (min, avg, max) = (3217.147, 3226.338, 3240.352), stdev = 12.331
+  CI (99.9%): [3001.370, 3451.306] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  3255700.388 ±(99.9%) 907785.810 ns/op [Average]
+  (min, avg, max) = (3218310.897, 3255700.388, 3312176.849), stdev = 49758.803
+  CI (99.9%): [2347914.578, 4163486.199] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.009 ±(99.9%) 0.217 cores [Average]
+  (min, avg, max) = (0.999, 1.009, 1.022), stdev = 0.012
+  CI (99.9%): [0.792, 1.226] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  167.593 ±(99.9%) 11.464 MB/sec [Average]
+  (min, avg, max) = (166.880, 167.593, 168.067), stdev = 0.628
+  CI (99.9%): [156.129, 179.057] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  567086.175 ±(99.9%) 637.343 B/op [Average]
+  (min, avg, max) = (567065.385, 567086.175, 567126.508), stdev = 34.935
+  CI (99.9%): [566448.832, 567723.518] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  1.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0.333, 1.000), stdev = 0.577
+  CI (99.9%): [1.000, 1.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  1.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0.333, 1.000), stdev = 0.577
+  CI (99.9%): [1.000, 1.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ATTR-1M, validator = BRIDGE)
+
+# Run progress: 47.22% complete, ETA 00:01:42
+# Fork: 1 of 1
+# Warmup Iteration   1: 8892.303 us/op
+# Warmup Iteration   2: 8169.559 us/op
+Iteration   1: 8012.152 us/op
+                 cpu.process.ns/op:       8273753.968 ns/op
+                 cpu.process.utilization: 1.032 cores
+                 gc.alloc.rate:           1972.663 MB/sec
+                 gc.alloc.rate.norm:      16575823.429 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 7847.313 us/op
+                 cpu.process.ns/op:       8149689.922 ns/op
+                 cpu.process.utilization: 1.038 cores
+                 gc.alloc.rate:           2014.023 MB/sec
+                 gc.alloc.rate.norm:      16575665.550 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 7798.685 us/op
+                 cpu.process.ns/op:       8203899.225 ns/op
+                 cpu.process.utilization: 1.052 cores
+                 gc.alloc.rate:           2026.564 MB/sec
+                 gc.alloc.rate.norm:      16575538.171 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  7886.050 ±(99.9%) 2041.138 us/op [Average]
+  (min, avg, max) = (7798.685, 7886.050, 8012.152), stdev = 111.882
+  CI (99.9%): [5844.912, 9927.188] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  8209114.372 ±(99.9%) 1134690.647 ns/op [Average]
+  (min, avg, max) = (8149689.922, 8209114.372, 8273753.968), stdev = 62196.223
+  CI (99.9%): [7074423.725, 9343805.019] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.041 ±(99.9%) 0.180 cores [Average]
+  (min, avg, max) = (1.032, 1.041, 1.052), stdev = 0.010
+  CI (99.9%): [0.861, 1.221] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  2004.417 ±(99.9%) 514.569 MB/sec [Average]
+  (min, avg, max) = (1972.663, 2004.417, 2026.564), stdev = 28.205
+  CI (99.9%): [1489.848, 2518.986] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  16575675.717 ±(99.9%) 2607.037 B/op [Average]
+  (min, avg, max) = (16575538.171, 16575675.717, 16575823.429), stdev = 142.900
+  CI (99.9%): [16573068.680, 16578282.753] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  9.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.000, 3.000), stdev = 0.001
+  CI (99.9%): [9.000, 9.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  3.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.000, 1.000), stdev = 0.001
+  CI (99.9%): [3.000, 3.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ATTR-1M, validator = PROVIDER_DIRECT)
+
+# Run progress: 50.00% complete, ETA 00:01:37
+# Fork: 1 of 1
+# Warmup Iteration   1: 10536.559 us/op
+# Warmup Iteration   2: 9242.148 us/op
+Iteration   1: 9187.234 us/op
+                 cpu.process.ns/op:       9587709.091 ns/op
+                 cpu.process.utilization: 1.043 cores
+                 gc.alloc.rate:           1626.410 MB/sec
+                 gc.alloc.rate.norm:      15671234.982 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 9109.076 us/op
+                 cpu.process.ns/op:       9427801.802 ns/op
+                 cpu.process.utilization: 1.035 cores
+                 gc.alloc.rate:           1640.407 MB/sec
+                 gc.alloc.rate.norm:      15671182.270 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 9097.652 us/op
+                 cpu.process.ns/op:       9439729.730 ns/op
+                 cpu.process.utilization: 1.037 cores
+                 gc.alloc.rate:           1642.339 MB/sec
+                 gc.alloc.rate.norm:      15670928.937 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 ≈ 0 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  9131.321 ±(99.9%) 889.528 us/op [Average]
+  (min, avg, max) = (9097.652, 9131.321, 9187.234), stdev = 48.758
+  CI (99.9%): [8241.792, 10020.849] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  9485080.207 ±(99.9%) 1625134.252 ns/op [Average]
+  (min, avg, max) = (9427801.802, 9485080.207, 9587709.091), stdev = 89079.092
+  CI (99.9%): [7859945.956, 11110214.459] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.039 ±(99.9%) 0.081 cores [Average]
+  (min, avg, max) = (1.035, 1.039, 1.043), stdev = 0.004
+  CI (99.9%): [0.958, 1.119] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1636.385 ±(99.9%) 158.589 MB/sec [Average]
+  (min, avg, max) = (1626.410, 1636.385, 1642.339), stdev = 8.693
+  CI (99.9%): [1477.796, 1794.974] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  15671115.396 ±(99.9%) 2984.952 B/op [Average]
+  (min, avg, max) = (15670928.937, 15671115.396, 15671234.982), stdev = 163.615
+  CI (99.9%): [15668130.445, 15674100.348] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  7.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.333, 3.000), stdev = 0.577
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  3.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 1.000, 2.000), stdev = 1.000
+  CI (99.9%): [3.000, 3.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ATTR-1M, validator = JDK_STREAM)
+
+# Run progress: 52.78% complete, ETA 00:01:31
+# Fork: 1 of 1
+# Warmup Iteration   1: 9619.428 us/op
+# Warmup Iteration   2: 8721.788 us/op
+Iteration   1: 8818.971 us/op
+                 cpu.process.ns/op:       9321017.544 ns/op
+                 cpu.process.utilization: 1.057 cores
+                 gc.alloc.rate:           1793.510 MB/sec
+                 gc.alloc.rate.norm:      16588389.193 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 8574.324 us/op
+                 cpu.process.ns/op:       8889644.068 ns/op
+                 cpu.process.utilization: 1.037 cores
+                 gc.alloc.rate:           1844.685 MB/sec
+                 gc.alloc.rate.norm:      16588217.492 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 8518.793 us/op
+                 cpu.process.ns/op:       8892101.695 ns/op
+                 cpu.process.utilization: 1.044 cores
+                 gc.alloc.rate:           1856.580 MB/sec
+                 gc.alloc.rate.norm:      16587716.203 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 ≈ 0 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  8637.363 ±(99.9%) 2913.699 us/op [Average]
+  (min, avg, max) = (8518.793, 8637.363, 8818.971), stdev = 159.710
+  CI (99.9%): [5723.664, 11551.062] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  9034254.436 ±(99.9%) 4530777.018 ns/op [Average]
+  (min, avg, max) = (8889644.068, 9034254.436, 9321017.544), stdev = 248347.177
+  CI (99.9%): [4503477.418, 13565031.453] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.046 ±(99.9%) 0.186 cores [Average]
+  (min, avg, max) = (1.037, 1.046, 1.057), stdev = 0.010
+  CI (99.9%): [0.859, 1.232] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1831.592 ±(99.9%) 611.374 MB/sec [Average]
+  (min, avg, max) = (1793.510, 1831.592, 1856.580), stdev = 33.511
+  CI (99.9%): [1220.217, 2442.966] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  16588107.629 ±(99.9%) 6379.593 B/op [Average]
+  (min, avg, max) = (16587716.203, 16588107.629, 16588389.193), stdev = 349.687
+  CI (99.9%): [16581728.036, 16594487.223] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  9.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.000, 3.000), stdev = 0.001
+  CI (99.9%): [9.000, 9.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  3.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 1.000, 2.000), stdev = 1.000
+  CI (99.9%): [3.000, 3.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = NEST-1M, validator = NATIVE)
+
+# Run progress: 55.56% complete, ETA 00:01:26
+# Fork: 1 of 1
+# Warmup Iteration   1: 2465.074 us/op
+# Warmup Iteration   2: 2351.078 us/op
+Iteration   1: 2343.251 us/op
+                 cpu.process.ns/op:       2393766.900 ns/op
+                 cpu.process.utilization: 1.021 cores
+                 gc.alloc.rate:           5.786 MB/sec
+                 gc.alloc.rate.norm:      14219.935 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 2348.914 us/op
+                 cpu.process.ns/op:       2344144.860 ns/op
+                 cpu.process.utilization: 0.998 cores
+                 gc.alloc.rate:           5.768 MB/sec
+                 gc.alloc.rate.norm:      14210.505 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 2340.940 us/op
+                 cpu.process.ns/op:       2341851.163 ns/op
+                 cpu.process.utilization: 1.000 cores
+                 gc.alloc.rate:           5.788 MB/sec
+                 gc.alloc.rate.norm:      14210.419 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  2344.368 ±(99.9%) 74.843 us/op [Average]
+  (min, avg, max) = (2340.940, 2344.368, 2348.914), stdev = 4.102
+  CI (99.9%): [2269.525, 2419.212] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  2359920.974 ±(99.9%) 535158.785 ns/op [Average]
+  (min, avg, max) = (2341851.163, 2359920.974, 2393766.900), stdev = 29333.859
+  CI (99.9%): [1824762.189, 2895079.759] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.006 ±(99.9%) 0.237 cores [Average]
+  (min, avg, max) = (0.998, 1.006, 1.021), stdev = 0.013
+  CI (99.9%): [0.769, 1.244] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  5.781 ±(99.9%) 0.198 MB/sec [Average]
+  (min, avg, max) = (5.768, 5.781, 5.788), stdev = 0.011
+  CI (99.9%): [5.582, 5.979] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  14213.619 ±(99.9%) 99.783 B/op [Average]
+  (min, avg, max) = (14210.419, 14213.619, 14219.935), stdev = 5.469
+  CI (99.9%): [14113.836, 14313.403] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = NEST-1M, validator = BRIDGE)
+
+# Run progress: 58.33% complete, ETA 00:01:20
+# Fork: 1 of 1
+# Warmup Iteration   1: 5467.434 us/op
+# Warmup Iteration   2: 4823.923 us/op
+Iteration   1: 4747.632 us/op
+                 cpu.process.ns/op:       5198452.830 ns/op
+                 cpu.process.utilization: 1.095 cores
+                 gc.alloc.rate:           815.237 MB/sec
+                 gc.alloc.rate.norm:      4059203.811 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 4742.420 us/op
+                 cpu.process.ns/op:       4980613.208 ns/op
+                 cpu.process.utilization: 1.050 cores
+                 gc.alloc.rate:           816.080 MB/sec
+                 gc.alloc.rate.norm:      4058895.585 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   3: 4775.347 us/op
+                 cpu.process.ns/op:       5422691.943 ns/op
+                 cpu.process.utilization: 1.135 cores
+                 gc.alloc.rate:           810.394 MB/sec
+                 gc.alloc.rate.norm:      4058783.052 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  4755.133 ±(99.9%) 322.893 us/op [Average]
+  (min, avg, max) = (4742.420, 4755.133, 4775.347), stdev = 17.699
+  CI (99.9%): [4432.240, 5078.026] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  5200585.994 ±(99.9%) 4032721.761 ns/op [Average]
+  (min, avg, max) = (4980613.208, 5200585.994, 5422691.943), stdev = 221047.088
+  CI (99.9%): [1167864.233, 9233307.755] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.093 ±(99.9%) 0.778 cores [Average]
+  (min, avg, max) = (1.050, 1.093, 1.135), stdev = 0.043
+  CI (99.9%): [0.315, 1.871] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  813.904 ±(99.9%) 55.980 MB/sec [Average]
+  (min, avg, max) = (810.394, 813.904, 816.080), stdev = 3.068
+  CI (99.9%): [757.923, 869.884] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  4058960.816 ±(99.9%) 3974.072 B/op [Average]
+  (min, avg, max) = (4058783.052, 4058960.816, 4059203.811), stdev = 217.832
+  CI (99.9%): [4054986.744, 4062934.888] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = NEST-1M, validator = PROVIDER_DIRECT)
+
+# Run progress: 61.11% complete, ETA 00:01:15
+# Fork: 1 of 1
+# Warmup Iteration   1: 6471.189 us/op
+# Warmup Iteration   2: 5451.039 us/op
+Iteration   1: 5256.786 us/op
+                 cpu.process.ns/op:       5646549.738 ns/op
+                 cpu.process.utilization: 1.074 cores
+                 gc.alloc.rate:           753.608 MB/sec
+                 gc.alloc.rate.norm:      4154797.110 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 5297.145 us/op
+                 cpu.process.ns/op:       6346684.211 ns/op
+                 cpu.process.utilization: 1.198 cores
+                 gc.alloc.rate:           747.819 MB/sec
+                 gc.alloc.rate.norm:      4154510.863 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 5321.962 us/op
+                 cpu.process.ns/op:       6836539.683 ns/op
+                 cpu.process.utilization: 1.284 cores
+                 gc.alloc.rate:           744.219 MB/sec
+                 gc.alloc.rate.norm:      4154126.392 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  5291.964 ±(99.9%) 600.136 us/op [Average]
+  (min, avg, max) = (5256.786, 5291.964, 5321.962), stdev = 32.895
+  CI (99.9%): [4691.828, 5892.100] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  6276591.210 ±(99.9%) 10911268.215 ns/op [Average]
+  (min, avg, max) = (5646549.738, 6276591.210, 6836539.683), stdev = 598083.429
+  CI (99.9%): [≈ 0, 17187859.425] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.185 ±(99.9%) 1.929 cores [Average]
+  (min, avg, max) = (1.074, 1.185, 1.284), stdev = 0.106
+  CI (99.9%): [≈ 0, 3.114] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  748.549 ±(99.9%) 86.422 MB/sec [Average]
+  (min, avg, max) = (744.219, 748.549, 753.608), stdev = 4.737
+  CI (99.9%): [662.127, 834.970] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  4154478.122 ±(99.9%) 6140.031 B/op [Average]
+  (min, avg, max) = (4154126.392, 4154478.122, 4154797.110), stdev = 336.556
+  CI (99.9%): [4148338.091, 4160618.152] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = NEST-1M, validator = JDK_STREAM)
+
+# Run progress: 63.89% complete, ETA 00:01:09
+# Fork: 1 of 1
+# Warmup Iteration   1: 5973.078 us/op
+# Warmup Iteration   2: 5037.325 us/op
+Iteration   1: 4848.470 us/op
+                 cpu.process.ns/op:       5303846.154 ns/op
+                 cpu.process.utilization: 1.094 cores
+                 gc.alloc.rate:           800.836 MB/sec
+                 gc.alloc.rate.norm:      4072205.115 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 4992.421 us/op
+                 cpu.process.ns/op:       5316636.816 ns/op
+                 cpu.process.utilization: 1.065 cores
+                 gc.alloc.rate:           777.599 MB/sec
+                 gc.alloc.rate.norm:      4071422.368 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   3: 4974.517 us/op
+                 cpu.process.ns/op:       5368073.892 ns/op
+                 cpu.process.utilization: 1.079 cores
+                 gc.alloc.rate:           780.343 MB/sec
+                 gc.alloc.rate.norm:      4071334.030 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  4938.469 ±(99.9%) 1431.291 us/op [Average]
+  (min, avg, max) = (4848.470, 4938.469, 4992.421), stdev = 78.454
+  CI (99.9%): [3507.179, 6369.760] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  5329518.954 ±(99.9%) 620222.897 ns/op [Average]
+  (min, avg, max) = (5303846.154, 5329518.954, 5368073.892), stdev = 33996.510
+  CI (99.9%): [4709296.056, 5949741.851] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.079 ±(99.9%) 0.264 cores [Average]
+  (min, avg, max) = (1.065, 1.079, 1.094), stdev = 0.014
+  CI (99.9%): [0.815, 1.343] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  786.259 ±(99.9%) 231.661 MB/sec [Average]
+  (min, avg, max) = (777.599, 786.259, 800.836), stdev = 12.698
+  CI (99.9%): [554.598, 1017.921] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  4071653.838 ±(99.9%) 8747.123 B/op [Average]
+  (min, avg, max) = (4071334.030, 4071653.838, 4072205.115), stdev = 479.459
+  CI (99.9%): [4062906.715, 4080400.961] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  5.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVLAST, validator = NATIVE)
+
+# Run progress: 66.67% complete, ETA 00:01:04
+# Fork: 1 of 1
+# Warmup Iteration   1: 21093.760 us/op
+# Warmup Iteration   2: 20961.630 us/op
+Iteration   1: 20943.398 us/op
+                 cpu.process.ns/op:       20845750.000 ns/op
+                 cpu.process.utilization: 0.995 cores
+                 gc.alloc.rate:           0.974 MB/sec
+                 gc.alloc.rate.norm:      21389.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 21623.033 us/op
+                 cpu.process.ns/op:       21249595.745 ns/op
+                 cpu.process.utilization: 0.983 cores
+                 gc.alloc.rate:           0.943 MB/sec
+                 gc.alloc.rate.norm:      21392.511 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 21239.615 us/op
+                 cpu.process.ns/op:       21105229.167 ns/op
+                 cpu.process.utilization: 0.993 cores
+                 gc.alloc.rate:           0.960 MB/sec
+                 gc.alloc.rate.norm:      21389.000 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  21268.682 ±(99.9%) 6216.525 us/op [Average]
+  (min, avg, max) = (20943.398, 21268.682, 21623.033), stdev = 340.749
+  CI (99.9%): [15052.157, 27485.207] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  21066858.304 ±(99.9%) 3733375.754 ns/op [Average]
+  (min, avg, max) = (20845750.000, 21066858.304, 21249595.745), stdev = 204638.923
+  CI (99.9%): [17333482.550, 24800234.057] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  0.990 ±(99.9%) 0.125 cores [Average]
+  (min, avg, max) = (0.983, 0.990, 0.995), stdev = 0.007
+  CI (99.9%): [0.866, 1.115] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  0.959 ±(99.9%) 0.278 MB/sec [Average]
+  (min, avg, max) = (0.943, 0.959, 0.974), stdev = 0.015
+  CI (99.9%): [0.681, 1.237] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  21390.170 ±(99.9%) 36.978 B/op [Average]
+  (min, avg, max) = (21389.000, 21390.170, 21392.511), stdev = 2.027
+  CI (99.9%): [21353.193, 21427.148] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVLAST, validator = BRIDGE)
+
+# Run progress: 69.44% complete, ETA 00:00:59
+# Fork: 1 of 1
+# Warmup Iteration   1: 76712.970 us/op
+# Warmup Iteration   2: 72433.295 us/op
+Iteration   1: 74640.640 us/op
+                 cpu.process.ns/op:       78115714.286 ns/op
+                 cpu.process.utilization: 1.046 cores
+                 gc.alloc.rate:           1299.332 MB/sec
+                 gc.alloc.rate.norm:      101712013.714 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 6.000 ms
+
+Iteration   2: 71347.847 us/op
+                 cpu.process.ns/op:       71476600.000 ns/op
+                 cpu.process.utilization: 1.002 cores
+                 gc.alloc.rate:           1359.190 MB/sec
+                 gc.alloc.rate.norm:      101711955.733 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 70670.353 us/op
+                 cpu.process.ns/op:       71044666.667 ns/op
+                 cpu.process.utilization: 1.005 cores
+                 gc.alloc.rate:           1372.302 MB/sec
+                 gc.alloc.rate.norm:      101711955.733 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  72219.613 ±(99.9%) 38747.094 us/op [Average]
+  (min, avg, max) = (70670.353, 72219.613, 74640.640), stdev = 2123.859
+  CI (99.9%): [33472.519, 110966.707] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  73545660.317 ±(99.9%) 72312111.608 ns/op [Average]
+  (min, avg, max) = (71044666.667, 73545660.317, 78115714.286), stdev = 3963670.844
+  CI (99.9%): [1233548.710, 145857771.925] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.018 ±(99.9%) 0.455 cores [Average]
+  (min, avg, max) = (1.002, 1.018, 1.046), stdev = 0.025
+  CI (99.9%): [0.563, 1.472] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1343.608 ±(99.9%) 709.695 MB/sec [Average]
+  (min, avg, max) = (1299.332, 1343.608, 1372.302), stdev = 38.901
+  CI (99.9%): [633.914, 2053.303] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  101711975.060 ±(99.9%) 610.714 B/op [Average]
+  (min, avg, max) = (101711955.733, 101711975.060, 101712013.714), stdev = 33.475
+  CI (99.9%): [101711364.346, 101712585.775] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  8.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.667, 3.000), stdev = 0.577
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  8.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.667, 6.000), stdev = 2.887
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVLAST, validator = PROVIDER_DIRECT)
+
+# Run progress: 72.22% complete, ETA 00:00:53
+# Fork: 1 of 1
+# Warmup Iteration   1: 64876.497 us/op
+# Warmup Iteration   2: 60382.277 us/op
+Iteration   1: 61026.748 us/op
+                 cpu.process.ns/op:       64181882.353 ns/op
+                 cpu.process.utilization: 1.052 cores
+                 gc.alloc.rate:           1088.899 MB/sec
+                 gc.alloc.rate.norm:      69696962.353 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   2: 60997.252 us/op
+                 cpu.process.ns/op:       63737647.059 ns/op
+                 cpu.process.utilization: 1.045 cores
+                 gc.alloc.rate:           1089.134 MB/sec
+                 gc.alloc.rate.norm:      69691642.353 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 4.000 ms
+
+Iteration   3: 60414.444 us/op
+                 cpu.process.ns/op:       61869000.000 ns/op
+                 cpu.process.utilization: 1.024 cores
+                 gc.alloc.rate:           1099.878 MB/sec
+                 gc.alloc.rate.norm:      69691261.176 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  60812.815 ±(99.9%) 6299.820 us/op [Average]
+  (min, avg, max) = (60414.444, 60812.815, 61026.748), stdev = 345.314
+  CI (99.9%): [54512.995, 67112.634] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  63262843.137 ±(99.9%) 22391784.144 ns/op [Average]
+  (min, avg, max) = (61869000.000, 63262843.137, 64181882.353), stdev = 1227369.247
+  CI (99.9%): [40871058.993, 85654627.281] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.040 ±(99.9%) 0.263 cores [Average]
+  (min, avg, max) = (1.024, 1.040, 1.052), stdev = 0.014
+  CI (99.9%): [0.777, 1.303] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1092.637 ±(99.9%) 114.423 MB/sec [Average]
+  (min, avg, max) = (1088.899, 1092.637, 1099.878), stdev = 6.272
+  CI (99.9%): [978.214, 1207.061] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  69693288.627 ±(99.9%) 58147.178 B/op [Average]
+  (min, avg, max) = (69691261.176, 69693288.627, 69696962.353), stdev = 3187.243
+  CI (99.9%): [69635141.450, 69751435.805] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  7.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.333, 3.000), stdev = 0.577
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  8.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.667, 4.000), stdev = 1.528
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVLAST, validator = JDK_STREAM)
+
+# Run progress: 75.00% complete, ETA 00:00:48
+# Fork: 1 of 1
+# Warmup Iteration   1: 53390.287 us/op
+# Warmup Iteration   2: 50586.765 us/op
+Iteration   1: 49765.940 us/op
+                 cpu.process.ns/op:       50290761.905 ns/op
+                 cpu.process.utilization: 1.010 cores
+                 gc.alloc.rate:           790.130 MB/sec
+                 gc.alloc.rate.norm:      41237883.810 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 49895.401 us/op
+                 cpu.process.ns/op:       51586857.143 ns/op
+                 cpu.process.utilization: 1.034 cores
+                 gc.alloc.rate:           788.026 MB/sec
+                 gc.alloc.rate.norm:      41237997.333 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   3: 50226.425 us/op
+                 cpu.process.ns/op:       51774523.810 ns/op
+                 cpu.process.utilization: 1.031 cores
+                 gc.alloc.rate:           782.848 MB/sec
+                 gc.alloc.rate.norm:      41238016.762 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 4.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  49962.589 ±(99.9%) 4332.531 us/op [Average]
+  (min, avg, max) = (49765.940, 49962.589, 50226.425), stdev = 237.481
+  CI (99.9%): [45630.057, 54295.120] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  51217380.952 ±(99.9%) 14739887.432 ns/op [Average]
+  (min, avg, max) = (50290761.905, 51217380.952, 51774523.810), stdev = 807942.968
+  CI (99.9%): [36477493.520, 65957268.384] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.025 ±(99.9%) 0.231 cores [Average]
+  (min, avg, max) = (1.010, 1.025, 1.034), stdev = 0.013
+  CI (99.9%): [0.794, 1.256] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  787.001 ±(99.9%) 68.371 MB/sec [Average]
+  (min, avg, max) = (782.848, 787.001, 790.130), stdev = 3.748
+  CI (99.9%): [718.630, 855.373] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  41237965.968 ±(99.9%) 1310.111 B/op [Average]
+  (min, avg, max) = (41237883.810, 41237965.968, 41238016.762), stdev = 71.812
+  CI (99.9%): [41236655.857, 41239276.080] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  8.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.667, 4.000), stdev = 1.528
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M-INVLAST, validator = NATIVE)
+
+# Run progress: 77.78% complete, ETA 00:00:43
+# Fork: 1 of 1
+# Warmup Iteration   1: 23028.114 us/op
+# Warmup Iteration   2: 22951.067 us/op
+Iteration   1: 23079.153 us/op
+                 cpu.process.ns/op:       23316681.818 ns/op
+                 cpu.process.utilization: 1.010 cores
+                 gc.alloc.rate:           0.824 MB/sec
+                 gc.alloc.rate.norm:      19948.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 23096.403 us/op
+                 cpu.process.ns/op:       23033818.182 ns/op
+                 cpu.process.utilization: 0.997 cores
+                 gc.alloc.rate:           0.824 MB/sec
+                 gc.alloc.rate.norm:      19948.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 23230.154 us/op
+                 cpu.process.ns/op:       23178272.727 ns/op
+                 cpu.process.utilization: 0.998 cores
+                 gc.alloc.rate:           0.819 MB/sec
+                 gc.alloc.rate.norm:      19948.000 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  23135.237 ±(99.9%) 1507.881 us/op [Average]
+  (min, avg, max) = (23079.153, 23135.237, 23230.154), stdev = 82.652
+  CI (99.9%): [21627.356, 24643.118] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  23176257.576 ±(99.9%) 2580439.292 ns/op [Average]
+  (min, avg, max) = (23033818.182, 23176257.576, 23316681.818), stdev = 141442.585
+  CI (99.9%): [20595818.284, 25756696.868] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.002 ±(99.9%) 0.135 cores [Average]
+  (min, avg, max) = (0.997, 1.002, 1.010), stdev = 0.007
+  CI (99.9%): [0.867, 1.136] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  0.822 ±(99.9%) 0.054 MB/sec [Average]
+  (min, avg, max) = (0.819, 0.822, 0.824), stdev = 0.003
+  CI (99.9%): [0.768, 0.876] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  19948.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (19948.000, 19948.000, 19948.000), stdev = 0.001
+  CI (99.9%): [19948.000, 19948.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M-INVLAST, validator = BRIDGE)
+
+# Run progress: 80.56% complete, ETA 00:00:37
+# Fork: 1 of 1
+# Warmup Iteration   1: 54542.816 us/op
+# Warmup Iteration   2: 51704.454 us/op
+Iteration   1: 51616.738 us/op
+                 cpu.process.ns/op:       52864900.000 ns/op
+                 cpu.process.utilization: 1.024 cores
+                 gc.alloc.rate:           1072.426 MB/sec
+                 gc.alloc.rate.norm:      58054182.800 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 4.000 ms
+
+Iteration   2: 52090.096 us/op
+                 cpu.process.ns/op:       54193650.000 ns/op
+                 cpu.process.utilization: 1.040 cores
+                 gc.alloc.rate:           1062.667 MB/sec
+                 gc.alloc.rate.norm:      58054182.800 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 6.000 ms
+
+Iteration   3: 51346.263 us/op
+                 cpu.process.ns/op:       52610350.000 ns/op
+                 cpu.process.utilization: 1.024 cores
+                 gc.alloc.rate:           1078.042 MB/sec
+                 gc.alloc.rate.norm:      58054201.200 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 ≈ 0 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  51684.365 ±(99.9%) 6868.759 us/op [Average]
+  (min, avg, max) = (51346.263, 51684.365, 52090.096), stdev = 376.500
+  CI (99.9%): [44815.607, 58553.124] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  53222966.667 ±(99.9%) 15511118.634 ns/op [Average]
+  (min, avg, max) = (52610350.000, 53222966.667, 54193650.000), stdev = 850216.752
+  CI (99.9%): [37711848.032, 68734085.301] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.030 ±(99.9%) 0.168 cores [Average]
+  (min, avg, max) = (1.024, 1.030, 1.040), stdev = 0.009
+  CI (99.9%): [0.861, 1.198] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1071.045 ±(99.9%) 141.939 MB/sec [Average]
+  (min, avg, max) = (1062.667, 1071.045, 1078.042), stdev = 7.780
+  CI (99.9%): [929.106, 1212.984] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  58054188.933 ±(99.9%) 193.808 B/op [Average]
+  (min, avg, max) = (58054182.800, 58054188.933, 58054201.200), stdev = 10.623
+  CI (99.9%): [58053995.126, 58054382.741] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  7.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.333, 3.000), stdev = 0.577
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  10.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 3.333, 6.000), stdev = 3.055
+  CI (99.9%): [10.000, 10.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M-INVLAST, validator = PROVIDER_DIRECT)
+
+# Run progress: 83.33% complete, ETA 00:00:32
+# Fork: 1 of 1
+# Warmup Iteration   1: 65108.370 us/op
+# Warmup Iteration   2: 60388.777 us/op
+Iteration   1: 59931.446 us/op
+                 cpu.process.ns/op:       62845941.176 ns/op
+                 cpu.process.utilization: 1.048 cores
+                 gc.alloc.rate:           916.363 MB/sec
+                 gc.alloc.rate.norm:      57595857.882 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 61451.444 us/op
+                 cpu.process.ns/op:       65087352.941 ns/op
+                 cpu.process.utilization: 1.059 cores
+                 gc.alloc.rate:           893.591 MB/sec
+                 gc.alloc.rate.norm:      57591060.235 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 6.000 ms
+
+Iteration   3: 59656.294 us/op
+                 cpu.process.ns/op:       61181117.647 ns/op
+                 cpu.process.utilization: 1.025 cores
+                 gc.alloc.rate:           920.486 MB/sec
+                 gc.alloc.rate.norm:      57590677.176 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  60346.395 ±(99.9%) 17638.738 us/op [Average]
+  (min, avg, max) = (59656.294, 60346.395, 61451.444), stdev = 966.839
+  CI (99.9%): [42707.657, 77985.132] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  63038137.255 ±(99.9%) 35761293.993 ns/op [Average]
+  (min, avg, max) = (61181117.647, 63038137.255, 65087352.941), stdev = 1960197.195
+  CI (99.9%): [27276843.262, 98799431.248] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.044 ±(99.9%) 0.313 cores [Average]
+  (min, avg, max) = (1.025, 1.044, 1.059), stdev = 0.017
+  CI (99.9%): [0.731, 1.358] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  910.147 ±(99.9%) 264.268 MB/sec [Average]
+  (min, avg, max) = (893.591, 910.147, 920.486), stdev = 14.485
+  CI (99.9%): [645.878, 1174.415] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  57592531.765 ±(99.9%) 52667.126 B/op [Average]
+  (min, avg, max) = (57590677.176, 57592531.765, 57595857.882), stdev = 2886.863
+  CI (99.9%): [57539864.638, 57645198.891] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  8.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.667, 6.000), stdev = 2.887
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = ORD-10M-INVLAST, validator = JDK_STREAM)
+
+# Run progress: 86.11% complete, ETA 00:00:27
+# Fork: 1 of 1
+# Warmup Iteration   1: 61041.091 us/op
+# Warmup Iteration   2: 57356.810 us/op
+Iteration   1: 56758.072 us/op
+                 cpu.process.ns/op:       57856833.333 ns/op
+                 cpu.process.utilization: 1.019 cores
+                 gc.alloc.rate:           955.806 MB/sec
+                 gc.alloc.rate.norm:      56894691.111 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   2: 56672.097 us/op
+                 cpu.process.ns/op:       58399222.222 ns/op
+                 cpu.process.utilization: 1.030 cores
+                 gc.alloc.rate:           957.234 MB/sec
+                 gc.alloc.rate.norm:      56894691.111 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   3: 56551.215 us/op
+                 cpu.process.ns/op:       57357333.333 ns/op
+                 cpu.process.utilization: 1.014 cores
+                 gc.alloc.rate:           959.268 MB/sec
+                 gc.alloc.rate.norm:      56894844.000 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  56660.461 ±(99.9%) 1895.850 us/op [Average]
+  (min, avg, max) = (56551.215, 56660.461, 56758.072), stdev = 103.918
+  CI (99.9%): [54764.611, 58556.312] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  57871129.630 ±(99.9%) 9506649.700 ns/op [Average]
+  (min, avg, max) = (57357333.333, 57871129.630, 58399222.222), stdev = 521091.549
+  CI (99.9%): [48364479.929, 67377779.330] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.021 ±(99.9%) 0.151 cores [Average]
+  (min, avg, max) = (1.014, 1.021, 1.030), stdev = 0.008
+  CI (99.9%): [0.870, 1.173] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  957.436 ±(99.9%) 31.745 MB/sec [Average]
+  (min, avg, max) = (955.806, 957.436, 959.268), stdev = 1.740
+  CI (99.9%): [925.690, 989.181] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  56894742.074 ±(99.9%) 1610.381 B/op [Average]
+  (min, avg, max) = (56894691.111, 56894742.074, 56894844.000), stdev = 88.270
+  CI (99.9%): [56893131.693, 56896352.456] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  5.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.667, 2.000), stdev = 0.577
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  7.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.333, 3.000), stdev = 1.155
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVSPARSE, validator = NATIVE)
+
+# Run progress: 88.89% complete, ETA 00:00:21
+# Fork: 1 of 1
+# Warmup Iteration   1: 20470.816 us/op
+# Warmup Iteration   2: 20502.183 us/op
+Iteration   1: 20473.827 us/op
+                 cpu.process.ns/op:       20450200.000 ns/op
+                 cpu.process.utilization: 0.999 cores
+                 gc.alloc.rate:           4.321 MB/sec
+                 gc.alloc.rate.norm:      92784.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 20297.708 us/op
+                 cpu.process.ns/op:       20308300.000 ns/op
+                 cpu.process.utilization: 1.000 cores
+                 gc.alloc.rate:           4.359 MB/sec
+                 gc.alloc.rate.norm:      92782.400 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 20497.735 us/op
+                 cpu.process.ns/op:       20525080.000 ns/op
+                 cpu.process.utilization: 1.001 cores
+                 gc.alloc.rate:           4.316 MB/sec
+                 gc.alloc.rate.norm:      92782.400 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  20423.090 ±(99.9%) 1992.948 us/op [Average]
+  (min, avg, max) = (20297.708, 20423.090, 20497.735), stdev = 109.240
+  CI (99.9%): [18430.141, 22416.038] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  20427860.000 ±(99.9%) 2008690.932 ns/op [Average]
+  (min, avg, max) = (20308300.000, 20427860.000, 20525080.000), stdev = 110103.128
+  CI (99.9%): [18419169.068, 22436550.932] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.000 ±(99.9%) 0.023 cores [Average]
+  (min, avg, max) = (0.999, 1.000, 1.001), stdev = 0.001
+  CI (99.9%): [0.977, 1.023] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  4.332 ±(99.9%) 0.424 MB/sec [Average]
+  (min, avg, max) = (4.316, 4.332, 4.359), stdev = 0.023
+  CI (99.9%): [3.908, 4.756] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  92782.933 ±(99.9%) 16.853 B/op [Average]
+  (min, avg, max) = (92782.400, 92782.933, 92784.000), stdev = 0.924
+  CI (99.9%): [92766.081, 92799.786] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVSPARSE, validator = BRIDGE)
+
+# Run progress: 91.67% complete, ETA 00:00:16
+# Fork: 1 of 1
+# Warmup Iteration   1: 72007.845 us/op
+# Warmup Iteration   2: 68687.742 us/op
+Iteration   1: 68533.186 us/op
+                 cpu.process.ns/op:       71452600.000 ns/op
+                 cpu.process.utilization: 1.042 cores
+                 gc.alloc.rate:           1429.753 MB/sec
+                 gc.alloc.rate.norm:      102763880.533 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   2: 68576.978 us/op
+                 cpu.process.ns/op:       68773000.000 ns/op
+                 cpu.process.utilization: 1.003 cores
+                 gc.alloc.rate:           1428.842 MB/sec
+                 gc.alloc.rate.norm:      102763865.067 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 68370.372 us/op
+                 cpu.process.ns/op:       68739200.000 ns/op
+                 cpu.process.utilization: 1.005 cores
+                 gc.alloc.rate:           1433.089 MB/sec
+                 gc.alloc.rate.norm:      102763859.733 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  68493.512 ±(99.9%) 1986.136 us/op [Average]
+  (min, avg, max) = (68370.372, 68493.512, 68576.978), stdev = 108.867
+  CI (99.9%): [66507.376, 70479.648] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  69654933.333 ±(99.9%) 28403956.973 ns/op [Average]
+  (min, avg, max) = (68739200.000, 69654933.333, 71452600.000), stdev = 1556916.727
+  CI (99.9%): [41250976.361, 98058890.306] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.017 ±(99.9%) 0.406 cores [Average]
+  (min, avg, max) = (1.003, 1.017, 1.042), stdev = 0.022
+  CI (99.9%): [0.611, 1.423] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1430.561 ±(99.9%) 40.794 MB/sec [Average]
+  (min, avg, max) = (1428.842, 1430.561, 1433.089), stdev = 2.236
+  CI (99.9%): [1389.767, 1471.355] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  102763868.444 ±(99.9%) 197.097 B/op [Average]
+  (min, avg, max) = (102763859.733, 102763868.444, 102763880.533), stdev = 10.804
+  CI (99.9%): [102763671.347, 102764065.542] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  8.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.667, 3.000), stdev = 0.577
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  5.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.667, 3.000), stdev = 1.155
+  CI (99.9%): [5.000, 5.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVSPARSE, validator = PROVIDER_DIRECT)
+
+# Run progress: 94.44% complete, ETA 00:00:10
+# Fork: 1 of 1
+# Warmup Iteration   1: 66592.398 us/op
+# Warmup Iteration   2: 62022.524 us/op
+Iteration   1: 61692.841 us/op
+                 cpu.process.ns/op:       64877411.765 ns/op
+                 cpu.process.utilization: 1.051 cores
+                 gc.alloc.rate:           1096.735 MB/sec
+                 gc.alloc.rate.norm:      70959580.706 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   2: 62385.711 us/op
+                 cpu.process.ns/op:       65262647.059 ns/op
+                 cpu.process.utilization: 1.046 cores
+                 gc.alloc.rate:           1084.453 MB/sec
+                 gc.alloc.rate.norm:      70954394.353 B/op
+                 gc.count:                3.000 counts
+                 gc.time:                 4.000 ms
+
+Iteration   3: 61631.569 us/op
+                 cpu.process.ns/op:       63338823.529 ns/op
+                 cpu.process.utilization: 1.027 cores
+                 gc.alloc.rate:           1097.685 MB/sec
+                 gc.alloc.rate.norm:      70954013.176 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  61903.373 ±(99.9%) 7641.171 us/op [Average]
+  (min, avg, max) = (61631.569, 61903.373, 62385.711), stdev = 418.838
+  CI (99.9%): [54262.202, 69544.545] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  64492960.784 ±(99.9%) 18570336.833 ns/op [Average]
+  (min, avg, max) = (63338823.529, 64492960.784, 65262647.059), stdev = 1017902.825
+  CI (99.9%): [45922623.952, 83063297.617] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.042 ±(99.9%) 0.229 cores [Average]
+  (min, avg, max) = (1.027, 1.042, 1.051), stdev = 0.013
+  CI (99.9%): [0.813, 1.271] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  1092.958 ±(99.9%) 134.647 MB/sec [Average]
+  (min, avg, max) = (1084.453, 1092.958, 1097.685), stdev = 7.380
+  CI (99.9%): [958.311, 1227.605] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  70955996.078 ±(99.9%) 56742.052 B/op [Average]
+  (min, avg, max) = (70954013.176, 70955996.078, 70959580.706), stdev = 3110.223
+  CI (99.9%): [70899254.026, 71012738.131] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  7.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.333, 3.000), stdev = 0.577
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  8.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.667, 4.000), stdev = 1.528
+  CI (99.9%): [8.000, 8.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B04Validate.validate
+# Parameters: (fixture = C03-10M-INVSPARSE, validator = JDK_STREAM)
+
+# Run progress: 97.22% complete, ETA 00:00:05
+# Fork: 1 of 1
+# Warmup Iteration   1: 53931.180 us/op
+# Warmup Iteration   2: 50938.583 us/op
+Iteration   1: 50579.379 us/op
+                 cpu.process.ns/op:       51071850.000 ns/op
+                 cpu.process.utilization: 1.010 cores
+                 gc.alloc.rate:           797.476 MB/sec
+                 gc.alloc.rate.norm:      42302718.800 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 50811.167 us/op
+                 cpu.process.ns/op:       52301500.000 ns/op
+                 cpu.process.utilization: 1.029 cores
+                 gc.alloc.rate:           793.831 MB/sec
+                 gc.alloc.rate.norm:      42302838.000 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 4.000 ms
+
+Iteration   3: 51534.554 us/op
+                 cpu.process.ns/op:       53262050.000 ns/op
+                 cpu.process.utilization: 1.033 cores
+                 gc.alloc.rate:           782.646 MB/sec
+                 gc.alloc.rate.norm:      42302836.400 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 2.000 ms
+
+
+
+Result "org.xmlengine.bench.B04Validate.validate":
+  50975.033 ±(99.9%) 9089.495 us/op [Average]
+  (min, avg, max) = (50579.379, 50975.033, 51534.554), stdev = 498.226
+  CI (99.9%): [41885.538, 60064.528] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.ns/op":
+  52211800.000 ±(99.9%) 20028903.790 ns/op [Average]
+  (min, avg, max) = (51071850.000, 52211800.000, 53262050.000), stdev = 1097851.801
+  CI (99.9%): [32182896.210, 72240703.790] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:cpu.process.utilization":
+  1.024 ±(99.9%) 0.231 cores [Average]
+  (min, avg, max) = (1.010, 1.024, 1.033), stdev = 0.013
+  CI (99.9%): [0.793, 1.255] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate":
+  791.318 ±(99.9%) 140.981 MB/sec [Average]
+  (min, avg, max) = (782.646, 791.318, 797.476), stdev = 7.728
+  CI (99.9%): [650.337, 932.298] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.alloc.rate.norm":
+  42302797.733 ±(99.9%) 1247.195 B/op [Average]
+  (min, avg, max) = (42302718.800, 42302797.733, 42302838.000), stdev = 68.363
+  CI (99.9%): [42301550.539, 42304044.928] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B04Validate.validate:gc.time":
+  7.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.333, 4.000), stdev = 1.528
+  CI (99.9%): [7.000, 7.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:03:15
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                             (fixture)      (validator)  Mode  Cnt          Score          Error   Units
+B04Validate.validate                                     C03-1M           NATIVE  avgt    3       2028.135 ±       53.306   us/op
+B04Validate.validate:cpu.process.ns/op                   C03-1M           NATIVE  avgt    3    2031727.604 ±    88337.033   ns/op
+B04Validate.validate:cpu.process.utilization             C03-1M           NATIVE  avgt    3          1.002 ±        0.024   cores
+B04Validate.validate:gc.alloc.rate                       C03-1M           NATIVE  avgt    3          9.625 ±        0.252  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  C03-1M           NATIVE  avgt    3      20471.979 ±        0.899    B/op
+B04Validate.validate:gc.count                            C03-1M           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                                     C03-1M           BRIDGE  avgt    3       6738.208 ±     1052.059   us/op
+B04Validate.validate:cpu.process.ns/op                   C03-1M           BRIDGE  avgt    3    7085598.282 ±  2600246.877   ns/op
+B04Validate.validate:cpu.process.utilization             C03-1M           BRIDGE  avgt    3          1.051 ±        0.343   cores
+B04Validate.validate:gc.alloc.rate                       C03-1M           BRIDGE  avgt    3       1451.667 ±      224.819  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  C03-1M           BRIDGE  avgt    3   10258412.009 ±     4274.774    B/op
+B04Validate.validate:gc.count                            C03-1M           BRIDGE  avgt    3          7.000                 counts
+B04Validate.validate:gc.time                             C03-1M           BRIDGE  avgt    3          4.000                     ms
+B04Validate.validate                                     C03-1M  PROVIDER_DIRECT  avgt    3       6098.470 ±      389.787   us/op
+B04Validate.validate:cpu.process.ns/op                   C03-1M  PROVIDER_DIRECT  avgt    3    7171243.832 ± 20982077.333   ns/op
+B04Validate.validate:cpu.process.utilization             C03-1M  PROVIDER_DIRECT  avgt    3          1.176 ±        3.504   cores
+B04Validate.validate:gc.alloc.rate                       C03-1M  PROVIDER_DIRECT  avgt    3       1114.686 ±       70.274  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  C03-1M  PROVIDER_DIRECT  avgt    3    7129514.415 ±     5920.780    B/op
+B04Validate.validate:gc.count                            C03-1M  PROVIDER_DIRECT  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                             C03-1M  PROVIDER_DIRECT  avgt    3          4.000                     ms
+B04Validate.validate                                     C03-1M       JDK_STREAM  avgt    3       5261.355 ±     2803.136   us/op
+B04Validate.validate:cpu.process.ns/op                   C03-1M       JDK_STREAM  avgt    3    5709116.280 ±  3429724.378   ns/op
+B04Validate.validate:cpu.process.utilization             C03-1M       JDK_STREAM  avgt    3          1.085 ±        0.161   cores
+B04Validate.validate:gc.alloc.rate                       C03-1M       JDK_STREAM  avgt    3        762.504 ±      415.590  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  C03-1M       JDK_STREAM  avgt    3    4205390.595 ±     8115.264    B/op
+B04Validate.validate:gc.count                            C03-1M       JDK_STREAM  avgt    3          4.000                 counts
+B04Validate.validate:gc.time                             C03-1M       JDK_STREAM  avgt    3          4.000                     ms
+B04Validate.validate                                    C03-10M           NATIVE  avgt    3      20572.074 ±     9824.716   us/op
+B04Validate.validate:cpu.process.ns/op                  C03-10M           NATIVE  avgt    3   20529342.787 ±  7984293.855   ns/op
+B04Validate.validate:cpu.process.utilization            C03-10M           NATIVE  avgt    3          0.998 ±        0.088   cores
+B04Validate.validate:gc.alloc.rate                      C03-10M           NATIVE  avgt    3          0.959 ±        0.451  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 C03-10M           NATIVE  avgt    3      20680.420 ±       84.651    B/op
+B04Validate.validate:gc.count                           C03-10M           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                                    C03-10M           BRIDGE  avgt    3      67092.655 ±    16400.106   us/op
+B04Validate.validate:cpu.process.ns/op                  C03-10M           BRIDGE  avgt    3   68576873.611 ± 48645989.168   ns/op
+B04Validate.validate:cpu.process.utilization            C03-10M           BRIDGE  avgt    3          1.022 ±        0.487   cores
+B04Validate.validate:gc.alloc.rate                      C03-10M           BRIDGE  avgt    3       1445.662 ±      351.961  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 C03-10M           BRIDGE  avgt    3  101712535.589 ±      497.215    B/op
+B04Validate.validate:gc.count                           C03-10M           BRIDGE  avgt    3          8.000                 counts
+B04Validate.validate:gc.time                            C03-10M           BRIDGE  avgt    3          7.000                     ms
+B04Validate.validate                                    C03-10M  PROVIDER_DIRECT  avgt    3      59847.859 ±     8290.450   us/op
+B04Validate.validate:cpu.process.ns/op                  C03-10M  PROVIDER_DIRECT  avgt    3   62409803.922 ± 17347768.680   ns/op
+B04Validate.validate:cpu.process.utilization            C03-10M  PROVIDER_DIRECT  avgt    3          1.043 ±        0.280   cores
+B04Validate.validate:gc.alloc.rate                      C03-10M  PROVIDER_DIRECT  avgt    3       1110.027 ±      153.476  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 C03-10M  PROVIDER_DIRECT  avgt    3   69671790.118 ±    57764.741    B/op
+B04Validate.validate:gc.count                           C03-10M  PROVIDER_DIRECT  avgt    3          6.000                 counts
+B04Validate.validate:gc.time                            C03-10M  PROVIDER_DIRECT  avgt    3          7.000                     ms
+B04Validate.validate                                    C03-10M       JDK_STREAM  avgt    3      52216.530 ±     5625.320   us/op
+B04Validate.validate:cpu.process.ns/op                  C03-10M       JDK_STREAM  avgt    3   52758366.667 ± 13163245.993   ns/op
+B04Validate.validate:cpu.process.utilization            C03-10M       JDK_STREAM  avgt    3          1.010 ±        0.150   cores
+B04Validate.validate:gc.alloc.rate                      C03-10M       JDK_STREAM  avgt    3        752.305 ±       85.853  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 C03-10M       JDK_STREAM  avgt    3   41217341.733 ±     1247.195    B/op
+B04Validate.validate:gc.count                           C03-10M       JDK_STREAM  avgt    3          4.000                 counts
+B04Validate.validate:gc.time                            C03-10M       JDK_STREAM  avgt    3          8.000                     ms
+B04Validate.validate                                     ORD-1M           NATIVE  avgt    3       2322.028 ±      878.379   us/op
+B04Validate.validate:cpu.process.ns/op                   ORD-1M           NATIVE  avgt    3    2323487.606 ±   844130.577   ns/op
+B04Validate.validate:cpu.process.utilization             ORD-1M           NATIVE  avgt    3          1.001 ±        0.264   cores
+B04Validate.validate:gc.alloc.rate                       ORD-1M           NATIVE  avgt    3          7.848 ±        2.971  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  ORD-1M           NATIVE  avgt    3      19107.426 ±       37.587    B/op
+B04Validate.validate:gc.count                            ORD-1M           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                                     ORD-1M           BRIDGE  avgt    3       5110.417 ±      988.825   us/op
+B04Validate.validate:cpu.process.ns/op                   ORD-1M           BRIDGE  avgt    3    5515654.289 ±  1294878.206   ns/op
+B04Validate.validate:cpu.process.utilization             ORD-1M           BRIDGE  avgt    3          1.079 ±        0.306   cores
+B04Validate.validate:gc.alloc.rate                       ORD-1M           BRIDGE  avgt    3       1097.084 ±      211.352  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  ORD-1M           BRIDGE  avgt    3    5879751.913 ±     3684.599    B/op
+B04Validate.validate:gc.count                            ORD-1M           BRIDGE  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                             ORD-1M           BRIDGE  avgt    3          4.000                     ms
+B04Validate.validate                                     ORD-1M  PROVIDER_DIRECT  avgt    3       6174.399 ±     3783.937   us/op
+B04Validate.validate:cpu.process.ns/op                   ORD-1M  PROVIDER_DIRECT  avgt    3    7313072.574 ± 27611725.993   ns/op
+B04Validate.validate:cpu.process.utilization             ORD-1M  PROVIDER_DIRECT  avgt    3          1.180 ±        3.684   cores
+B04Validate.validate:gc.alloc.rate                       ORD-1M  PROVIDER_DIRECT  avgt    3        913.621 ±      551.796  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  ORD-1M  PROVIDER_DIRECT  avgt    3    5911930.408 ±     6476.182    B/op
+B04Validate.validate:gc.count                            ORD-1M  PROVIDER_DIRECT  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                             ORD-1M  PROVIDER_DIRECT  avgt    3          5.000                     ms
+B04Validate.validate                                     ORD-1M       JDK_STREAM  avgt    3       5960.699 ±     4649.232   us/op
+B04Validate.validate:cpu.process.ns/op                   ORD-1M       JDK_STREAM  avgt    3    6357566.869 ±  2132458.056   ns/op
+B04Validate.validate:cpu.process.utilization             ORD-1M       JDK_STREAM  avgt    3          1.067 ±        0.481   cores
+B04Validate.validate:gc.alloc.rate                       ORD-1M       JDK_STREAM  avgt    3        923.850 ±      704.131  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                  ORD-1M       JDK_STREAM  avgt    3    5768629.834 ±     8559.047    B/op
+B04Validate.validate:gc.count                            ORD-1M       JDK_STREAM  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                             ORD-1M       JDK_STREAM  avgt    3          4.000                     ms
+B04Validate.validate                                    ORD-10M           NATIVE  avgt    3      23327.766 ±    13862.211   us/op
+B04Validate.validate:cpu.process.ns/op                  ORD-10M           NATIVE  avgt    3   23270793.194 ±  5861301.511   ns/op
+B04Validate.validate:cpu.process.utilization            ORD-10M           NATIVE  avgt    3          0.998 ±        0.345   cores
+B04Validate.validate:gc.alloc.rate                      ORD-10M           NATIVE  avgt    3          0.791 ±        0.467  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ORD-10M           NATIVE  avgt    3      19333.524 ±      117.175    B/op
+B04Validate.validate:gc.count                           ORD-10M           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                                    ORD-10M           BRIDGE  avgt    3      53038.974 ±     5338.407   us/op
+B04Validate.validate:cpu.process.ns/op                  ORD-10M           BRIDGE  avgt    3   54174353.509 ±  5564773.059   ns/op
+B04Validate.validate:cpu.process.utilization            ORD-10M           BRIDGE  avgt    3          1.021 ±        0.067   cores
+B04Validate.validate:gc.alloc.rate                      ORD-10M           BRIDGE  avgt    3       1043.546 ±      105.015  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ORD-10M           BRIDGE  avgt    3   58047580.793 ±      221.083    B/op
+B04Validate.validate:gc.count                           ORD-10M           BRIDGE  avgt    3          6.000                 counts
+B04Validate.validate:gc.time                            ORD-10M           BRIDGE  avgt    3          9.000                     ms
+B04Validate.validate                                    ORD-10M  PROVIDER_DIRECT  avgt    3      60208.397 ±     4982.173   us/op
+B04Validate.validate:cpu.process.ns/op                  ORD-10M  PROVIDER_DIRECT  avgt    3   62843117.647 ± 23895915.205   ns/op
+B04Validate.validate:cpu.process.utilization            ORD-10M  PROVIDER_DIRECT  avgt    3          1.044 ±        0.319   cores
+B04Validate.validate:gc.alloc.rate                      ORD-10M  PROVIDER_DIRECT  avgt    3        911.645 ±       75.225  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ORD-10M  PROVIDER_DIRECT  avgt    3   57566386.196 ±    58196.656    B/op
+B04Validate.validate:gc.count                           ORD-10M  PROVIDER_DIRECT  avgt    3          6.000                 counts
+B04Validate.validate:gc.time                            ORD-10M  PROVIDER_DIRECT  avgt    3          9.000                     ms
+B04Validate.validate                                    ORD-10M       JDK_STREAM  avgt    3      58679.933 ±    25473.173   us/op
+B04Validate.validate:cpu.process.ns/op                  ORD-10M       JDK_STREAM  avgt    3   59564918.301 ± 41601656.759   ns/op
+B04Validate.validate:cpu.process.utilization            ORD-10M       JDK_STREAM  avgt    3          1.015 ±        0.280   cores
+B04Validate.validate:gc.alloc.rate                      ORD-10M       JDK_STREAM  avgt    3        924.446 ±      399.012  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ORD-10M       JDK_STREAM  avgt    3   56871615.948 ±     1280.042    B/op
+B04Validate.validate:gc.count                           ORD-10M       JDK_STREAM  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                            ORD-10M       JDK_STREAM  avgt    3          8.000                     ms
+B04Validate.validate                                    ATTR-1M           NATIVE  avgt    3       3226.338 ±      224.968   us/op
+B04Validate.validate:cpu.process.ns/op                  ATTR-1M           NATIVE  avgt    3    3255700.388 ±   907785.810   ns/op
+B04Validate.validate:cpu.process.utilization            ATTR-1M           NATIVE  avgt    3          1.009 ±        0.217   cores
+B04Validate.validate:gc.alloc.rate                      ATTR-1M           NATIVE  avgt    3        167.593 ±       11.464  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ATTR-1M           NATIVE  avgt    3     567086.175 ±      637.343    B/op
+B04Validate.validate:gc.count                           ATTR-1M           NATIVE  avgt    3          1.000                 counts
+B04Validate.validate:gc.time                            ATTR-1M           NATIVE  avgt    3          1.000                     ms
+B04Validate.validate                                    ATTR-1M           BRIDGE  avgt    3       7886.050 ±     2041.138   us/op
+B04Validate.validate:cpu.process.ns/op                  ATTR-1M           BRIDGE  avgt    3    8209114.372 ±  1134690.647   ns/op
+B04Validate.validate:cpu.process.utilization            ATTR-1M           BRIDGE  avgt    3          1.041 ±        0.180   cores
+B04Validate.validate:gc.alloc.rate                      ATTR-1M           BRIDGE  avgt    3       2004.417 ±      514.569  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ATTR-1M           BRIDGE  avgt    3   16575675.717 ±     2607.037    B/op
+B04Validate.validate:gc.count                           ATTR-1M           BRIDGE  avgt    3          9.000                 counts
+B04Validate.validate:gc.time                            ATTR-1M           BRIDGE  avgt    3          3.000                     ms
+B04Validate.validate                                    ATTR-1M  PROVIDER_DIRECT  avgt    3       9131.321 ±      889.528   us/op
+B04Validate.validate:cpu.process.ns/op                  ATTR-1M  PROVIDER_DIRECT  avgt    3    9485080.207 ±  1625134.252   ns/op
+B04Validate.validate:cpu.process.utilization            ATTR-1M  PROVIDER_DIRECT  avgt    3          1.039 ±        0.081   cores
+B04Validate.validate:gc.alloc.rate                      ATTR-1M  PROVIDER_DIRECT  avgt    3       1636.385 ±      158.589  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ATTR-1M  PROVIDER_DIRECT  avgt    3   15671115.396 ±     2984.952    B/op
+B04Validate.validate:gc.count                           ATTR-1M  PROVIDER_DIRECT  avgt    3          7.000                 counts
+B04Validate.validate:gc.time                            ATTR-1M  PROVIDER_DIRECT  avgt    3          3.000                     ms
+B04Validate.validate                                    ATTR-1M       JDK_STREAM  avgt    3       8637.363 ±     2913.699   us/op
+B04Validate.validate:cpu.process.ns/op                  ATTR-1M       JDK_STREAM  avgt    3    9034254.436 ±  4530777.018   ns/op
+B04Validate.validate:cpu.process.utilization            ATTR-1M       JDK_STREAM  avgt    3          1.046 ±        0.186   cores
+B04Validate.validate:gc.alloc.rate                      ATTR-1M       JDK_STREAM  avgt    3       1831.592 ±      611.374  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 ATTR-1M       JDK_STREAM  avgt    3   16588107.629 ±     6379.593    B/op
+B04Validate.validate:gc.count                           ATTR-1M       JDK_STREAM  avgt    3          9.000                 counts
+B04Validate.validate:gc.time                            ATTR-1M       JDK_STREAM  avgt    3          3.000                     ms
+B04Validate.validate                                    NEST-1M           NATIVE  avgt    3       2344.368 ±       74.843   us/op
+B04Validate.validate:cpu.process.ns/op                  NEST-1M           NATIVE  avgt    3    2359920.974 ±   535158.785   ns/op
+B04Validate.validate:cpu.process.utilization            NEST-1M           NATIVE  avgt    3          1.006 ±        0.237   cores
+B04Validate.validate:gc.alloc.rate                      NEST-1M           NATIVE  avgt    3          5.781 ±        0.198  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 NEST-1M           NATIVE  avgt    3      14213.619 ±       99.783    B/op
+B04Validate.validate:gc.count                           NEST-1M           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                                    NEST-1M           BRIDGE  avgt    3       4755.133 ±      322.893   us/op
+B04Validate.validate:cpu.process.ns/op                  NEST-1M           BRIDGE  avgt    3    5200585.994 ±  4032721.761   ns/op
+B04Validate.validate:cpu.process.utilization            NEST-1M           BRIDGE  avgt    3          1.093 ±        0.778   cores
+B04Validate.validate:gc.alloc.rate                      NEST-1M           BRIDGE  avgt    3        813.904 ±       55.980  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 NEST-1M           BRIDGE  avgt    3    4058960.816 ±     3974.072    B/op
+B04Validate.validate:gc.count                           NEST-1M           BRIDGE  avgt    3          4.000                 counts
+B04Validate.validate:gc.time                            NEST-1M           BRIDGE  avgt    3          4.000                     ms
+B04Validate.validate                                    NEST-1M  PROVIDER_DIRECT  avgt    3       5291.964 ±      600.136   us/op
+B04Validate.validate:cpu.process.ns/op                  NEST-1M  PROVIDER_DIRECT  avgt    3    6276591.210 ± 10911268.215   ns/op
+B04Validate.validate:cpu.process.utilization            NEST-1M  PROVIDER_DIRECT  avgt    3          1.185 ±        1.929   cores
+B04Validate.validate:gc.alloc.rate                      NEST-1M  PROVIDER_DIRECT  avgt    3        748.549 ±       86.422  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 NEST-1M  PROVIDER_DIRECT  avgt    3    4154478.122 ±     6140.031    B/op
+B04Validate.validate:gc.count                           NEST-1M  PROVIDER_DIRECT  avgt    3          4.000                 counts
+B04Validate.validate:gc.time                            NEST-1M  PROVIDER_DIRECT  avgt    3          4.000                     ms
+B04Validate.validate                                    NEST-1M       JDK_STREAM  avgt    3       4938.469 ±     1431.291   us/op
+B04Validate.validate:cpu.process.ns/op                  NEST-1M       JDK_STREAM  avgt    3    5329518.954 ±   620222.897   ns/op
+B04Validate.validate:cpu.process.utilization            NEST-1M       JDK_STREAM  avgt    3          1.079 ±        0.264   cores
+B04Validate.validate:gc.alloc.rate                      NEST-1M       JDK_STREAM  avgt    3        786.259 ±      231.661  MB/sec
+B04Validate.validate:gc.alloc.rate.norm                 NEST-1M       JDK_STREAM  avgt    3    4071653.838 ±     8747.123    B/op
+B04Validate.validate:gc.count                           NEST-1M       JDK_STREAM  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                            NEST-1M       JDK_STREAM  avgt    3          5.000                     ms
+B04Validate.validate                            C03-10M-INVLAST           NATIVE  avgt    3      21268.682 ±     6216.525   us/op
+B04Validate.validate:cpu.process.ns/op          C03-10M-INVLAST           NATIVE  avgt    3   21066858.304 ±  3733375.754   ns/op
+B04Validate.validate:cpu.process.utilization    C03-10M-INVLAST           NATIVE  avgt    3          0.990 ±        0.125   cores
+B04Validate.validate:gc.alloc.rate              C03-10M-INVLAST           NATIVE  avgt    3          0.959 ±        0.278  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         C03-10M-INVLAST           NATIVE  avgt    3      21390.170 ±       36.978    B/op
+B04Validate.validate:gc.count                   C03-10M-INVLAST           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                            C03-10M-INVLAST           BRIDGE  avgt    3      72219.613 ±    38747.094   us/op
+B04Validate.validate:cpu.process.ns/op          C03-10M-INVLAST           BRIDGE  avgt    3   73545660.317 ± 72312111.608   ns/op
+B04Validate.validate:cpu.process.utilization    C03-10M-INVLAST           BRIDGE  avgt    3          1.018 ±        0.455   cores
+B04Validate.validate:gc.alloc.rate              C03-10M-INVLAST           BRIDGE  avgt    3       1343.608 ±      709.695  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         C03-10M-INVLAST           BRIDGE  avgt    3  101711975.060 ±      610.714    B/op
+B04Validate.validate:gc.count                   C03-10M-INVLAST           BRIDGE  avgt    3          8.000                 counts
+B04Validate.validate:gc.time                    C03-10M-INVLAST           BRIDGE  avgt    3          8.000                     ms
+B04Validate.validate                            C03-10M-INVLAST  PROVIDER_DIRECT  avgt    3      60812.815 ±     6299.820   us/op
+B04Validate.validate:cpu.process.ns/op          C03-10M-INVLAST  PROVIDER_DIRECT  avgt    3   63262843.137 ± 22391784.144   ns/op
+B04Validate.validate:cpu.process.utilization    C03-10M-INVLAST  PROVIDER_DIRECT  avgt    3          1.040 ±        0.263   cores
+B04Validate.validate:gc.alloc.rate              C03-10M-INVLAST  PROVIDER_DIRECT  avgt    3       1092.637 ±      114.423  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         C03-10M-INVLAST  PROVIDER_DIRECT  avgt    3   69693288.627 ±    58147.178    B/op
+B04Validate.validate:gc.count                   C03-10M-INVLAST  PROVIDER_DIRECT  avgt    3          7.000                 counts
+B04Validate.validate:gc.time                    C03-10M-INVLAST  PROVIDER_DIRECT  avgt    3          8.000                     ms
+B04Validate.validate                            C03-10M-INVLAST       JDK_STREAM  avgt    3      49962.589 ±     4332.531   us/op
+B04Validate.validate:cpu.process.ns/op          C03-10M-INVLAST       JDK_STREAM  avgt    3   51217380.952 ± 14739887.432   ns/op
+B04Validate.validate:cpu.process.utilization    C03-10M-INVLAST       JDK_STREAM  avgt    3          1.025 ±        0.231   cores
+B04Validate.validate:gc.alloc.rate              C03-10M-INVLAST       JDK_STREAM  avgt    3        787.001 ±       68.371  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         C03-10M-INVLAST       JDK_STREAM  avgt    3   41237965.968 ±     1310.111    B/op
+B04Validate.validate:gc.count                   C03-10M-INVLAST       JDK_STREAM  avgt    3          4.000                 counts
+B04Validate.validate:gc.time                    C03-10M-INVLAST       JDK_STREAM  avgt    3          8.000                     ms
+B04Validate.validate                            ORD-10M-INVLAST           NATIVE  avgt    3      23135.237 ±     1507.881   us/op
+B04Validate.validate:cpu.process.ns/op          ORD-10M-INVLAST           NATIVE  avgt    3   23176257.576 ±  2580439.292   ns/op
+B04Validate.validate:cpu.process.utilization    ORD-10M-INVLAST           NATIVE  avgt    3          1.002 ±        0.135   cores
+B04Validate.validate:gc.alloc.rate              ORD-10M-INVLAST           NATIVE  avgt    3          0.822 ±        0.054  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         ORD-10M-INVLAST           NATIVE  avgt    3      19948.000 ±        0.001    B/op
+B04Validate.validate:gc.count                   ORD-10M-INVLAST           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                            ORD-10M-INVLAST           BRIDGE  avgt    3      51684.365 ±     6868.759   us/op
+B04Validate.validate:cpu.process.ns/op          ORD-10M-INVLAST           BRIDGE  avgt    3   53222966.667 ± 15511118.634   ns/op
+B04Validate.validate:cpu.process.utilization    ORD-10M-INVLAST           BRIDGE  avgt    3          1.030 ±        0.168   cores
+B04Validate.validate:gc.alloc.rate              ORD-10M-INVLAST           BRIDGE  avgt    3       1071.045 ±      141.939  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         ORD-10M-INVLAST           BRIDGE  avgt    3   58054188.933 ±      193.808    B/op
+B04Validate.validate:gc.count                   ORD-10M-INVLAST           BRIDGE  avgt    3          7.000                 counts
+B04Validate.validate:gc.time                    ORD-10M-INVLAST           BRIDGE  avgt    3         10.000                     ms
+B04Validate.validate                            ORD-10M-INVLAST  PROVIDER_DIRECT  avgt    3      60346.395 ±    17638.738   us/op
+B04Validate.validate:cpu.process.ns/op          ORD-10M-INVLAST  PROVIDER_DIRECT  avgt    3   63038137.255 ± 35761293.993   ns/op
+B04Validate.validate:cpu.process.utilization    ORD-10M-INVLAST  PROVIDER_DIRECT  avgt    3          1.044 ±        0.313   cores
+B04Validate.validate:gc.alloc.rate              ORD-10M-INVLAST  PROVIDER_DIRECT  avgt    3        910.147 ±      264.268  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         ORD-10M-INVLAST  PROVIDER_DIRECT  avgt    3   57592531.765 ±    52667.126    B/op
+B04Validate.validate:gc.count                   ORD-10M-INVLAST  PROVIDER_DIRECT  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                    ORD-10M-INVLAST  PROVIDER_DIRECT  avgt    3          8.000                     ms
+B04Validate.validate                            ORD-10M-INVLAST       JDK_STREAM  avgt    3      56660.461 ±     1895.850   us/op
+B04Validate.validate:cpu.process.ns/op          ORD-10M-INVLAST       JDK_STREAM  avgt    3   57871129.630 ±  9506649.700   ns/op
+B04Validate.validate:cpu.process.utilization    ORD-10M-INVLAST       JDK_STREAM  avgt    3          1.021 ±        0.151   cores
+B04Validate.validate:gc.alloc.rate              ORD-10M-INVLAST       JDK_STREAM  avgt    3        957.436 ±       31.745  MB/sec
+B04Validate.validate:gc.alloc.rate.norm         ORD-10M-INVLAST       JDK_STREAM  avgt    3   56894742.074 ±     1610.381    B/op
+B04Validate.validate:gc.count                   ORD-10M-INVLAST       JDK_STREAM  avgt    3          5.000                 counts
+B04Validate.validate:gc.time                    ORD-10M-INVLAST       JDK_STREAM  avgt    3          7.000                     ms
+B04Validate.validate                          C03-10M-INVSPARSE           NATIVE  avgt    3      20423.090 ±     1992.948   us/op
+B04Validate.validate:cpu.process.ns/op        C03-10M-INVSPARSE           NATIVE  avgt    3   20427860.000 ±  2008690.932   ns/op
+B04Validate.validate:cpu.process.utilization  C03-10M-INVSPARSE           NATIVE  avgt    3          1.000 ±        0.023   cores
+B04Validate.validate:gc.alloc.rate            C03-10M-INVSPARSE           NATIVE  avgt    3          4.332 ±        0.424  MB/sec
+B04Validate.validate:gc.alloc.rate.norm       C03-10M-INVSPARSE           NATIVE  avgt    3      92782.933 ±       16.853    B/op
+B04Validate.validate:gc.count                 C03-10M-INVSPARSE           NATIVE  avgt    3            ≈ 0                 counts
+B04Validate.validate                          C03-10M-INVSPARSE           BRIDGE  avgt    3      68493.512 ±     1986.136   us/op
+B04Validate.validate:cpu.process.ns/op        C03-10M-INVSPARSE           BRIDGE  avgt    3   69654933.333 ± 28403956.973   ns/op
+B04Validate.validate:cpu.process.utilization  C03-10M-INVSPARSE           BRIDGE  avgt    3          1.017 ±        0.406   cores
+B04Validate.validate:gc.alloc.rate            C03-10M-INVSPARSE           BRIDGE  avgt    3       1430.561 ±       40.794  MB/sec
+B04Validate.validate:gc.alloc.rate.norm       C03-10M-INVSPARSE           BRIDGE  avgt    3  102763868.444 ±      197.097    B/op
+B04Validate.validate:gc.count                 C03-10M-INVSPARSE           BRIDGE  avgt    3          8.000                 counts
+B04Validate.validate:gc.time                  C03-10M-INVSPARSE           BRIDGE  avgt    3          5.000                     ms
+B04Validate.validate                          C03-10M-INVSPARSE  PROVIDER_DIRECT  avgt    3      61903.373 ±     7641.171   us/op
+B04Validate.validate:cpu.process.ns/op        C03-10M-INVSPARSE  PROVIDER_DIRECT  avgt    3   64492960.784 ± 18570336.833   ns/op
+B04Validate.validate:cpu.process.utilization  C03-10M-INVSPARSE  PROVIDER_DIRECT  avgt    3          1.042 ±        0.229   cores
+B04Validate.validate:gc.alloc.rate            C03-10M-INVSPARSE  PROVIDER_DIRECT  avgt    3       1092.958 ±      134.647  MB/sec
+B04Validate.validate:gc.alloc.rate.norm       C03-10M-INVSPARSE  PROVIDER_DIRECT  avgt    3   70955996.078 ±    56742.052    B/op
+B04Validate.validate:gc.count                 C03-10M-INVSPARSE  PROVIDER_DIRECT  avgt    3          7.000                 counts
+B04Validate.validate:gc.time                  C03-10M-INVSPARSE  PROVIDER_DIRECT  avgt    3          8.000                     ms
+B04Validate.validate                          C03-10M-INVSPARSE       JDK_STREAM  avgt    3      50975.033 ±     9089.495   us/op
+B04Validate.validate:cpu.process.ns/op        C03-10M-INVSPARSE       JDK_STREAM  avgt    3   52211800.000 ± 20028903.790   ns/op
+B04Validate.validate:cpu.process.utilization  C03-10M-INVSPARSE       JDK_STREAM  avgt    3          1.024 ±        0.231   cores
+B04Validate.validate:gc.alloc.rate            C03-10M-INVSPARSE       JDK_STREAM  avgt    3        791.318 ±      140.981  MB/sec
+B04Validate.validate:gc.alloc.rate.norm       C03-10M-INVSPARSE       JDK_STREAM  avgt    3   42302797.733 ±     1247.195    B/op
+B04Validate.validate:gc.count                 C03-10M-INVSPARSE       JDK_STREAM  avgt    3          4.000                 counts
+B04Validate.validate:gc.time                  C03-10M-INVSPARSE       JDK_STREAM  avgt    3          7.000                     ms
+
+Benchmark result is saved to bench-results/m9-final-p4-r1-validate/jmh.json

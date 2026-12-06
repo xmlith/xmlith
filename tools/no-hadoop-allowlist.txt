@@ -1,0 +1,1 @@
+# Archive-scan exceptions for the no-Hadoop gate: "<entry path> <justification>" (maintainer-reviewed). Intentionally empty.

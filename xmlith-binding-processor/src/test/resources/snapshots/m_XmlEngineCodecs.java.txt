@@ -1,0 +1,10 @@
+package m;
+
+/** Generated codec provider for package {@code m}. Do not edit. */
+@javax.annotation.processing.Generated("io.github.xmlith.binding.processor.BindingProcessor")
+public final class XmlEngineCodecs implements io.github.xmlith.binding.XmlCodecProvider {
+    @Override
+    public java.util.List<io.github.xmlith.binding.XmlCodec<?>> codecs() {
+        return java.util.List.of(BoxXmlCodec.INSTANCE, ItemXmlCodec.INSTANCE);
+    }
+}

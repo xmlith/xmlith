@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>xmlith-binding-tests</artifactId>
+  <name>Xmlith :: binding integration tests (test-only, not shipped)</name>
+  <properties>
+    <!-- internal module: never published (release profile excludes it from the Central bundle) -->
+    <maven.source.skip>true</maven.source.skip>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+    <gpg.skip>true</gpg.skip>
+    <cyclonedx.skip>true</cyclonedx.skip>
+  </properties>
+  <description>Models compiled with xmlith-binding-processor (annotation processing on the test compile, -proc:full):
+    mapping semantics, Jakarta subset vs JAXB RI, streaming, limits, concurrency, property tests.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-binding</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-binding-processor</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <!-- the shared semantic corpus: binding is compared with the record-transform values -->
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-pipeline</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.xml.bind</groupId>
+      <artifactId>jakarta.xml.bind-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>jaxb-runtime</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>default-testCompile</id>
+            <configuration>
+              <proc>full</proc>
+              <compilerArgs>
+                <arg>-Xlint:all</arg>
+                <arg>-Xlint:-processing</arg>
+                <arg>-Werror</arg>
+              </compilerArgs>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration><skipIfEmpty>true</skipIfEmpty></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-install-plugin</artifactId>
+        <configuration><skip>true</skip></configuration>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <!-- Shared pipeline test support (xmlith-pipeline test-jar). The profile is inactive when tests are skipped
+         (-Dmaven.test.skip=true, used for the release bundle), so the test-jar is neither built nor published. -->
+    <profile>
+      <id>pipeline-test-support</id>
+      <activation><property><name>!maven.test.skip</name></property></activation>
+      <dependencies>
+        <dependency>
+          <groupId>io.github.xmlith</groupId>
+          <artifactId>xmlith-pipeline</artifactId>
+          <version>${project.version}</version>
+          <type>test-jar</type>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,43 @@
+date: 2026-12-05T16:50:28Z
+git_commit: 5efd9a60bbb16a41c576630c037c5910b9090a55
+git_dirty_files: 0
+git_diff_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+jar: xml-benchmarks/target/benchmarks.jar
+jar_sha256: 84b5ba5bfb6603cb213d1c29a1906bf3dcc6f1145fe7a88973bf156fe592e610
+fixture_manifest: testdata/manifests/m0-v1.json
+fixture_manifest_sha256: 054c4b9645697bceb9a5bc8439526268cee1d0a13afa3ac067353f8deddc7134
+java: openjdk version "21.0.10" 2026-01-20 OpenJDK Runtime Environment Homebrew (build 21.0.10) OpenJDK 64-Bit Server VM Homebrew (build 21.0.10, mixed mode, sharing) 
+java_home: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home
+jvm_flags: -XX:ConcGCThreads=3 -XX:G1ConcRefinementThreads=12 -XX:GCDrainStackTargetSize=64 -XX:InitialHeapSize=402653184 -XX:MarkStackSize=4194304 -XX:MaxHeapSize=6442450944 -XX:MinHeapSize=6815736 -XX:+PrintCommandLineFlags -XX:ReservedCodeCacheSize=251658240 -XX:+SegmentedCodeCache -XX:+UseCompressedOops -XX:+UseG1GC 
+competitors: org.apache.arrow:arrow-vector:20.0.0 org.apache.arrow:arrow-format:20.0.0 com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.0 commons-codec:commons-codec:1.23.0 com.google.flatbuffers:flatbuffers-java:25.2.10 org.slf4j:slf4j-api:2.0.20 org.apache.arrow:arrow-memory-core:20.0.0 dev.hardwood:hardwood-core:1.1.0.CR1 org.apache.arrow:arrow-memory-unsafe:20.0.0 org.openjdk.jmh:jmh-core:1.37 net.sf.jopt-simple:jopt-simple:5.0.4 org.apache.commons:commons-math3:3.6.1 com.fasterxml.woodstox:woodstox-core:7.3.0 net.java.dev.msv:xsdlib:2022.7 com.sun.xml.bind.jaxb:isorelax:20090621 org.codehaus.woodstox:stax2-api:4.3.2 com.fasterxml:aalto-xml:1.4.0 jakarta.xml.bind:jakarta.xml.bind-api:4.0.5 jakarta.activation:jakarta.activation-api:2.1.4 org.glassfish.jaxb:jaxb-runtime:4.0.9 org.glassfish.jaxb:jaxb-core:4.0.9 org.eclipse.angus:angus-activation:2.0.3 org.glassfish.jaxb:txw2:4.0.9 com.sun.istack:istack-commons-runtime:4.1.2 com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.23.0 com.fasterxml.jackson.core:jackson-core:2.23.0 com.fasterxml.jackson.core:jackson-annotations:2.23 com.fasterxml.jackson.core:jackson-databind:2.23.0  JDK-builtin-StAX(openjdk version "21.0.10" 2026-01-20)
+backend: scalar (only backend in this build)
+mode: quick
+command: java -jar xml-benchmarks/target/benchmarks.jar B04Validate\.validate -f 1 -wi 2 -w 1 -i 3 -r 1 -p validator=NATIVE,BRIDGE,PROVIDER_DIRECT,JDK_STREAM -prof gc -prof org.xmlengine.bench.CpuProfiler -rf json -rff bench-results/m9-final-p4-r1-validate/jmh.json
+mode: quick
+phase: snapshot
+date: 2026-12-05T16:50:28Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  1.94 2.34 2.58 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	100%; finishing charge; 0:10 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 24.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 7.1%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores; 4.6%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 4.4%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 4.0%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 3.9%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 
+other_cpu_pct: 71.2
+excluded_cpu_pct: 0.0
+top_other_processes: 24.9%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 7.1%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores; 4.6%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 4.4%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 4.0%:/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared; 
+screening_suitability: UNSUITABLE (load1=1.94; )
+interference: load1=1.94; 
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)

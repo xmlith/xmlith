@@ -1,0 +1,658 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project20of20
+# Parameters: (engine = NATIVE, fixture = C03-10M)
+
+# Run progress: 0.00% complete, ETA 00:00:40
+# Fork: 1 of 1
+# Warmup Iteration   1: 17128.078 us/op
+# Warmup Iteration   2: 16423.249 us/op
+Iteration   1: 16327.745 us/op
+                 cpu.process.ns/op:       16468209.677 ns/op
+                 cpu.process.utilization: 1.008 cores
+                 gc.alloc.rate:           762.616 MB/sec
+                 gc.alloc.rate.norm:      13059040.645 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 16340.093 us/op
+                 cpu.process.ns/op:       16692887.097 ns/op
+                 cpu.process.utilization: 1.021 cores
+                 gc.alloc.rate:           762.045 MB/sec
+                 gc.alloc.rate.norm:      13059040.645 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 3.000 ms
+
+Iteration   3: 16448.913 us/op
+                 cpu.process.ns/op:       16710064.516 ns/op
+                 cpu.process.utilization: 1.016 cores
+                 gc.alloc.rate:           756.955 MB/sec
+                 gc.alloc.rate.norm:      13059044.645 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 2.000 ms
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project20of20":
+  16372.250 ±(99.9%) 1216.462 us/op [Average]
+  (min, avg, max) = (16327.745, 16372.250, 16448.913), stdev = 66.678
+  CI (99.9%): [15155.788, 17588.713] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:cpu.process.ns/op":
+  16623720.430 ±(99.9%) 2461987.608 ns/op [Average]
+  (min, avg, max) = (16468209.677, 16623720.430, 16710064.516), stdev = 134949.848
+  CI (99.9%): [14161732.822, 19085708.038] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:cpu.process.utilization":
+  1.015 ±(99.9%) 0.119 cores [Average]
+  (min, avg, max) = (1.008, 1.015, 1.021), stdev = 0.007
+  CI (99.9%): [0.896, 1.134] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.alloc.rate":
+  760.539 ±(99.9%) 56.860 MB/sec [Average]
+  (min, avg, max) = (756.955, 760.539, 762.616), stdev = 3.117
+  CI (99.9%): [703.678, 817.399] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.alloc.rate.norm":
+  13059041.978 ±(99.9%) 42.132 B/op [Average]
+  (min, avg, max) = (13059040.645, 13059041.978, 13059044.645), stdev = 2.309
+  CI (99.9%): [13058999.846, 13059084.111] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.time":
+  6.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.000, 3.000), stdev = 1.000
+  CI (99.9%): [6.000, 6.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project20of20
+# Parameters: (engine = NATIVE, fixture = C03-100M)
+
+# Run progress: 12.50% complete, ETA 00:00:38
+# Fork: 1 of 1
+# Warmup Iteration   1: 162907.429 us/op
+# Warmup Iteration   2: 162609.161 us/op
+Iteration   1: 162565.244 us/op
+                 cpu.process.ns/op:       164890142.857 ns/op
+                 cpu.process.utilization: 1.014 cores
+                 gc.alloc.rate:           759.979 MB/sec
+                 gc.alloc.rate.norm:      129569379.429 B/op
+                 gc.count:                2.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   2: 164276.244 us/op
+                 cpu.process.ns/op:       165805428.571 ns/op
+                 cpu.process.utilization: 1.009 cores
+                 gc.alloc.rate:           752.060 MB/sec
+                 gc.alloc.rate.norm:      129569379.429 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   3: 165114.875 us/op
+                 cpu.process.ns/op:       166164000.000 ns/op
+                 cpu.process.utilization: 1.006 cores
+                 gc.alloc.rate:           748.205 MB/sec
+                 gc.alloc.rate.norm:      129569379.429 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project20of20":
+  163985.454 ±(99.9%) 23706.828 us/op [Average]
+  (min, avg, max) = (162565.244, 163985.454, 165114.875), stdev = 1299.451
+  CI (99.9%): [140278.626, 187692.283] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:cpu.process.ns/op":
+  165619857.143 ±(99.9%) 11984134.248 ns/op [Average]
+  (min, avg, max) = (164890142.857, 165619857.143, 166164000.000), stdev = 656890.837
+  CI (99.9%): [153635722.895, 177603991.391] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:cpu.process.utilization":
+  1.010 ±(99.9%) 0.074 cores [Average]
+  (min, avg, max) = (1.006, 1.010, 1.014), stdev = 0.004
+  CI (99.9%): [0.936, 1.084] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.alloc.rate":
+  753.415 ±(99.9%) 109.515 MB/sec [Average]
+  (min, avg, max) = (748.205, 753.415, 759.979), stdev = 6.003
+  CI (99.9%): [643.900, 862.930] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.alloc.rate.norm":
+  129569379.429 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (129569379.429, 129569379.429, 129569379.429), stdev = 0.001
+  CI (99.9%): [129569379.429, 129569379.429] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.count":
+  4.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project20of20:gc.time":
+  4.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 1.333, 2.000), stdev = 0.577
+  CI (99.9%): [4.000, 4.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project3of20
+# Parameters: (engine = NATIVE, fixture = C03-10M)
+
+# Run progress: 25.00% complete, ETA 00:00:37
+# Fork: 1 of 1
+# Warmup Iteration   1: 10185.447 us/op
+# Warmup Iteration   2: 10081.234 us/op
+Iteration   1: 10128.633 us/op
+                 cpu.process.ns/op:       10164120.000 ns/op
+                 cpu.process.utilization: 1.003 cores
+                 gc.alloc.rate:           31.409 MB/sec
+                 gc.alloc.rate.norm:      333643.680 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 10079.153 us/op
+                 cpu.process.ns/op:       10117470.000 ns/op
+                 cpu.process.utilization: 1.004 cores
+                 gc.alloc.rate:           31.562 MB/sec
+                 gc.alloc.rate.norm:      333639.680 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 10171.763 us/op
+                 cpu.process.ns/op:       10175737.374 ns/op
+                 cpu.process.utilization: 1.000 cores
+                 gc.alloc.rate:           31.274 MB/sec
+                 gc.alloc.rate.norm:      333640.889 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project3of20":
+  10126.516 ±(99.9%) 845.431 us/op [Average]
+  (min, avg, max) = (10079.153, 10126.516, 10171.763), stdev = 46.341
+  CI (99.9%): [9281.085, 10971.947] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:cpu.process.ns/op":
+  10152442.458 ±(99.9%) 562618.616 ns/op [Average]
+  (min, avg, max) = (10117470.000, 10152442.458, 10175737.374), stdev = 30839.025
+  CI (99.9%): [9589823.842, 10715061.074] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:cpu.process.utilization":
+  1.002 ±(99.9%) 0.035 cores [Average]
+  (min, avg, max) = (1.000, 1.002, 1.004), stdev = 0.002
+  CI (99.9%): [0.968, 1.037] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:gc.alloc.rate":
+  31.415 ±(99.9%) 2.630 MB/sec [Average]
+  (min, avg, max) = (31.274, 31.415, 31.562), stdev = 0.144
+  CI (99.9%): [28.786, 34.045] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:gc.alloc.rate.norm":
+  333641.416 ±(99.9%) 37.427 B/op [Average]
+  (min, avg, max) = (333639.680, 333641.416, 333643.680), stdev = 2.051
+  CI (99.9%): [333603.989, 333678.843] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project3of20
+# Parameters: (engine = NATIVE, fixture = C03-100M)
+
+# Run progress: 37.50% complete, ETA 00:00:29
+# Fork: 1 of 1
+# Warmup Iteration   1: 99898.708 us/op
+# Warmup Iteration   2: 99524.792 us/op
+Iteration   1: 99476.436 us/op
+                 cpu.process.ns/op:       100225636.364 ns/op
+                 cpu.process.utilization: 1.007 cores
+                 gc.alloc.rate:           27.660 MB/sec
+                 gc.alloc.rate.norm:      2885640.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 99553.534 us/op
+                 cpu.process.ns/op:       100330545.455 ns/op
+                 cpu.process.utilization: 1.008 cores
+                 gc.alloc.rate:           27.638 MB/sec
+                 gc.alloc.rate.norm:      2885640.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 99572.807 us/op
+                 cpu.process.ns/op:       99673545.455 ns/op
+                 cpu.process.utilization: 1.001 cores
+                 gc.alloc.rate:           27.632 MB/sec
+                 gc.alloc.rate.norm:      2885640.000 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project3of20":
+  99534.259 ±(99.9%) 930.342 us/op [Average]
+  (min, avg, max) = (99476.436, 99534.259, 99572.807), stdev = 50.995
+  CI (99.9%): [98603.917, 100464.601] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:cpu.process.ns/op":
+  100076575.758 ±(99.9%) 6439195.461 ns/op [Average]
+  (min, avg, max) = (99673545.455, 100076575.758, 100330545.455), stdev = 352954.031
+  CI (99.9%): [93637380.297, 106515771.218] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:cpu.process.utilization":
+  1.005 ±(99.9%) 0.070 cores [Average]
+  (min, avg, max) = (1.001, 1.005, 1.008), stdev = 0.004
+  CI (99.9%): [0.935, 1.076] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:gc.alloc.rate":
+  27.643 ±(99.9%) 0.265 MB/sec [Average]
+  (min, avg, max) = (27.632, 27.643, 27.660), stdev = 0.015
+  CI (99.9%): [27.378, 27.908] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:gc.alloc.rate.norm":
+  2885640.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (2885640.000, 2885640.000, 2885640.000), stdev = 0.001
+  CI (99.9%): [2885640.000, 2885640.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown
+# Parameters: (engine = NATIVE, fixture = C03-10M)
+
+# Run progress: 50.00% complete, ETA 00:00:24
+# Fork: 1 of 1
+# Warmup Iteration   1: 10282.330 us/op
+# Warmup Iteration   2: 10165.793 us/op
+Iteration   1: 10158.510 us/op
+                 cpu.process.ns/op:       10209090.909 ns/op
+                 cpu.process.utilization: 1.005 cores
+                 gc.alloc.rate:           60.500 MB/sec
+                 gc.alloc.rate.norm:      644561.616 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 10155.204 us/op
+                 cpu.process.ns/op:       10190595.960 ns/op
+                 cpu.process.utilization: 1.003 cores
+                 gc.alloc.rate:           60.519 MB/sec
+                 gc.alloc.rate.norm:      644561.374 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 10158.242 us/op
+                 cpu.process.ns/op:       10173626.263 ns/op
+                 cpu.process.utilization: 1.001 cores
+                 gc.alloc.rate:           60.501 MB/sec
+                 gc.alloc.rate.norm:      644562.909 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown":
+  10157.319 ±(99.9%) 33.499 us/op [Average]
+  (min, avg, max) = (10155.204, 10157.319, 10158.510), stdev = 1.836
+  CI (99.9%): [10123.820, 10190.818] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:cpu.process.ns/op":
+  10191104.377 ±(99.9%) 323603.301 ns/op [Average]
+  (min, avg, max) = (10173626.263, 10191104.377, 10209090.909), stdev = 17737.789
+  CI (99.9%): [9867501.077, 10514707.678] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:cpu.process.utilization":
+  1.003 ±(99.9%) 0.032 cores [Average]
+  (min, avg, max) = (1.001, 1.003, 1.005), stdev = 0.002
+  CI (99.9%): [0.971, 1.035] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:gc.alloc.rate":
+  60.507 ±(99.9%) 0.196 MB/sec [Average]
+  (min, avg, max) = (60.500, 60.507, 60.519), stdev = 0.011
+  CI (99.9%): [60.311, 60.703] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:gc.alloc.rate.norm":
+  644561.966 ±(99.9%) 15.058 B/op [Average]
+  (min, avg, max) = (644561.374, 644561.966, 644562.909), stdev = 0.825
+  CI (99.9%): [644546.908, 644577.025] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown
+# Parameters: (engine = NATIVE, fixture = C03-100M)
+
+# Run progress: 62.50% complete, ETA 00:00:18
+# Fork: 1 of 1
+# Warmup Iteration   1: 100433.742 us/op
+# Warmup Iteration   2: 100674.392 us/op
+Iteration   1: 100282.133 us/op
+                 cpu.process.ns/op:       100513454.545 ns/op
+                 cpu.process.utilization: 1.002 cores
+                 gc.alloc.rate:           56.763 MB/sec
+                 gc.alloc.rate.norm:      5969840.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 100292.568 us/op
+                 cpu.process.ns/op:       101534818.182 ns/op
+                 cpu.process.utilization: 1.012 cores
+                 gc.alloc.rate:           56.756 MB/sec
+                 gc.alloc.rate.norm:      5969840.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 100430.917 us/op
+                 cpu.process.ns/op:       100548545.455 ns/op
+                 cpu.process.utilization: 1.001 cores
+                 gc.alloc.rate:           56.677 MB/sec
+                 gc.alloc.rate.norm:      5969840.000 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown":
+  100335.206 ±(99.9%) 1515.179 us/op [Average]
+  (min, avg, max) = (100282.133, 100335.206, 100430.917), stdev = 83.052
+  CI (99.9%): [98820.026, 101850.385] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:cpu.process.ns/op":
+  100865606.061 ±(99.9%) 10578079.334 ns/op [Average]
+  (min, avg, max) = (100513454.545, 100865606.061, 101534818.182), stdev = 579820.222
+  CI (99.9%): [90287526.726, 111443685.395] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:cpu.process.utilization":
+  1.005 ±(99.9%) 0.113 cores [Average]
+  (min, avg, max) = (1.001, 1.005, 1.012), stdev = 0.006
+  CI (99.9%): [0.893, 1.118] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:gc.alloc.rate":
+  56.732 ±(99.9%) 0.871 MB/sec [Average]
+  (min, avg, max) = (56.677, 56.732, 56.763), stdev = 0.048
+  CI (99.9%): [55.861, 57.603] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:gc.alloc.rate.norm":
+  5969840.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (5969840.000, 5969840.000, 5969840.000), stdev = 0.001
+  CI (99.9%): [5969840.000, 5969840.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20NoPushdown:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter
+# Parameters: (engine = NATIVE, fixture = C03-10M)
+
+# Run progress: 75.00% complete, ETA 00:00:12
+# Fork: 1 of 1
+# Warmup Iteration   1: 13428.878 us/op
+# Warmup Iteration   2: 13217.890 us/op
+Iteration   1: 12980.477 us/op
+                 cpu.process.ns/op:       13010192.308 ns/op
+                 cpu.process.utilization: 1.002 cores
+                 gc.alloc.rate:           275.643 MB/sec
+                 gc.alloc.rate.norm:      3752709.538 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   2: 12992.543 us/op
+                 cpu.process.ns/op:       13168233.766 ns/op
+                 cpu.process.utilization: 1.013 cores
+                 gc.alloc.rate:           275.378 MB/sec
+                 gc.alloc.rate.norm:      3752713.662 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 2.000 ms
+
+Iteration   3: 12977.997 us/op
+                 cpu.process.ns/op:       13037807.692 ns/op
+                 cpu.process.utilization: 1.004 cores
+                 gc.alloc.rate:           275.706 MB/sec
+                 gc.alloc.rate.norm:      3752710.154 B/op
+                 gc.count:                ≈ 0 counts
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter":
+  12983.672 ±(99.9%) 141.965 us/op [Average]
+  (min, avg, max) = (12977.997, 12983.672, 12992.543), stdev = 7.782
+  CI (99.9%): [12841.707, 13125.637] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.ns/op":
+  13072077.922 ±(99.9%) 1539959.551 ns/op [Average]
+  (min, avg, max) = (13010192.308, 13072077.922, 13168233.766), stdev = 84410.379
+  CI (99.9%): [11532118.371, 14612037.473] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.utilization":
+  1.007 ±(99.9%) 0.108 cores [Average]
+  (min, avg, max) = (1.002, 1.007, 1.013), stdev = 0.006
+  CI (99.9%): [0.899, 1.114] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate":
+  275.575 ±(99.9%) 3.170 MB/sec [Average]
+  (min, avg, max) = (275.378, 275.575, 275.706), stdev = 0.174
+  CI (99.9%): [272.406, 278.745] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate.norm":
+  3752711.118 ±(99.9%) 40.586 B/op [Average]
+  (min, avg, max) = (3752709.538, 3752711.118, 3752713.662), stdev = 2.225
+  CI (99.9%): [3752670.532, 3752751.704] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.count":
+  1.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0.333, 1.000), stdev = 0.577
+  CI (99.9%): [1.000, 1.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.time":
+  2.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0.667, 2.000), stdev = 1.155
+  CI (99.9%): [2.000, 2.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.10, OpenJDK 64-Bit Server VM, 21.0.10
+# VM invoker: /opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java
+# VM options: -Xms2g -Xmx2g -XX:+UseParallelGC
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 2 iterations, 1 s each
+# Measurement: 3 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter
+# Parameters: (engine = NATIVE, fixture = C03-100M)
+
+# Run progress: 87.50% complete, ETA 00:00:06
+# Fork: 1 of 1
+# Warmup Iteration   1: 129400.766 us/op
+# Warmup Iteration   2: 128524.646 us/op
+Iteration   1: 129116.693 us/op
+                 cpu.process.ns/op:       132008375.000 ns/op
+                 cpu.process.utilization: 1.022 cores
+                 gc.alloc.rate:           191.330 MB/sec
+                 gc.alloc.rate.norm:      25908605.000 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+Iteration   2: 128429.865 us/op
+                 cpu.process.ns/op:       128608500.000 ns/op
+                 cpu.process.utilization: 1.001 cores
+                 gc.alloc.rate:           192.355 MB/sec
+                 gc.alloc.rate.norm:      25910171.000 B/op
+                 gc.count:                ≈ 0 counts
+
+Iteration   3: 128435.974 us/op
+                 cpu.process.ns/op:       129607000.000 ns/op
+                 cpu.process.utilization: 1.009 cores
+                 gc.alloc.rate:           192.336 MB/sec
+                 gc.alloc.rate.norm:      25908605.000 B/op
+                 gc.count:                1.000 counts
+                 gc.time:                 1.000 ms
+
+
+
+Result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter":
+  128660.844 ±(99.9%) 7202.414 us/op [Average]
+  (min, avg, max) = (128429.865, 128660.844, 129116.693), stdev = 394.789
+  CI (99.9%): [121458.430, 135863.257] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.ns/op":
+  130074625.000 ±(99.9%) 31881093.847 ns/op [Average]
+  (min, avg, max) = (128608500.000, 130074625.000, 132008375.000), stdev = 1747510.332
+  CI (99.9%): [98193531.153, 161955718.847] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.utilization":
+  1.011 ±(99.9%) 0.194 cores [Average]
+  (min, avg, max) = (1.001, 1.011, 1.022), stdev = 0.011
+  CI (99.9%): [0.817, 1.205] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate":
+  192.007 ±(99.9%) 10.693 MB/sec [Average]
+  (min, avg, max) = (191.330, 192.007, 192.355), stdev = 0.586
+  CI (99.9%): [181.314, 202.700] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate.norm":
+  25909127.000 ±(99.9%) 16494.706 B/op [Average]
+  (min, avg, max) = (25908605.000, 25909127.000, 25910171.000), stdev = 904.131
+  CI (99.9%): [25892632.294, 25925621.706] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.count":
+  2.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0.667, 1.000), stdev = 0.577
+  CI (99.9%): [2.000, 2.000] (assumes normal distribution)
+
+Secondary result "org.xmlengine.bench.B03ProjectNative.project3of20ViaStaxAdapter:gc.time":
+  2.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0.667, 1.000), stdev = 0.577
+  CI (99.9%): [2.000, 2.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:48
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                            (engine)  (fixture)  Mode  Cnt          Score          Error   Units
+B03ProjectNative.project20of20                                         NATIVE    C03-10M  avgt    3      16372.250 ±     1216.462   us/op
+B03ProjectNative.project20of20:cpu.process.ns/op                       NATIVE    C03-10M  avgt    3   16623720.430 ±  2461987.608   ns/op
+B03ProjectNative.project20of20:cpu.process.utilization                 NATIVE    C03-10M  avgt    3          1.015 ±        0.119   cores
+B03ProjectNative.project20of20:gc.alloc.rate                           NATIVE    C03-10M  avgt    3        760.539 ±       56.860  MB/sec
+B03ProjectNative.project20of20:gc.alloc.rate.norm                      NATIVE    C03-10M  avgt    3   13059041.978 ±       42.132    B/op
+B03ProjectNative.project20of20:gc.count                                NATIVE    C03-10M  avgt    3          4.000                 counts
+B03ProjectNative.project20of20:gc.time                                 NATIVE    C03-10M  avgt    3          6.000                     ms
+B03ProjectNative.project20of20                                         NATIVE   C03-100M  avgt    3     163985.454 ±    23706.828   us/op
+B03ProjectNative.project20of20:cpu.process.ns/op                       NATIVE   C03-100M  avgt    3  165619857.143 ± 11984134.248   ns/op
+B03ProjectNative.project20of20:cpu.process.utilization                 NATIVE   C03-100M  avgt    3          1.010 ±        0.074   cores
+B03ProjectNative.project20of20:gc.alloc.rate                           NATIVE   C03-100M  avgt    3        753.415 ±      109.515  MB/sec
+B03ProjectNative.project20of20:gc.alloc.rate.norm                      NATIVE   C03-100M  avgt    3  129569379.429 ±        0.001    B/op
+B03ProjectNative.project20of20:gc.count                                NATIVE   C03-100M  avgt    3          4.000                 counts
+B03ProjectNative.project20of20:gc.time                                 NATIVE   C03-100M  avgt    3          4.000                     ms
+B03ProjectNative.project3of20                                          NATIVE    C03-10M  avgt    3      10126.516 ±      845.431   us/op
+B03ProjectNative.project3of20:cpu.process.ns/op                        NATIVE    C03-10M  avgt    3   10152442.458 ±   562618.616   ns/op
+B03ProjectNative.project3of20:cpu.process.utilization                  NATIVE    C03-10M  avgt    3          1.002 ±        0.035   cores
+B03ProjectNative.project3of20:gc.alloc.rate                            NATIVE    C03-10M  avgt    3         31.415 ±        2.630  MB/sec
+B03ProjectNative.project3of20:gc.alloc.rate.norm                       NATIVE    C03-10M  avgt    3     333641.416 ±       37.427    B/op
+B03ProjectNative.project3of20:gc.count                                 NATIVE    C03-10M  avgt    3            ≈ 0                 counts
+B03ProjectNative.project3of20                                          NATIVE   C03-100M  avgt    3      99534.259 ±      930.342   us/op
+B03ProjectNative.project3of20:cpu.process.ns/op                        NATIVE   C03-100M  avgt    3  100076575.758 ±  6439195.461   ns/op
+B03ProjectNative.project3of20:cpu.process.utilization                  NATIVE   C03-100M  avgt    3          1.005 ±        0.070   cores
+B03ProjectNative.project3of20:gc.alloc.rate                            NATIVE   C03-100M  avgt    3         27.643 ±        0.265  MB/sec
+B03ProjectNative.project3of20:gc.alloc.rate.norm                       NATIVE   C03-100M  avgt    3    2885640.000 ±        0.001    B/op
+B03ProjectNative.project3of20:gc.count                                 NATIVE   C03-100M  avgt    3            ≈ 0                 counts
+B03ProjectNative.project3of20NoPushdown                                NATIVE    C03-10M  avgt    3      10157.319 ±       33.499   us/op
+B03ProjectNative.project3of20NoPushdown:cpu.process.ns/op              NATIVE    C03-10M  avgt    3   10191104.377 ±   323603.301   ns/op
+B03ProjectNative.project3of20NoPushdown:cpu.process.utilization        NATIVE    C03-10M  avgt    3          1.003 ±        0.032   cores
+B03ProjectNative.project3of20NoPushdown:gc.alloc.rate                  NATIVE    C03-10M  avgt    3         60.507 ±        0.196  MB/sec
+B03ProjectNative.project3of20NoPushdown:gc.alloc.rate.norm             NATIVE    C03-10M  avgt    3     644561.966 ±       15.058    B/op
+B03ProjectNative.project3of20NoPushdown:gc.count                       NATIVE    C03-10M  avgt    3            ≈ 0                 counts
+B03ProjectNative.project3of20NoPushdown                                NATIVE   C03-100M  avgt    3     100335.206 ±     1515.179   us/op
+B03ProjectNative.project3of20NoPushdown:cpu.process.ns/op              NATIVE   C03-100M  avgt    3  100865606.061 ± 10578079.334   ns/op
+B03ProjectNative.project3of20NoPushdown:cpu.process.utilization        NATIVE   C03-100M  avgt    3          1.005 ±        0.113   cores
+B03ProjectNative.project3of20NoPushdown:gc.alloc.rate                  NATIVE   C03-100M  avgt    3         56.732 ±        0.871  MB/sec
+B03ProjectNative.project3of20NoPushdown:gc.alloc.rate.norm             NATIVE   C03-100M  avgt    3    5969840.000 ±        0.001    B/op
+B03ProjectNative.project3of20NoPushdown:gc.count                       NATIVE   C03-100M  avgt    3            ≈ 0                 counts
+B03ProjectNative.project3of20ViaStaxAdapter                            NATIVE    C03-10M  avgt    3      12983.672 ±      141.965   us/op
+B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.ns/op          NATIVE    C03-10M  avgt    3   13072077.922 ±  1539959.551   ns/op
+B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.utilization    NATIVE    C03-10M  avgt    3          1.007 ±        0.108   cores
+B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate              NATIVE    C03-10M  avgt    3        275.575 ±        3.170  MB/sec
+B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate.norm         NATIVE    C03-10M  avgt    3    3752711.118 ±       40.586    B/op
+B03ProjectNative.project3of20ViaStaxAdapter:gc.count                   NATIVE    C03-10M  avgt    3          1.000                 counts
+B03ProjectNative.project3of20ViaStaxAdapter:gc.time                    NATIVE    C03-10M  avgt    3          2.000                     ms
+B03ProjectNative.project3of20ViaStaxAdapter                            NATIVE   C03-100M  avgt    3     128660.844 ±     7202.414   us/op
+B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.ns/op          NATIVE   C03-100M  avgt    3  130074625.000 ± 31881093.847   ns/op
+B03ProjectNative.project3of20ViaStaxAdapter:cpu.process.utilization    NATIVE   C03-100M  avgt    3          1.011 ±        0.194   cores
+B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate              NATIVE   C03-100M  avgt    3        192.007 ±       10.693  MB/sec
+B03ProjectNative.project3of20ViaStaxAdapter:gc.alloc.rate.norm         NATIVE   C03-100M  avgt    3   25909127.000 ±    16494.706    B/op
+B03ProjectNative.project3of20ViaStaxAdapter:gc.count                   NATIVE   C03-100M  avgt    3          2.000                 counts
+B03ProjectNative.project3of20ViaStaxAdapter:gc.time                    NATIVE   C03-100M  avgt    3          2.000                     ms
+
+Benchmark result is saved to bench-results/m9-final-p3/run1/jmh-NATIVE.json

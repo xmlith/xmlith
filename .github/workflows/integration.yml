@@ -1,0 +1,52 @@
+# Longer-running suites, kept out of ordinary pull-request checks: the JDBC database matrix (Docker/Testcontainers),
+# independent Arrow/Parquet readback (pinned PyArrow image) and timed fuzzing. Weekly and on demand.
+name: integration
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  jdbc-matrix:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: JDBC database matrix and recovery regressions (containers required)
+        run: ./mvnw -B -ntp verify -pl xmlith-jdbc -am -Dsurefire.excludedGroups=slow,fuzz,benchmark-smoke -Dxmlith.docker=required
+  readback:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Arrow and Parquet output read back independently (PyArrow required)
+        run: ./mvnw -B -ntp verify -pl xmlith-pipeline,xmlith-arrow,xmlith-parquet -am -Dxmlith.pyarrow=required
+  fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Timed fuzz campaigns (parser, writer, decoder; typed pipeline and recovery)
+        run: |
+          ./mvnw -B -ntp install -DskipTests
+          ./mvnw -B -ntp -Pfuzz -pl xmlith-conformance test -Dxmlith.fuzzSeconds=300
+          ./mvnw -B -ntp test -pl xmlith-pipeline -Dtest='TypedPropertyTest,PipelineFuzzTest' -Dxmlith.fuzzSeconds=300

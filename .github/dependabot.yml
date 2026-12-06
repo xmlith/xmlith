@@ -1,0 +1,21 @@
+# Weekly dependency updates. Benchmark comparator and frozen-protocol versions are reviewed by a maintainer before merge
+# (changing a comparator version needs a new benchmark protocol version).
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      maven-build-plugins:
+        patterns: ["org.apache.maven.plugins:*", "org.codehaus.mojo:*", "org.cyclonedx:*", "org.sonatype.central:*"]
+      test-dependencies:
+        patterns: ["org.junit*:*", "org.testcontainers:*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>xmlith-examples</artifactId>
+  <name>Xmlith :: runnable examples and migration samples</name>
+  <description>Executable examples for every supported module (docs/migration/). Each example has a main method and is
+    executed by ExamplesTest in the consolidated verification. Not published; nothing depends on it.</description>
+
+  <properties>
+    <!-- internal module: never published (release profile excludes it from the Central bundle) -->
+    <maven.source.skip>true</maven.source.skip>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+    <gpg.skip>true</gpg.skip>
+    <cyclonedx.skip>true</cyclonedx.skip>
+    <arrow.jvm.flags>--add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED</arrow.jvm.flags>
+  </properties>
+
+  <dependencies>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-pipeline</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-query</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-stax</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-sax</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-jaxp</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-saxon</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-binding</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-validate-binding</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-jaxb-jakarta</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-arrow</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-parquet</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-jdbc</artifactId><version>${project.version}</version></dependency>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-binding-processor</artifactId>
+      <version>${project.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.3.232</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>default-compile</id>
+            <configuration><proc>full</proc></configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <argLine>-Xmx1g -Dfile.encoding=UTF-8 ${arrow.jvm.flags}</argLine>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-install-plugin</artifactId>
+        <configuration><skip>true</skip></configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

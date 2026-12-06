@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- Standalone on purpose: no parent, so importing the BOM aligns only Xmlith modules and never imposes
+       third-party versions (Arrow, Hardwood, Saxon, JAXB, drivers) on the consumer. Because it has no parent it repeats
+       the project metadata and the release signing/publishing configuration of xmlith-parent. -->
+  <groupId>io.github.xmlith</groupId>
+  <artifactId>xmlith-bom</artifactId>
+  <version>0.9.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>Xmlith :: BOM</name>
+  <description>Bill of materials: aligned versions of every Xmlith library module. Import with scope import; then
+    declare only the modules you use. Optional modules stay optional (nothing here is a dependency).</description>
+  <url>https://github.com/xmlith/xmlith</url>
+  <inceptionYear>2026</inceptionYear>
+  <licenses>
+    <license>
+      <name>Apache-2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>ereshzealous</id>
+      <name>Eresh Gorantla</name>
+      <url>https://github.com/ereshzealous</url>
+      <roles><role>lead maintainer</role></roles>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/xmlith/xmlith.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/xmlith/xmlith.git</developerConnection>
+    <url>https://github.com/xmlith/xmlith</url>
+    <tag>HEAD</tag>
+  </scm>
+  <issueManagement>
+    <system>GitHub Issues</system>
+    <url>https://github.com/xmlith/xmlith/issues</url>
+  </issueManagement>
+
+  <properties>
+    <project.build.outputTimestamp>2026-11-27T00:00:00Z</project.build.outputTimestamp>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- native engine (JDK-only core) -->
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-api</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-query</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-transform</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-validate</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-pipeline</artifactId><version>${project.version}</version></dependency>
+      <!-- binding -->
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-binding</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-binding-processor</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-schema-codegen</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-validate-binding</artifactId><version>${project.version}</version></dependency>
+      <!-- standards adapters and provider bridges (opt-in) -->
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-stax</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-sax</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-jaxp</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-saxon</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-jaxb-jakarta</artifactId><version>${project.version}</version></dependency>
+      <!-- optional typed sinks (Parquet experimental) -->
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-arrow</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-parquet</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-jdbc</artifactId><version>${project.version}</version></dependency>
+      <!-- tools -->
+      <dependency><groupId>io.github.xmlith</groupId><artifactId>xmlith-cli</artifactId><version>${project.version}</version></dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <profiles>
+    <!-- Same release configuration as xmlith-parent: signatures and the Central Portal bundle (never auto-published). -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <executions>
+              <execution><id>sign-artifacts</id><phase>verify</phase><goals><goal>sign</goal></goals></execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>false</autoPublish>
+              <waitUntil>validated</waitUntil>
+              <checksums>all</checksums>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

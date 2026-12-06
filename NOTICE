@@ -1,0 +1,8 @@
+Xmlith
+Copyright 2026 Eresh Gorantla
+
+This product is licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+Xmlith's own artifacts contain no third-party code. Optional modules depend on third-party components that are
+obtained separately (for example through Maven); their licenses and notices are listed in THIRD-PARTY-NOTICES.md.
+Xmlith is not a project of the Apache Software Foundation.

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P789-v1 C08 record schema (local constraints only). -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:f="urn:example:feed" targetNamespace="urn:example:feed" elementFormDefault="qualified">
+  <xs:simpleType name="str"><xs:restriction base="xs:string"><xs:maxLength value="64"/></xs:restriction></xs:simpleType>
+  <xs:element name="rec">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="s1" type="f:str"/><xs:element name="s2" type="f:str"/><xs:element name="s3" type="f:str"/>
+        <xs:element name="s4" type="f:str"/><xs:element name="s5" type="f:str"/><xs:element name="s6" type="f:str"/>
+        <xs:element name="s7" type="f:str"/><xs:element name="s8" type="f:str"/>
+        <xs:element name="i1" type="xs:long"/><xs:element name="i2" type="xs:long"/><xs:element name="i3" type="xs:int"/>
+        <xs:element name="i4" type="xs:int"/><xs:element name="i5" type="xs:long"/><xs:element name="i6" type="xs:int"/>
+        <xs:element name="d1" type="xs:decimal"/><xs:element name="d2" type="xs:decimal"/><xs:element name="d3" type="xs:decimal"/>
+        <xs:element name="d4" type="xs:decimal"/><xs:element name="d5" type="xs:decimal"/>
+        <xs:element name="date1" type="xs:date"/><xs:element name="date2" type="xs:date"/>
+        <xs:element name="ts" type="xs:dateTime"/>
+        <xs:element name="active" type="xs:boolean"/><xs:element name="flag" type="xs:boolean"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:long" use="required"/>
+      <xs:attribute name="seq" type="xs:long" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

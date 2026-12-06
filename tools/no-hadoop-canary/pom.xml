@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gate self-test: this reactor MUST fail the enforce-no-hadoop rule (tools/test-no-hadoop-gate.sh). Never part of the build. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <groupId>io.github.xmlith.canary</groupId>
+  <artifactId>no-hadoop-canary</artifactId>
+  <packaging>pom</packaging>
+  <modules>
+    <module>fake-hadoop</module>
+    <module>wrapper</module>
+    <module>fake-fork</module>
+    <module>fake-parquet-hadoop</module>
+    <module>direct</module>
+    <module>transitive</module>
+  </modules>
+</project>

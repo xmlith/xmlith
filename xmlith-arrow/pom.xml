@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>xmlith-arrow</artifactId>
+  <name>Xmlith :: Apache Arrow adapter (optional)</name>
+  <description>Optional Apache Arrow IPC adapter for native typed batches: TypedBatchSink writing Arrow IPC
+    files, streams and durable idempotent part directories. Pinned Arrow Java 20.0.0 (arrow-vector + arrow-memory-unsafe);
+    no Hadoop. Arrow needs --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED at run time
+    (applied to this module's tests only).</description>
+
+  <properties>
+    <!-- Pinned exactly. -->
+    <arrow.version>20.0.0</arrow.version>
+    <arrow.jvm.flags>--add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED</arrow.jvm.flags>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-pipeline</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.arrow</groupId>
+      <artifactId>arrow-vector</artifactId>
+      <version>${arrow.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.arrow</groupId>
+      <artifactId>arrow-memory-core</artifactId>
+      <version>${arrow.version}</version>
+    </dependency>
+    <dependency>
+      <!-- The allocation manager RootAllocator loads at run time (no Netty). -->
+      <groupId>org.apache.arrow</groupId>
+      <artifactId>arrow-memory-unsafe</artifactId>
+      <version>${arrow.version}</version>
+      <scope>runtime</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>io.github.xmlith.arrow</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <!-- Module-local only: Arrow's memory module needs java.nio opened (JDK 21 and 25). Never applied globally. -->
+          <argLine>-Xmx2g -Dfile.encoding=UTF-8 ${arrow.jvm.flags}</argLine>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <!-- Shared pipeline test support (xmlith-pipeline test-jar). The profile is inactive when tests are skipped
+         (-Dmaven.test.skip=true, used for the release bundle), so the test-jar is neither built nor published. -->
+    <profile>
+      <id>pipeline-test-support</id>
+      <activation><property><name>!maven.test.skip</name></property></activation>
+      <dependencies>
+        <dependency>
+          <groupId>io.github.xmlith</groupId>
+          <artifactId>xmlith-pipeline</artifactId>
+          <version>${project.version}</version>
+          <type>test-jar</type>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A relocated/forked Hadoop artifact under a foreign groupId. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.example.fork</groupId>
+  <artifactId>hadoop-client-api-relocated</artifactId>
+  <version>0.0.0-xmlith-canary</version>
+  <packaging>pom</packaging>
+</project>

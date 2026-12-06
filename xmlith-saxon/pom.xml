@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.xmlith</groupId>
+    <artifactId>xmlith-parent</artifactId>
+    <version>0.9.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>xmlith-saxon</artifactId>
+  <name>Xmlith :: optional Saxon HE provider</name>
+  <description>Optional, explicitly selected XPath 3.1 / XSLT 3.0 provider over Saxon HE (MPL-2.0; non-streaming,
+    non-schema-aware), implementing the xmlith-jaxp provider interface. Nothing in the native engine depends on
+    this module.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-jaxp</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <!-- MPL-2.0; runtime dependency org.xmlresolver:xmlresolver (Apache-2.0). docs/interop/xpath-xslt.md -->
+      <groupId>net.sf.saxon</groupId>
+      <artifactId>Saxon-HE</artifactId>
+    </dependency>
+    <dependency>
+      <!-- test only: provider XPath vs native PathExpr equivalence -->
+      <groupId>io.github.xmlith</groupId>
+      <artifactId>xmlith-query</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <archive>
+            <manifestEntries>
+              <Automatic-Module-Name>io.github.xmlith.saxon</Automatic-Module-Name>
+            </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>xmlith-saxon-is-engine-plus-saxon-he-only</id>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <bannedDependencies>
+                  <excludes>
+                    <exclude>*:*:*:*:compile</exclude>
+                    <exclude>*:*:*:*:runtime</exclude>
+                    <exclude>*:*:*:*:provided</exclude>
+                    <exclude>*:*:*:*:system</exclude>
+                  </excludes>
+                  <includes>
+                    <include>io.github.xmlith:xmlith-api:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-core:*:*:compile</include>
+                    <include>io.github.xmlith:xmlith-jaxp:*:*:compile</include>
+                    <include>net.sf.saxon:Saxon-HE:*:*:compile</include>
+                    <include>org.xmlresolver:xmlresolver:*:*:compile</include>
+                  </includes>
+                  <message>xmlith-saxon runtime graph must be engine modules + Saxon HE (+ its xmlresolver) only; no commercial
+                    Saxon edition.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- P4-v1 frozen schema for ATTR (attribute-heavy) records (docs/performance/p4-protocol.md). Local constraints only. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:a="urn:example:attr"
+           targetNamespace="urn:example:attr" elementFormDefault="qualified">
+  <xs:element name="Items">
+    <xs:complexType>
+      <xs:sequence><xs:element ref="a:Item" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Item">
+    <xs:complexType>
+      <xs:attribute name="id" type="xs:unsignedInt" use="required"/>
+      <xs:attribute name="code" use="required">
+        <xs:simpleType><xs:restriction base="xs:token"><xs:length value="6"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="qty" use="required">
+        <xs:simpleType><xs:restriction base="xs:short"><xs:minInclusive value="0"/><xs:maxInclusive value="1000"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="price" use="required">
+        <xs:simpleType><xs:restriction base="xs:decimal"><xs:totalDigits value="7"/><xs:fractionDigits value="2"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="rate">
+        <xs:simpleType><xs:restriction base="xs:double"><xs:minInclusive value="0"/><xs:maxInclusive value="1"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="kind" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="A"/><xs:enumeration value="B"/><xs:enumeration value="C"/><xs:enumeration value="D"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="flag" type="xs:boolean" use="required"/>
+      <xs:attribute name="day" type="xs:date"/>
+      <xs:attribute name="name" use="required">
+        <xs:simpleType><xs:restriction base="xs:token"><xs:minLength value="1"/><xs:maxLength value="24"/></xs:restriction></xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="tag" type="xs:NCName"/>
+      <xs:attribute name="unit" type="xs:token" fixed="EA"/>
+      <xs:attribute name="condition" default="new">
+        <xs:simpleType>
+          <xs:restriction base="xs:token">
+            <xs:enumeration value="new"/><xs:enumeration value="used"/><xs:enumeration value="refurbished"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

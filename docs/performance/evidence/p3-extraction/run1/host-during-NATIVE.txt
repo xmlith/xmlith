@@ -1,0 +1,112 @@
+phase: during
+date: 2026-12-05T16:44:21Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  2.43 2.58 2.72 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	98%; charging; (no estimate) present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 100.4%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 14.0%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 9.9%:/Applications/Google; 3.8%:/Applications/Google; 3.3%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 2.8%:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService; 
+other_cpu_pct: 39.6
+excluded_cpu_pct: 100.9
+top_other_processes: 14.0%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 9.9%:/Applications/Google; 3.8%:/Applications/Google; 3.3%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 2.8%:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService; 
+screening_suitability: SUITABLE
+interference: NONE
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:44:36Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  2.63 2.61 2.73 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	98%; charging; (no estimate) present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 100.3%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 13.8%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 9.8%:/Applications/Google; 3.4%:/Applications/Google; 2.7%:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService; 2.4%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 
+other_cpu_pct: 34.4
+excluded_cpu_pct: 102.3
+top_other_processes: 13.8%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 9.8%:/Applications/Google; 3.4%:/Applications/Google; 2.7%:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService; 2.4%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 
+screening_suitability: SUITABLE
+interference: NONE
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:44:52Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  2.57 2.60 2.72 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	98%; charging; (no estimate) present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 99.3%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 14.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 10.1%:/Applications/Google; 4.9%:/Applications/Google; 3.6%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 2.7%:bash; 
+other_cpu_pct: 37.9
+excluded_cpu_pct: 102.1
+top_other_processes: 14.5%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 10.1%:/Applications/Google; 4.9%:/Applications/Google; 3.6%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 2.3%:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService; 
+screening_suitability: SUITABLE
+interference: NONE
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---
+phase: during
+date: 2026-12-05T16:45:07Z
+os: Darwin 25.5.0 arm64
+arch: arm64
+hostname_hash: 292e6fccd8f4
+qualification_host_declared: 0
+cpu_model: Apple M5 Pro
+cpu_physical: 15
+cpu_logical: 15
+cpu_perf_levels: perflevel0=5(Super) perflevel1=10(Performance) 
+memory_bytes: 25769803776
+memory_total: 25769803776
+swap: total = 5120.00M  used = 3450.75M  free = 1669.25M  (encrypted)
+load_avg:  3.05 2.70 2.75 
+power_source: AC Power
+battery: -InternalBattery-0 (id=23003235)	98%; charging; 0:16 remaining present: true
+thermal: Note: No thermal warning level has been recorded Note: No performance warning level has been recorded Note: No CPU power status has been recorded 
+low_power_mode: 
+frequency_policy: n/a (macOS manages P/E-core frequency; not configurable)
+virtualization: none
+top_processes: 99.8%:/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home/bin/java; 15.1%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 10.5%:/Applications/Google; 5.6%:/Applications/Google; 3.0%:bash; 2.5%:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService; 
+other_cpu_pct: 40.3
+excluded_cpu_pct: 102.8
+top_other_processes: 15.1%:/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer; 10.5%:/Applications/Google; 5.6%:/Applications/Google; 2.5%:/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService; 2.4%:/Applications/Ghostty.app/Contents/MacOS/ghostty; 
+screening_suitability: SUITABLE
+interference: NONE
+host_class: SCREENING (os=Darwin arch=arm64 virtualization=none; dedicated qualification requires bare-metal Linux x86-64 and XMLENGINE_QUALIFICATION_HOST=1)
+---

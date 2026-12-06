@@ -1,0 +1,37 @@
+p3-preflight C03-10M   3of20  JDK                  EQUAL
+p3-preflight C03-10M   3of20  WOODSTOX             EQUAL
+p3-preflight C03-10M   3of20  AALTO                EQUAL
+p3-preflight C03-10M   3of20  NATIVE               EQUAL
+p3-preflight C03-10M   3of20  NATIVE-NO-PUSHDOWN   EQUAL
+p3-preflight C03-10M   3of20  NATIVE-STAX-ADAPTER  EQUAL
+p3-preflight C03-10M   20of20 JDK                  EQUAL
+p3-preflight C03-10M   20of20 WOODSTOX             EQUAL
+p3-preflight C03-10M   20of20 AALTO                EQUAL
+p3-preflight C03-10M   20of20 NATIVE               EQUAL
+p3-preflight C03-100M  3of20  JDK                  EQUAL
+p3-preflight C03-100M  3of20  WOODSTOX             EQUAL
+p3-preflight C03-100M  3of20  AALTO                EQUAL
+p3-preflight C03-100M  3of20  NATIVE               EQUAL
+p3-preflight C03-100M  3of20  NATIVE-NO-PUSHDOWN   EQUAL
+p3-preflight C03-100M  3of20  NATIVE-STAX-ADAPTER  EQUAL
+p3-preflight C03-100M  20of20 JDK                  EQUAL
+p3-preflight C03-100M  20of20 WOODSTOX             EQUAL
+p3-preflight C03-100M  20of20 AALTO                EQUAL
+p3-preflight C03-100M  20of20 NATIVE               EQUAL
+[Fatal Error] :-1:-1: Invalid byte 1 of 1-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 2 of 3-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 1 of 1-byte UTF-8 sequence.
+p3-preflight malformed 3of20  JDK                  rejects all
+p3-preflight malformed 3of20  WOODSTOX             rejects all
+p3-preflight malformed 3of20  AALTO                ACCEPTS [memo-overlong-utf8]
+p3-preflight malformed 3of20  NATIVE               rejects all
+p3-preflight malformed 3of20  NATIVE-NO-PUSHDOWN   rejects all
+p3-preflight malformed 3of20  NATIVE-STAX-ADAPTER  rejects all
+[Fatal Error] :-1:-1: Invalid byte 1 of 1-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 2 of 3-byte UTF-8 sequence.
+[Fatal Error] :-1:-1: Invalid byte 1 of 1-byte UTF-8 sequence.
+p3-preflight malformed 20of20 JDK                  rejects all
+p3-preflight malformed 20of20 WOODSTOX             rejects all
+p3-preflight malformed 20of20 AALTO                ACCEPTS [memo-overlong-utf8]
+p3-preflight malformed 20of20 NATIVE               rejects all
+p3-preflight PASSED: bench-results/m9-final-p3/preflight-p3.json

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<orders xmlns="urn:xmlith:sample"><order id="1"><total>9.50</total></order><order id="2"><total>3.00</total></order></orders>

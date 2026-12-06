@@ -1,0 +1,3 @@
+repository head fcad6c8 (evidence commit after the candidate 5efd9a6; production code identical) — jar = the candidate jar built at 5efd9a6, sha256 84b5ba5bfb6603cb213d1c29a1906bf3dcc6f1145fe7a88973bf156fe592e610
+openjdk version "21.0.10" 2026-01-20
+/dev/disk3s5   926Gi   451Gi   434Gi    51%    6.2M  4.6G    0%   /System/Volumes/Data

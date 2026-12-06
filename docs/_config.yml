@@ -1,0 +1,30 @@
+title: Xmlith
+description: An embeddable, high-performance XML engine for Java 21+
+url: https://xmlith.github.io
+baseurl: /xmlith
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+search_enabled: true
+heading_anchors: true
+aux_links:
+  "Xmlith on GitHub": "https://github.com/xmlith/xmlith"
+footer_content: "Xmlith is licensed under the Apache License, Version 2.0. Xmlith is not an Apache Software Foundation project."
+exclude:
+  - "*.sh"
+  - "*.py"
+callouts_level: quiet
+callouts:
+  note:
+    title: Note
+    color: blue
+  important:
+    title: Important
+    color: yellow
+  warning:
+    title: Warning
+    color: red
