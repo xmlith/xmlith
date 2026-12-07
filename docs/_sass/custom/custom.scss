@@ -1,0 +1,17 @@
+// Code blocks: compact line spacing and a readable monospace size (the theme inherits the 1.6 body line height).
+div.highlighter-rouge div.highlight,
+figure.highlight pre {
+  padding: 0.75rem 1rem;
+}
+
+div.highlighter-rouge pre.highlight,
+figure.highlight pre {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+div.highlighter-rouge pre.highlight code,
+figure.highlight pre code {
+  font-size: inherit;
+  line-height: inherit;
+}
