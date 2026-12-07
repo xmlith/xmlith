@@ -19,7 +19,7 @@
     <postgresql.version>42.7.15</postgresql.version>
     <ojdbc.version>23.26.4.0.0</ojdbc.version>
     <!-- MariaDB Connector/J (LGPL-2.1) also drives the MySQL server: MySQL Connector/J is GPL-2.0 (owner rule: no GPL). -->
-    <mariadb-client.version>3.5.11</mariadb-client.version>
+    <mariadb-client.version>4.0.0</mariadb-client.version>
     <h2.version>2.3.232</h2.version>
     <sqlite-jdbc.version>3.54.1.0</sqlite-jdbc.version>
     <mssql-jdbc.version>13.6.3.jre11</mssql-jdbc.version>
