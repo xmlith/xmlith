@@ -6,7 +6,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 out=target/no-hadoop; mkdir -p "$out"; log="$out/canary.log"; res="$out/gate-selftest.txt"; : >"$res"
 fail() { echo "GATE SELF-TEST FAILED: $*" | tee -a "$res"; exit 1; }
-if ./mvnw -B -o -f tools/no-hadoop-canary/pom.xml validate -fae >"$log" 2>&1; then fail "the canary build passed"; fi
+# The canary projects are stored as pom.canary.xml so that dependency scanners (GitHub dependency graph, Dependabot)
+# never treat their deliberately banned coordinates as real dependencies; they are materialized at the same depth.
+canary=target/no-hadoop-canary; rm -rf "$canary"; mkdir -p "$canary"
+(cd tools/no-hadoop-canary && find . -name pom.canary.xml) | while IFS= read -r f; do
+  mkdir -p "$canary/$(dirname "$f")"; cp "tools/no-hadoop-canary/$f" "$canary/$(dirname "$f")/pom.xml"
+done
+if ./mvnw -B -o -f "$canary/pom.xml" validate -fae >"$log" 2>&1; then fail "the canary build passed"; fi
 grep -q 'canary-direct .* FAILURE' "$log" || fail "direct module not rejected"
 grep -q 'canary-transitive .* FAILURE' "$log" || fail "transitive module not rejected"
 for c in 'org.apache.hadoop:hadoop-common:pom:0.0.0-xmlith-canary <--- banned' \

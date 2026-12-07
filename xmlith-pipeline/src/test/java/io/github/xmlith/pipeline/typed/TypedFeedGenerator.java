@@ -93,8 +93,9 @@ public final class TypedFeedGenerator {
                 if (opt(r)) {
                     b.append("<dt>").append(BigDecimal.valueOf(r.nextLong(), r.nextInt(10)).toPlainString()).append("</dt>");
                 }
+                // StrictMath: Math.pow may differ by one ulp between platforms (x86 intrinsic), which would change the bytes
                 if (opt(r)) {
-                    b.append("<f>").append((r.nextDouble() - 0.5) * Math.pow(10, r.nextInt(-20, 20))).append("</f>");
+                    b.append("<f>").append((r.nextDouble() - 0.5) * StrictMath.pow(10, r.nextInt(-20, 20))).append("</f>");
                 }
                 if (opt(r)) {
                     b.append("<b>").append(r.nextBoolean()).append("</b>");

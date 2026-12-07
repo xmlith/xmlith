@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 # Resolved dependency graph with release classification: one `dependency:tree` per module (all scopes,
-# -Pgpl-bench), classified by module role and Maven scope. Output: <outdir>/{tree.txt,classified.tsv,summary.txt}.
+# reactor modules), classified by module role and Maven scope. Output: <outdir>/{tree.txt,classified.tsv,summary.txt}.
 #   tools/dependency-classes.sh <outdir>     (offline; run after a full build)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# the isolated GPL comparator harness is local-only: include its profile only where it is present
-GPL=(); [ -f xmlith-benchmarks-vtd/pom.xml ] && GPL=(-Pgpl-bench)
 out=${1:?outdir}; mkdir -p "$out"
-./mvnw -B -o -q dependency:tree ${GPL[@]+"${GPL[@]}"} -DoutputType=text -DoutputFile="$PWD/$out/tree-\${project.artifactId}.txt" \
+./mvnw -B -o -q dependency:tree -DoutputType=text -DoutputFile="$PWD/$out/tree-\${project.artifactId}.txt" \
   -DappendOutput=false >"$out/mvn.log" 2>&1 || { tail -20 "$out/mvn.log"; exit 1; }
 cat "$out"/tree-*.txt > "$out/tree.txt"
 python3 -I - "$out" <<'PY'

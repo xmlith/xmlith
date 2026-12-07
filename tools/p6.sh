@@ -20,7 +20,7 @@ fi
 jar=xmlith-benchmarks/target/benchmarks.jar
 vtd=""
 if [ -f xmlith-benchmarks-vtd/pom.xml ]; then
-  ./mvnw -B -q -o -Pgpl-bench -pl xmlith-benchmarks-vtd package -DskipTests
+  ./mvnw -B -q -o -f xmlith-benchmarks-vtd/pom.xml package -DskipTests   # local-only harness, outside the reactor
   vtd=xmlith-benchmarks-vtd/target/benchmarks-vtd.jar
 fi
 tmp_pre=$(mktemp -d)

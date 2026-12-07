@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
-# Aggregate CycloneDX SBOM (all modules, test scope included; gpl-bench profile where the local harness exists) and a license/checksum summary.
+# Aggregate CycloneDX SBOM (all reactor modules, test scope included) and a license/checksum summary.
 # Output: target/sbom/{sbom.json,summary.txt}. Components without license metadata are listed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# the isolated GPL comparator harness is local-only: include its profile only where it is present
-GPL=(); [ -f xmlith-benchmarks-vtd/pom.xml ] && GPL=(-Pgpl-bench)
 out=target/sbom; mkdir -p "$out"
-./mvnw -B -q org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom ${GPL[@]+"${GPL[@]}"} -DoutputFormat=json -DoutputName=sbom \
+./mvnw -B -q org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom -DoutputFormat=json -DoutputName=sbom \
   -DincludeTestScope=true -Dcyclonedx.skipNotDeployed=false >"$out/mvn.log" 2>&1 || { tail -20 "$out/mvn.log"; exit 1; }
 cp target/sbom.json "$out/sbom.json"
 python3 -I - "$out/sbom.json" >"$out/summary.txt" <<'PY'

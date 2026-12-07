@@ -333,13 +333,6 @@
   </build>
 
   <profiles>
-    <profile>
-      <!-- isolated GPL-2.0 comparator harness (local only, not committed or distributed; third-party-benchmark-deps.md) -->
-      <id>gpl-bench</id>
-      <modules>
-        <module>xmlith-benchmarks-vtd</module>
-      </modules>
-    </profile>
     <!-- Runs tagged long-running suites in addition to the default set. -->
     <profile>
       <id>conformance</id>

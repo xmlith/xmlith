@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Gate self-test: this reactor MUST fail the enforce-no-hadoop rule (tools/test-no-hadoop-gate.sh). Never part of the build. -->
+<!-- Gate self-test: this reactor MUST fail the enforce-no-hadoop rule (tools/test-no-hadoop-gate.sh copies it to target/no-hadoop-canary as pom.xml). Never part of the build. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
   <parent>

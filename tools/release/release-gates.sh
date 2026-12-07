@@ -13,7 +13,7 @@ bv=$(./mvnw -B -q -ntp -f xmlith-bom/pom.xml help:evaluate -Dexpression=project.
 [ "$bv" = "$v" ] && ok "BOM version $bv" || fail "BOM version is '$bv', expected '$v'"
 gid=$(./mvnw -B -q -ntp help:evaluate -Dexpression=project.groupId -DforceStdout 2>/dev/null)
 [ "$gid" = io.github.xmlith ] && ok "groupId $gid" || fail "groupId is '$gid'"
-snap=$(git grep -n -- '-SNAPSHOT' -- '*pom.xml' ':(glob)*/src/main/**' | head -5)
+snap=$(git grep -n -- '-SNAPSHOT' -- '*pom.xml' '*pom.canary.xml' ':(glob)*/src/main/**' | head -5)
 [ -z "$snap" ] && ok "no SNAPSHOT references in POMs or production sources" || fail "SNAPSHOT references remain: $snap"
 s=$( (sha256sum LICENSE 2>/dev/null || shasum -a 256 LICENSE) | cut -c1-64)
 [ "$s" = cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 ] && ok "LICENSE is the canonical Apache-2.0 text" \

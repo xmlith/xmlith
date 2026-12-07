@@ -33,16 +33,15 @@ for d in testdata/external/xmlconf testdata/external/xsts; do
   [ -d "$root/$d" ] || { echo "missing $d (tools/fetch-w3c-suite.sh, tools/fetch-xsd-suite.sh)" | tee -a "$steps"; exit 1; }
 done
 cp -R "$root/testdata/external" "$clone/testdata/"
-# local-only GPL comparator (gitignored, never distributed) needed by the -Pgpl-bench profile of the gates step
+# local-only GPL comparator (gitignored, never distributed, outside the reactor): packaged and checked when present
 [ -d "$root/xmlith-benchmarks-vtd" ] && rsync -a --exclude target "$root/xmlith-benchmarks-vtd" "$clone/"
-GPL=$([ -d "$root/xmlith-benchmarks-vtd" ] && echo -Pgpl-bench || true)
 "$root/tools/host-info.sh" > "$out/host-info.txt" 2>&1 || true
 
 step fresh-verify-jdk21 bash -c "cd '$clone' && ./mvnw -B -fae install -DskipTests -q && ./mvnw -B -fae verify -Dxmlith.pyarrow=required -Dxmlith.docker=required"
 step fresh-verify-jdk25 bash -c "cd '$clone' && JAVA_HOME='$JDK25' ./mvnw -B -fae verify -Dxmlith.pyarrow=required -Dxmlith.docker=required"
 step jdbc-matrix-jdk21 bash -c "cd '$clone' && ./mvnw -B -o test -pl xmlith-jdbc -Dsurefire.excludedGroups=slow,fuzz,benchmark-smoke -Dxmlith.docker=required -Dxmlith.jdbc.sqlserver.emulated=true"
 step fuzz-typed-and-recovery bash -c "cd '$clone' && ./mvnw -B -o test -pl xmlith-pipeline -Dtest='TypedPropertyTest,PipelineFuzzTest' -Dxmlith.fuzzSeconds=$fuzz; rc=\$?; mkdir -p '$out/fuzz'; cp xmlith-pipeline/target/fuzz/*.txt '$out/fuzz/'; exit \$rc"
-step gates bash -c "cd '$clone' && ./mvnw -B -o -q install -DskipTests $GPL; tools/check-no-hadoop.sh && cp target/no-hadoop/classpath-jars.txt '$out/no-hadoop-archives.txt' && tools/test-no-hadoop-gate.sh && tools/sbom.sh && cp target/sbom/summary.txt '$out/sbom-summary.txt'"
+step gates bash -c "cd '$clone' && ./mvnw -B -o -q install -DskipTests; [ ! -f xmlith-benchmarks-vtd/pom.xml ] || ./mvnw -B -o -q -f xmlith-benchmarks-vtd/pom.xml package -DskipTests; tools/check-no-hadoop.sh && cp target/no-hadoop/classpath-jars.txt '$out/no-hadoop-archives.txt' && tools/test-no-hadoop-gate.sh && tools/sbom.sh && cp target/sbom/summary.txt '$out/sbom-summary.txt'"
 step dependency-isolation bash -c "cd '$clone' && tools/dependency-isolation.sh"
 if [ "$base" != - ]; then
   step api-compat bash -c "cd '$clone' && ./mvnw -B -o -q package -DskipTests && tools/api-compat.sh '$base' '$out/api-compat'"

@@ -8,7 +8,7 @@ SHA="${W3C_SUITE_SHA256:-$(cat testdata/manifests/w3c-xmlts20130923.sha256 2>/de
 dest=testdata/external
 mkdir -p "$dest"
 [ -f "$dest/xmlts20130923.tar.gz" ] || curl -fsSL -o "$dest/xmlts20130923.tar.gz" "$URL"
-actual=$(shasum -a 256 "$dest/xmlts20130923.tar.gz" | awk '{print $1}')
+actual=$( (sha256sum "$dest/xmlts20130923.tar.gz" 2>/dev/null || shasum -a 256 "$dest/xmlts20130923.tar.gz") | awk '{print $1}')
 if [ -n "$SHA" ] && [ "$actual" != "$SHA" ]; then echo "SHA-256 mismatch: $actual != $SHA" >&2; exit 1; fi
 echo "sha256 $actual"
 [ -d "$dest/xmlconf" ] || tar -xzf "$dest/xmlts20130923.tar.gz" -C "$dest"
