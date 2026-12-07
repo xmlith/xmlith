@@ -1,9 +1,7 @@
-# Longer-running suites, kept out of ordinary pull-request checks: the JDBC database matrix (Docker/Testcontainers),
-# independent Arrow/Parquet readback (pinned PyArrow image) and timed fuzzing. Weekly and on demand.
+# Longer-running suites, run on demand only: the JDBC database matrix (Docker/Testcontainers), independent Arrow/Parquet
+# readback (pinned PyArrow image), timed fuzzing, and the Windows build (not yet verified; failures do not block).
 name: integration
 on:
-  schedule:
-    - cron: '17 3 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,3 +48,28 @@ jobs:
           ./mvnw -B -ntp install -DskipTests
           ./mvnw -B -ntp -Pfuzz -pl xmlith-conformance test -Dxmlith.fuzzSeconds=300
           ./mvnw -B -ntp test -pl xmlith-pipeline -Dtest='TypedPropertyTest,PipelineFuzzTest' -Dxmlith.fuzzSeconds=300
+  windows:
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025]
+        java: ['21', '25']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Fetch the W3C conformance suites (checksum verified)
+        shell: bash
+        run: |
+          tools/fetch-w3c-suite.sh
+          tools/fetch-xsd-suite.sh
+      - name: Build and test
+        shell: bash
+        run: ./mvnw -B -ntp verify

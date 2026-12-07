@@ -1,5 +1,6 @@
-# Continuous integration: functional build and tests on Linux, macOS and Windows with Java 21 and 25, plus repository
-# gates. Shared hosted runners are never used for performance qualification (no benchmark numbers are produced here).
+# Continuous integration: functional build and tests on Linux and macOS with Java 21 and 25, plus repository gates.
+# Windows runs manually in the integration workflow until Windows verification is complete. Shared hosted runners are
+# never used for performance qualification (no benchmark numbers are produced here).
 name: ci
 on:
   push:
@@ -15,12 +16,10 @@ jobs:
   build:
     name: build (${{ matrix.os }}, Java ${{ matrix.java }})
     runs-on: ${{ matrix.os }}
-    # Windows verification has not yet been completed for this project: Windows results are reported but do not block.
-    continue-on-error: ${{ startsWith(matrix.os, 'windows') }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        os: [ubuntu-24.04, macos-15]
         java: ['21', '25']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,7 +51,7 @@ jobs:
         with:
           name: surefire-${{ matrix.os }}-java${{ matrix.java }}
           path: '**/target/surefire-reports/'
-          retention-days: 7
+          retention-days: 3
 
   gates:
     name: repository gates (Java 21)

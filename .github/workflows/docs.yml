@@ -5,6 +5,7 @@ name: docs
 on:
   push:
     branches: [main]
+    paths: ['docs/**', 'README.md', '**/src/main/java/**', '.github/workflows/docs.yml', 'tools/docs/**']
   pull_request:
     paths: ['docs/**', 'README.md', '.github/workflows/docs.yml', 'tools/docs/**']
   workflow_dispatch:
