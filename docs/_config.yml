@@ -28,3 +28,10 @@ callouts:
   warning:
     title: Warning
     color: red
+# Published measurement records are linked from the benchmark report; they are not navigation pages.
+defaults:
+  - scope:
+      path: "performance/evidence"
+    values:
+      nav_exclude: true
+      search_exclude: true
